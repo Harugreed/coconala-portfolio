@@ -20,3 +20,6 @@ SNS（Instagram）,P13,works/sns/instagram-set/,https://harugreed.github.io/coco
 土台（カバー・図解）,P14,assets/covers/・assets/diagrams/,―,cover-*.png・diagram-*.png,カバー画像4枚・図解3枚,deliveries/P14-assets.zip
 土台（取り出しセット）,P14,extracts/,―,extracts/*/README.md,案件カテゴリ別のURL一覧と紹介文,deliveries/P14-extracts.zip
 システム開発（勤怠管理デモ）,P15,works/system/attendance-demo/,https://harugreed.github.io/coconala-portfolio/works/system/attendance-demo/,index.html,ページURL,deliveries/P15-attendance-demo.zip
+Web制作（サロン・おしゃれ系）,P16,works/web/salon-luce/,https://harugreed.github.io/coconala-portfolio/works/web/salon-luce/,index.html,ページURL,
+Web制作（クレープ・ポップ系）,P17,works/web/crepe-popberry/,https://harugreed.github.io/coconala-portfolio/works/web/crepe-popberry/,index.html,ページURL,
+Web制作（旅館・和風系）,P18,works/web/ryokan-hotaruan/,https://harugreed.github.io/coconala-portfolio/works/web/ryokan-hotaruan/,index.html,ページURL,

@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>山の宿 ほたる庵</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#F2ECDD;color:#1F2733;font-family:"Noto Serif JP",serif;line-height:2}
+header{display:flex;justify-content:space-between;align-items:center;padding:28px 56px;border-bottom:1px solid #C9BFA4}
+.logo{font-size:24px;letter-spacing:.34em}
+nav span{margin-left:32px;font-size:14px;letter-spacing:.22em;color:#4C5548}
+.hero{position:relative;padding:56px 56px 0}
+.hero img.main{width:78%;height:540px;object-fit:cover;display:block}
+.hero h1{position:absolute;right:84px;top:110px;display:flex;flex-direction:row-reverse;gap:20px;background:rgba(242,236,221,.88);padding:26px 14px}
+.hero h1 span{writing-mode:vertical-rl;white-space:nowrap;font-size:58px;letter-spacing:.22em;line-height:1.5}
+.hero .stamp{position:absolute;right:210px;bottom:36px;background:#BC3B2A;color:#fff;width:64px;height:64px;display:flex;align-items:center;justify-content:center;font-size:30px;border-radius:6px}
+.about{padding:88px 56px 10px;display:flex;gap:56px;align-items:flex-start}
+.about img{width:42%;height:340px;object-fit:cover;margin-top:64px}
+.about .txt{width:50%}
+.about h2{font-size:30px;letter-spacing:.16em;margin-bottom:18px}
+.about p{font-size:16px;margin-bottom:18px}
+.about .info{border-collapse:collapse;font-size:15px;margin-top:6px}
+.about .info td{padding:9px 26px 9px 0;border-bottom:1px solid #C9BFA4}
+.about img{height:330px}
+.plan{padding:56px}
+.plan h2{font-size:30px;letter-spacing:.16em;margin-bottom:22px}
+.plan table{width:100%;border-collapse:collapse;font-size:16px}
+.plan td{padding:15px 4px;border-bottom:1px solid #C9BFA4}
+.plan td.price{text-align:right}
+footer{background:#1F2733;color:#EDE6D2;padding:42px 56px;display:flex;justify-content:space-between;font-size:14px;letter-spacing:.1em}
+footer .big{font-size:21px;letter-spacing:.3em}
+
+@media (max-width:760px){
+  header{padding:18px 20px} .logo{font-size:18px;white-space:nowrap} nav span{margin-left:14px;font-size:12px;white-space:nowrap}
+  .hero{padding:24px 20px 0} .hero img.main{width:100%;height:300px;box-shadow:none}
+  .hero h1{right:16px;top:44px;padding:16px 8px;gap:10px} .hero h1 span{font-size:32px}
+  .hero .stamp{right:auto;left:20px;bottom:24px;width:48px;height:48px;font-size:22px}
+  .about{flex-direction:column;padding:48px 20px 0;gap:24px} .about .txt{width:100%} .about img{width:100%;height:260px;margin-top:0}
+  .plan{padding:40px 20px} footer{flex-direction:column;gap:12px;padding:32px 20px}
+}
+</style></head><body>
+<header><div class="logo">山の宿 ほたる庵</div><nav><span>お部屋</span><span>お料理</span><span>温泉</span><span>ご予約</span></nav></header>
+<section class="hero">
+<img class="main" src="img/media-generation-ryokan-hero-0-296b4c6e-e7dd-481a-94af-6b028f0d23a7.webp" alt="客室と庭">
+<h1><span>山あいの</span><span>湯の宿</span></h1>
+<div class="stamp">ほ</div>
+</section>
+<section class="about"><div class="txt"><h2><span style="white-space:nowrap">川の音と、</span><span style="white-space:nowrap">朝のごはん。</span></h2><p>標高600メートル、全6室の小さな宿です。夜は蛍、朝は川霧。お料理は地の野菜と川魚を中心に、女将が一品ずつ手で作ります。大きな宿の便利さはありませんが、静けさだけは、どこにも負けません。</p><p>湯は源泉かけ流しの檜風呂。朝ごはんは土鍋のごはんと、川で獲れた魚の干物です。何もない贅沢を、どうぞ。</p></div><img src="img/media-generation-ryokan-meal-0-02d912a3-270a-4cfd-9383-4921620ba20c.webp" alt="夕食"></section>
+<section class="plan"><h2>ご宿泊プラン</h2><table>
+<tr><td>1泊2食付き（基本プラン）</td><td class="price">¥14,300〜</td></tr>
+<tr><td>川魚づくしプラン</td><td class="price">¥16,500〜</td></tr>
+<tr><td>素泊まり（朝食のみ）</td><td class="price">¥8,800〜</td></tr>
+</table></section>
+<footer><div><div class="big">山の宿 ほたる庵</div>静岡県榛原郡 川根本町</div><div>チェックイン 15:00<br>チェックアウト 10:00</div><div>ご予約はお電話で</div></footer>
+</body></html>
