@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>勤怠管理システム | デモ版</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body {
+    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",sans-serif;
+    background:#edf0f3; color:#22282e; font-size:14px; line-height:1.5;
+  }
+  /* ===== ヘッダー ===== */
+  header {
+    background:#22364a; color:#fff; display:flex; align-items:center; gap:14px;
+    padding:0 16px; height:52px; position:sticky; top:0; z-index:50;
+  }
+  header .logo { font-size:16px; font-weight:700; letter-spacing:.04em; white-space:nowrap; }
+  header .logo small { font-weight:400; font-size:11px; color:#a9bccf; margin-left:6px; }
+  header .company { margin-left:auto; font-size:12px; color:#cfdae4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  header .user-chip {
+    background:#314c66; border:1px solid #48637f; border-radius:3px;
+    font-size:12px; padding:3px 9px; white-space:nowrap;
+  }
+  .demo-bar {
+    background:#fdf3d8; border-bottom:1px solid #e3cf8f; color:#6d5710;
+    font-size:12px; padding:5px 16px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;
+  }
+  .demo-bar b { background:#b98a00; color:#fff; border-radius:2px; padding:0 6px; font-size:11px; }
+  /* ===== レイアウト ===== */
+  .layout { display:flex; align-items:stretch; min-height:calc(100vh - 52px); }
+  nav.side {
+    width:176px; flex:0 0 176px; background:#2b4258; padding:14px 0; color:#d7e1ea;
+  }
+  nav.side .nav-label { font-size:11px; color:#8fa6ba; padding:0 16px 6px; letter-spacing:.08em; }
+  nav.side button {
+    display:block; width:100%; text-align:left; background:none; border:none; cursor:pointer;
+    color:#d7e1ea; font-size:13.5px; padding:10px 16px; border-left:3px solid transparent; font-family:inherit;
+  }
+  nav.side button:hover { background:#334d66; }
+  nav.side button.active { background:#1b2f42; border-left-color:#4da3ff; color:#fff; font-weight:700; }
+  nav.side .side-note { padding:16px; font-size:11px; color:#8fa6ba; line-height:1.7; }
+  main { flex:1; min-width:0; padding:16px; }
+  .view { display:none; }
+  .view.active { display:block; }
+  .view-head { display:flex; align-items:baseline; gap:12px; margin-bottom:12px; flex-wrap:wrap; }
+  .view-head h2 { font-size:18px; font-weight:700; }
+  .view-head .sub { font-size:12px; color:#5c6770; }
+  .card { background:#fff; border:1px solid #d3d9de; border-radius:4px; margin-bottom:14px; }
+  .card-h {
+    padding:9px 14px; border-bottom:1px solid #e2e7eb; font-size:13px; font-weight:700;
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:#f7f9fa;
+  }
+  .card-h .right { margin-left:auto; font-weight:400; font-size:12px; color:#5c6770; }
+  .card-b { padding:14px; }
+  /* ===== 打刻 ===== */
+  .clock-wrap { display:flex; gap:18px; flex-wrap:wrap; align-items:stretch; }
+  .clock-box {
+    background:#22364a; color:#fff; border-radius:4px; padding:16px 20px; min-width:250px; flex:0 1 300px;
+  }
+  .clock-box .date { font-size:13px; color:#b9cbdd; }
+  .clock-box .time { font-size:44px; font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:.03em; line-height:1.15; }
+  .clock-box .time .sec { font-size:22px; color:#9fb6ca; }
+  .clock-box .store-now { font-size:12px; color:#b9cbdd; margin-top:2px; }
+  .stamp-box { flex:1 1 340px; min-width:280px; }
+  .stamp-box label { display:block; font-size:12px; font-weight:700; color:#46525c; margin-bottom:5px; }
+  select, input[type="text"] {
+    font-family:inherit; font-size:14px; padding:8px 9px; border:1px solid #b9c2c9; border-radius:3px;
+    background:#fff; width:100%; color:#22282e;
+  }
+  select:focus, input:focus { outline:2px solid #4da3ff; outline-offset:0; border-color:#4da3ff; }
+  .staff-status { display:flex; gap:6px; flex-wrap:wrap; margin:10px 0 12px; }
+  .staff-chip {
+    border:1px solid #c3ccd2; background:#f4f6f8; border-radius:3px; font-size:12px;
+    padding:5px 8px; cursor:pointer; font-family:inherit; text-align:left; line-height:1.35;
+  }
+  .staff-chip .st { display:block; font-size:10.5px; color:#66727c; }
+  .staff-chip.sel { border-color:#1a56db; background:#e8effc; box-shadow:inset 0 0 0 1px #1a56db; }
+  .staff-chip .st.working { color:#1a56db; font-weight:700; }
+  .staff-chip .st.done { color:#5c6770; }
+  .stamp-btns { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .stamp-btns button {
+    font-family:inherit; font-size:16px; font-weight:700; padding:13px 6px; border-radius:4px;
+    border:1px solid rgba(0,0,0,.18); cursor:pointer; color:#fff;
+  }
+  .stamp-btns button small { display:block; font-size:11px; font-weight:400; opacity:.85; }
+  .btn-in { background:#1e7d3a; } .btn-in:hover:not(:disabled){ background:#186a30; }
+  .btn-out { background:#33526e; } .btn-out:hover:not(:disabled){ background:#2a4359; }
+  .btn-brk { background:#a86e00; } .btn-brk:hover:not(:disabled){ background:#8f5e00; }
+  .btn-brk2 { background:#5b7a99; } .btn-brk2:hover:not(:disabled){ background:#4d6882; }
+  .stamp-btns button:disabled { background:#c9d1d7; color:#79858e; cursor:not-allowed; border-color:#c9d1d7; }
+  .stamp-msg { margin-top:10px; font-size:13px; min-height:20px; }
+  .stamp-msg.ok { color:#1e7d3a; font-weight:700; }
+  .stamp-msg.err { color:#b3261e; }
+  /* ===== テーブル共通 ===== */
+  .tbl-wrap { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:12.5px; }
+  th, td { border:1px solid #dde3e8; padding:6px 8px; vertical-align:middle; }
+  thead th { background:#eef2f5; font-weight:700; text-align:left; white-space:nowrap; }
+  tbody tr:nth-child(even) { background:#fafbfc; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  td.ctr, th.ctr { text-align:center; }
+  .today-col { background:#fff8e1 !important; }
+  th.today-col { background:#f7e9bd !important; }
+  .badge {
+    display:inline-block; font-size:10.5px; font-weight:700; border-radius:2px; padding:0 5px; line-height:1.7; white-space:nowrap;
+  }
+  .b-ok { background:#e2f2e6; color:#1e7d3a; }
+  .b-late { background:#fbe3e1; color:#b3261e; }
+  .b-early { background:#fdeeda; color:#96660a; }
+  .b-work { background:#dde9fc; color:#1a56db; }
+  .b-off { background:#eceff1; color:#66727c; }
+  .b-absent { background:#f3e2f5; color:#7b2d8b; }
+  .cell-time { font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .cell-sub { display:block; font-size:10.5px; color:#66727c; }
+  .late-txt { color:#b3261e; font-weight:700; }
+  .early-txt { color:#96660a; font-weight:700; }
+  /* ===== 履歴 ===== */
+  .history-list { list-style:none; }
+  .history-list li {
+    display:flex; gap:10px; align-items:baseline; padding:7px 2px; border-bottom:1px dashed #e2e7eb; font-size:13px; flex-wrap:wrap;
+  }
+  .history-list li:last-child { border-bottom:none; }
+  .history-list .h-time { font-variant-numeric:tabular-nums; font-weight:700; min-width:52px; }
+  .history-list .h-store { color:#66727c; font-size:12px; }
+  .history-list .h-new { background:#b3261e; color:#fff; font-size:10px; border-radius:2px; padding:0 4px; }
+  .empty-note { color:#66727c; font-size:12.5px; padding:6px 0; }
+  /* ===== 集計 ===== */
+  .tabs { display:flex; gap:0; border-bottom:2px solid #22364a; margin-bottom:14px; flex-wrap:wrap; }
+  .tabs button {
+    font-family:inherit; font-size:13.5px; padding:8px 18px; background:#dde3e8; border:1px solid #c3ccd2; border-bottom:none;
+    border-radius:4px 4px 0 0; margin-right:4px; cursor:pointer; color:#3c4750;
+  }
+  .tabs button.active { background:#22364a; color:#fff; font-weight:700; border-color:#22364a; }
+  .stat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:14px; }
+  .stat {
+    background:#fff; border:1px solid #d3d9de; border-top:3px solid #33526e; border-radius:3px; padding:10px 12px;
+  }
+  .stat .k { font-size:11.5px; color:#5c6770; }
+  .stat .v { font-size:24px; font-weight:700; font-variant-numeric:tabular-nums; line-height:1.25; }
+  .stat .v small { font-size:12px; font-weight:400; color:#5c6770; }
+  .stat.warn { border-top-color:#b3261e; }
+  .stat.warn .v { color:#b3261e; }
+  .bar-row { display:flex; align-items:center; gap:10px; padding:5px 0; font-size:12.5px; }
+  .bar-row .bar-name { width:64px; flex:0 0 64px; font-weight:700; }
+  .bar-row .bar-track { flex:1; background:#edf0f3; height:18px; border-radius:2px; overflow:hidden; }
+  .bar-row .bar-fill { background:#33526e; height:100%; }
+  .bar-row .bar-val { width:110px; flex:0 0 110px; text-align:right; font-variant-numeric:tabular-nums; color:#3c4750; }
+  .filter-row { display:flex; gap:10px; flex-wrap:wrap; align-items:end; margin-bottom:12px; }
+  .filter-row .f-item { min-width:160px; }
+  .filter-row label { display:block; font-size:11.5px; font-weight:700; color:#46525c; margin-bottom:4px; }
+  footer { padding:14px 16px 22px; font-size:11.5px; color:#7c8790; }
+  /* ===== スマホ ===== */
+  @media (max-width:760px) {
+    .layout { flex-direction:column; }
+    nav.side { width:100%; flex:none; display:flex; padding:0; overflow-x:auto; }
+    nav.side .nav-label, nav.side .side-note { display:none; }
+    nav.side button { border-left:none; border-bottom:3px solid transparent; white-space:nowrap; padding:11px 14px; }
+    nav.side button.active { border-bottom-color:#4da3ff; }
+    main { padding:12px; }
+    header .company { display:none; }
+    .clock-box { flex:1 1 100%; }
+    .clock-box .time { font-size:38px; }
+    .bar-row .bar-val { width:88px; flex-basis:88px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">勤怠管理システム<small>Attendance Manager</small></div>
+  <div class="company">株式会社サンプルリテール（全4店舗）</div>
+  <div class="user-chip">管理者：店長 太郎</div>
+</header>
+<div class="demo-bar"><b>デモ版</b><span>これは操作感をご確認いただくためのサンプルです。表示される氏名・店舗・数値はすべてサンプルデータで、打刻操作はこの画面内でのみ反映されます。</span></div>
+
+<div class="layout">
+  <nav class="side">
+    <div class="nav-label">メニュー</div>
+    <button data-view="stamp" class="active">打刻</button>
+    <button data-view="list">勤怠一覧</button>
+    <button data-view="summary">店舗別集計</button>
+    <div class="side-note">対応機能（製品版）<br>・シフト作成／申請承認<br>・給与計算ソフト連携<br>・CSV／Excel出力<br>・店舗別権限管理</div>
+  </nav>
+
+  <main>
+    <!-- ================= 打刻画面 ================= -->
+    <section class="view active" id="view-stamp">
+      <div class="view-head"><h2>打刻</h2><span class="sub">スタッフを選んでボタンを押すだけのシンプルな打刻画面です（タブレット設置を想定）</span></div>
+      <div class="card">
+        <div class="card-b">
+          <div class="clock-wrap">
+            <div class="clock-box">
+              <div class="date" id="clock-date">----年--月--日（-）</div>
+              <div class="time"><span id="clock-time">--:--</span><span class="sec" id="clock-sec">:--</span></div>
+              <div class="store-now">打刻端末：渋谷店 レジ横タブレット</div>
+            </div>
+            <div class="stamp-box">
+              <label for="staff-select">スタッフを選択</label>
+              <select id="staff-select"></select>
+              <div class="staff-status" id="staff-chips"></div>
+              <div class="stamp-btns">
+                <button class="btn-in" id="btn-in">出勤<small>勤務を開始します</small></button>
+                <button class="btn-out" id="btn-out">退勤<small>勤務を終了します</small></button>
+                <button class="btn-brk" id="btn-brk">休憩開始<small>休憩に入ります</small></button>
+                <button class="btn-brk2" id="btn-brk2">休憩終了<small>休憩から戻ります</small></button>
+              </div>
+              <div class="stamp-msg" id="stamp-msg"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">本日の打刻履歴<span class="right" id="history-count"></span></div>
+        <div class="card-b" style="padding-top:6px;padding-bottom:6px;">
+          <ul class="history-list" id="history-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 勤怠一覧 ================= -->
+    <section class="view" id="view-list">
+      <div class="view-head"><h2>勤怠一覧</h2><span class="sub" id="list-range"></span></div>
+      <div class="filter-row">
+        <div class="f-item">
+          <label for="list-store-filter">店舗で絞り込み</label>
+          <select id="list-store-filter">
+            <option value="">全店舗</option>
+          </select>
+        </div>
+        <div class="f-item" style="align-self:center;font-size:12px;color:#5c6770;">遅刻は<span class="late-txt">赤字</span>、早退は<span class="early-txt">茶字</span>で表示されます。本日の打刻はこの一覧にも即時反映されます。</div>
+      </div>
+      <div class="card">
+        <div class="tbl-wrap">
+          <table id="list-table">
+            <thead><tr id="list-thead"></tr></thead>
+            <tbody id="list-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 店舗別集計 ================= -->
+    <section class="view" id="view-summary">
+      <div class="view-head"><h2>店舗別集計</h2><span class="sub" id="summary-month"></span></div>
+      <div class="tabs" id="store-tabs"></div>
+      <div class="stat-grid" id="stat-grid"></div>
+      <div class="card">
+        <div class="card-h">店舗別 総労働時間（直近30日間）</div>
+        <div class="card-b" id="store-bars"></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><span id="staff-sum-title">スタッフ別 集計（直近30日間）</span><span class="right">残業は所定終了時刻を超えた分で計算しています</span></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr><th>スタッフ</th><th>店舗</th><th class="num">出勤日数</th><th class="num">総労働時間</th><th class="num">残業時間</th><th class="num">遅刻</th><th class="num">早退</th></tr>
+            </thead>
+            <tbody id="staff-sum-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<footer>勤怠管理システム デモ版 ／ 本ページは提案用のサンプルです。実在の個人・店舗の情報は含まれていません。</footer>
+
+<script>
+"use strict";
+/* ================= マスタデータ（サンプル） ================= */
+var STORES = ["渋谷店","新宿店","池袋店","横浜店"];
+var STAFF = [
+  { id:1, name:"佐藤 美咲", store:"渋谷店", start:"09:00", end:"18:00", off:0 },
+  { id:2, name:"田中 健太", store:"渋谷店", start:"10:00", end:"19:00", off:2 },
+  { id:3, name:"鈴木 陽菜", store:"新宿店", start:"09:00", end:"18:00", off:3 },
+  { id:4, name:"高橋 翔太", store:"新宿店", start:"13:00", end:"22:00", off:1 },
+  { id:5, name:"伊藤 結衣", store:"池袋店", start:"09:30", end:"18:30", off:4 },
+  { id:6, name:"渡辺 大輔", store:"池袋店", start:"11:00", end:"20:00", off:0 },
+  { id:7, name:"山本 葵",   store:"横浜店", start:"09:00", end:"18:00", off:5 },
+  { id:8, name:"中村 蓮",   store:"横浜店", start:"12:00", end:"21:00", off:2 }
+];
+var WD = ["日","月","火","水","木","金","土"];
+
+/* ================= ユーティリティ ================= */
+function pad(n){ return (n<10?"0":"")+n; }
+function dateKey(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+function toMin(t){ if(!t) return null; var p=t.split(":"); return parseInt(p[0],10)*60+parseInt(p[1],10); }
+function fromMin(m){ return pad(Math.floor(m/60))+":"+pad(m%60); }
+function fmtHours(min){ var h=Math.floor(min/60), m=min%60; return h+"時間"+(m? m+"分":""); }
+function rng(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; var t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function staffById(id){ for(var i=0;i<STAFF.length;i++) if(STAFF[i].id===id) return STAFF[i]; return null; }
+
+/* ================= 勤怠データ生成（今月1日〜今日） ================= */
+var TODAY = new Date(); TODAY.setHours(0,0,0,0);
+var records = {};   // key: staffId_yyyy-mm-dd -> {in,out,brk(分),off}
+var breakOpen = {}; // staffId -> 休憩開始時刻(分) 休憩中の場合のみ
+
+function genRecords(){
+  for(var back=34; back>=0; back--){
+    var dt = new Date(TODAY); dt.setDate(dt.getDate()-back);
+    var isToday = (back === 0);
+    var seedBase = dt.getFullYear()*10000 + (dt.getMonth()+1)*100 + dt.getDate();
+    STAFF.forEach(function(st, si){
+      var key = st.id+"_"+dateKey(dt);
+      if(dt.getDay() === st.off || (seedBase + si*7) % 53 === 0){
+        records[key] = { off:true, "in":null, out:null, brk:0 };
+        return;
+      }
+      var r = rng(si*100003 + seedBase*7);
+      var startM = toMin(st.start), endM = toMin(st.end);
+      var inM = startM + Math.round(r()*30) - 24;        // -24〜+6分（遅刻は2割程度）
+      if(isToday){
+        // 本日分： 一部スタッフはまだ未出勤、一部は勤務中
+        if((si + dt.getDate()) % 3 === 2){ records[key] = { off:false, "in":null, out:null, brk:0 }; return; }
+        records[key] = { off:false, "in":fromMin(inM), out:null, brk:0 };
+      } else {
+        var outM = endM + Math.round(r()*45) - 10;       // -10〜+35分
+        var brk = (endM-startM >= 420) ? 60 : 45;
+        records[key] = { off:false, "in":fromMin(inM), out:fromMin(outM), brk:brk };
+      }
+    });
+  }
+}
+
+/* ステータス判定 */
+function recStatus(st, rec){
+  if(!rec || rec.off) return { label:"休み", cls:"b-off" };
+  if(!rec["in"]) return { label:"未出勤", cls:"b-absent" };
+  if(!rec.out) return { label:"勤務中", cls:"b-work" };
+  var late = toMin(rec["in"]) > toMin(st.start);
+  var early = toMin(rec.out) < toMin(st.end);
+  if(late && early) return { label:"遅刻・早退", cls:"b-late" };
+  if(late) return { label:"遅刻", cls:"b-late" };
+  if(early) return { label:"早退", cls:"b-early" };
+  return { label:"正常", cls:"b-ok" };
+}
+function workMinutes(rec){
+  if(!rec || rec.off || !rec["in"] || !rec.out) return 0;
+  return Math.max(0, toMin(rec.out) - toMin(rec["in"]) - (rec.brk||0));
+}
+
+/* ================= 本日の打刻履歴 ================= */
+var history = []; // {time, staffId, action, isNew}
+function seedHistory(){
+  var key0 = dateKey(TODAY);
+  var items = [];
+  STAFF.forEach(function(st){
+    var rec = records[st.id+"_"+key0];
+    if(rec && !rec.off && rec["in"]){
+      items.push({ time:rec["in"], staffId:st.id, action:"出勤", isNew:false });
+    }
+  });
+  items.sort(function(a,b){ return toMin(b.time)-toMin(a.time); });
+  history = items;
+}
+
+/* ================= 時計 ================= */
+function tickClock(){
+  var n = new Date();
+  document.getElementById("clock-date").textContent =
+    n.getFullYear()+"年"+(n.getMonth()+1)+"月"+n.getDate()+"日（"+WD[n.getDay()]+"）";
+  document.getElementById("clock-time").textContent = pad(n.getHours())+":"+pad(n.getMinutes());
+  document.getElementById("clock-sec").textContent = ":"+pad(n.getSeconds());
+}
+
+/* ================= 打刻画面 ================= */
+var selectedId = 1;
+function todayState(st){
+  var rec = records[st.id+"_"+dateKey(TODAY)];
+  if(rec && rec.off) return "off";
+  if(!rec || !rec["in"]) return "before";
+  if(rec.out) return "done";
+  if(breakOpen[st.id] != null) return "break";
+  return "working";
+}
+function stateLabel(s){
+  return { before:"未出勤", working:"勤務中", "break":"休憩中", done:"退勤済み", off:"本日は休み" }[s];
+}
+function renderStaffSelect(){
+  var sel = document.getElementById("staff-select");
+  sel.innerHTML = "";
+  STORES.forEach(function(store){
+    var og = document.createElement("optgroup"); og.label = store;
+    STAFF.filter(function(s){ return s.store===store; }).forEach(function(st){
+      var op = document.createElement("option");
+      op.value = st.id; op.textContent = st.name+"（"+st.start+"〜"+st.end+"）";
+      og.appendChild(op);
+    });
+    sel.appendChild(og);
+  });
+  sel.value = selectedId;
+}
+function renderChips(){
+  var wrap = document.getElementById("staff-chips");
+  wrap.innerHTML = "";
+  STAFF.forEach(function(st){
+    var s = todayState(st);
+    var b = document.createElement("button");
+    b.className = "staff-chip" + (st.id===selectedId ? " sel" : "");
+    b.innerHTML = "";
+    var nm = document.createElement("span"); nm.textContent = st.name+"（"+st.store+"）";
+    var stEl = document.createElement("span");
+    stEl.className = "st" + (s==="working"||s==="break" ? " working" : s==="done" ? " done" : "");
+    stEl.textContent = stateLabel(s);
+    b.appendChild(nm); b.appendChild(stEl);
+    b.addEventListener("click", function(){ selectedId = st.id; renderStamp(); });
+    wrap.appendChild(b);
+  });
+}
+function renderStampButtons(){
+  var st = staffById(selectedId);
+  var s = todayState(st);
+  document.getElementById("btn-in").disabled   = !(s==="before");
+  document.getElementById("btn-out").disabled  = !(s==="working");
+  document.getElementById("btn-brk").disabled  = !(s==="working");
+  document.getElementById("btn-brk2").disabled = !(s==="break");
+}
+function renderHistory(){
+  var ul = document.getElementById("history-list");
+  ul.innerHTML = "";
+  if(history.length === 0){
+    var li = document.createElement("li");
+    li.innerHTML = '<span class="empty-note">本日の打刻はまだありません。</span>';
+    ul.appendChild(li);
+  }
+  history.forEach(function(h){
+    var st = staffById(h.staffId);
+    var li = document.createElement("li");
+    var t = document.createElement("span"); t.className="h-time"; t.textContent = h.time;
+    var n = document.createElement("span"); n.textContent = st.name;
+    var s = document.createElement("span"); s.className="h-store"; s.textContent = st.store;
+    var badge = document.createElement("span");
+    badge.className = "badge " + (h.action==="出勤" ? "b-ok" : h.action==="退勤" ? "b-work" : "b-early");
+    badge.textContent = h.action;
+    li.appendChild(t); li.appendChild(n); li.appendChild(s); li.appendChild(badge);
+    if(h.isNew){ var nw=document.createElement("span"); nw.className="h-new"; nw.textContent="NEW"; li.appendChild(nw); }
+    ul.appendChild(li);
+  });
+  document.getElementById("history-count").textContent = "全"+history.length+"件";
+}
+function renderStamp(){
+  renderStaffSelect(); renderChips(); renderStampButtons(); renderHistory();
+}
+function doStamp(action){
+  var st = staffById(selectedId);
+  var now = new Date();
+  var t = pad(now.getHours())+":"+pad(now.getMinutes());
+  var key = st.id+"_"+dateKey(TODAY);
+  var rec = records[key];
+  if(!rec || rec.off){ rec = { off:false, "in":null, out:null, brk:0 }; records[key] = rec; }
+  var msg = document.getElementById("stamp-msg");
+  if(action==="出勤"){ rec["in"] = t; }
+  else if(action==="退勤"){ rec.out = t; }
+  else if(action==="休憩開始"){ breakOpen[st.id] = toMin(t); }
+  else if(action==="休憩終了"){
+    var from = breakOpen[st.id];
+    if(from != null){ rec.brk = (rec.brk||0) + Math.max(0, toMin(t)-from); delete breakOpen[st.id]; }
+  }
+  history.unshift({ time:t, staffId:st.id, action:action, isNew:true });
+  msg.className = "stamp-msg ok";
+  msg.textContent = "✓ "+st.name+" さんの「"+action+"」を "+t+" に記録しました。勤怠一覧・集計にも反映されています。";
+  renderStamp(); renderList(); renderSummary(currentStoreTab);
+}
+
+/* ================= 勤怠一覧 ================= */
+function last7Days(){
+  var arr = [];
+  for(var i=6;i>=0;i--){ var d = new Date(TODAY); d.setDate(d.getDate()-i); arr.push(d); }
+  return arr;
+}
+function renderList(){
+  var days = last7Days();
+  var f = days[0], l = days[days.length-1];
+  document.getElementById("list-range").textContent =
+    "直近7日間："+(f.getMonth()+1)+"/"+f.getDate()+"（"+WD[f.getDay()]+"）〜"+(l.getMonth()+1)+"/"+l.getDate()+"（"+WD[l.getDay()]+"）";
+  var thead = document.getElementById("list-thead");
+  thead.innerHTML = "";
+  var trh = document.createElement("tr");
+  ["スタッフ","店舗","所定"].forEach(function(h){
+    var th = document.createElement("th"); th.textContent = h; trh.appendChild(th);
+  });
+  days.forEach(function(d){
+    var th = document.createElement("th");
+    th.className = "ctr" + (dateKey(d)===dateKey(TODAY) ? " today-col" : "");
+    th.textContent = (d.getMonth()+1)+"/"+d.getDate()+"（"+WD[d.getDay()]+"）";
+    trh.appendChild(th);
+  });
+  thead.appendChild(trh);
+
+  var filter = document.getElementById("list-store-filter").value;
+  var tbody = document.getElementById("list-tbody");
+  tbody.innerHTML = "";
+  STAFF.filter(function(s){ return !filter || s.store===filter; }).forEach(function(st){
+    var tr = document.createElement("tr");
+    var tdN = document.createElement("td"); tdN.textContent = st.name; tdN.style.fontWeight = "700"; tdN.style.whiteSpace="nowrap";
+    var tdS = document.createElement("td"); tdS.textContent = st.store; tdS.style.whiteSpace="nowrap";
+    var tdT = document.createElement("td"); tdT.textContent = st.start+"〜"+st.end; tdT.className="cell-time";
+    tr.appendChild(tdN); tr.appendChild(tdS); tr.appendChild(tdT);
+    days.forEach(function(d){
+      var td = document.createElement("td");
+      if(dateKey(d)===dateKey(TODAY)) td.className = "today-col";
+      var rec = records[st.id+"_"+dateKey(d)];
+      var status = recStatus(st, rec);
+      if(!rec || rec.off){
+        td.innerHTML = '<span class="badge b-off">休み</span>';
+      } else if(!rec["in"]){
+        td.innerHTML = '<span class="badge b-absent">未出勤</span>';
+      } else {
+        var late = rec["in"] && toMin(rec["in"]) > toMin(st.start);
+        var early = rec.out && toMin(rec.out) < toMin(st.end);
+        var span = document.createElement("span"); span.className = "cell-time";
+        var inSpan = document.createElement("span"); inSpan.textContent = rec["in"]; if(late) inSpan.className="late-txt";
+        span.appendChild(inSpan);
+        span.appendChild(document.createTextNode("〜"));
+        var outSpan = document.createElement("span"); outSpan.textContent = rec.out || "―"; if(early) outSpan.className="early-txt";
+        span.appendChild(outSpan);
+        td.appendChild(span);
+        var sub = document.createElement("span"); sub.className = "cell-sub";
+        var badge = document.createElement("span"); badge.className="badge "+status.cls; badge.textContent = status.label;
+        sub.appendChild(badge);
+        if(rec.out) sub.appendChild(document.createTextNode(" "+fmtHours(workMinutes(rec))));
+        td.appendChild(sub);
+      }
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+}
+
+/* ================= 店舗別集計 ================= */
+var currentStoreTab = "";
+function staffMonthStats(st){
+  var days=0, total=0, ot=0, late=0, early=0;
+  for(var back=29; back>=0; back--){
+    var dt = new Date(TODAY); dt.setDate(dt.getDate()-back);
+    var rec = records[st.id+"_"+dateKey(dt)];
+    if(!rec || rec.off || !rec["in"] || !rec.out) continue;
+    days++;
+    total += workMinutes(rec);
+    ot += Math.max(0, toMin(rec.out) - toMin(st.end));
+    if(toMin(rec["in"]) > toMin(st.start)) late++;
+    if(toMin(rec.out) < toMin(st.end)) early++;
+  }
+  return { days:days, total:total, ot:ot, late:late, early:early };
+}
+function renderSummary(store){
+  currentStoreTab = store;
+  var wFrom = new Date(TODAY); wFrom.setDate(wFrom.getDate()-29);
+  document.getElementById("summary-month").textContent =
+    "直近30日間（"+(wFrom.getMonth()+1)+"/"+wFrom.getDate()+"〜"+(TODAY.getMonth()+1)+"/"+TODAY.getDate()+"）の集計";
+  // タブ
+  var tabs = document.getElementById("store-tabs");
+  tabs.innerHTML = "";
+  ["", ].concat(STORES).forEach(function(s){
+    var b = document.createElement("button");
+    b.textContent = s==="" ? "全店舗" : s;
+    if(s===store) b.className = "active";
+    b.addEventListener("click", function(){ renderSummary(s); });
+    tabs.appendChild(b);
+  });
+  // 集計
+  var targets = STAFF.filter(function(s){ return !store || s.store===store; });
+  var agg = { days:0, total:0, ot:0, late:0, early:0 };
+  var perStaff = targets.map(function(st){
+    var s = staffMonthStats(st);
+    agg.days+=s.days; agg.total+=s.total; agg.ot+=s.ot; agg.late+=s.late; agg.early+=s.early;
+    return { st:st, s:s };
+  });
+  var cards = [
+    { k:"総労働時間", v:fmtHours(agg.total), warn:false },
+    { k:"延べ出勤日数", v:agg.days+"<small> 日</small>", warn:false },
+    { k:"対象スタッフ", v:targets.length+"<small> 名</small>", warn:false },
+    { k:"残業時間 合計", v:fmtHours(agg.ot), warn:false },
+    { k:"遅刻 回数", v:agg.late+"<small> 回</small>", warn:agg.late>0 },
+    { k:"早退 回数", v:agg.early+"<small> 回</small>", warn:agg.early>0 }
+  ];
+  var grid = document.getElementById("stat-grid");
+  grid.innerHTML = "";
+  cards.forEach(function(c){
+    var div = document.createElement("div");
+    div.className = "stat" + (c.warn ? " warn" : "");
+    var k = document.createElement("div"); k.className="k"; k.textContent = c.k;
+    var v = document.createElement("div"); v.className="v"; v.innerHTML = c.v;
+    div.appendChild(k); div.appendChild(v); grid.appendChild(div);
+  });
+  // 店舗別バー
+  var storeTotals = STORES.map(function(s){
+    var tot = 0;
+    STAFF.filter(function(x){ return x.store===s; }).forEach(function(st){ tot += staffMonthStats(st).total; });
+    return { store:s, total:tot };
+  });
+  var maxT = Math.max.apply(null, storeTotals.map(function(x){ return x.total; }).concat([1]));
+  var bars = document.getElementById("store-bars");
+  bars.innerHTML = "";
+  storeTotals.forEach(function(x){
+    var row = document.createElement("div"); row.className="bar-row";
+    var nm = document.createElement("div"); nm.className="bar-name"; nm.textContent = x.store;
+    var track = document.createElement("div"); track.className="bar-track";
+    var fill = document.createElement("div"); fill.className="bar-fill";
+    fill.style.width = Math.round(x.total/maxT*100)+"%";
+    if(store && x.store!==store) fill.style.background = "#b9c6d2";
+    track.appendChild(fill);
+    var val = document.createElement("div"); val.className="bar-val"; val.textContent = fmtHours(x.total);
+    row.appendChild(nm); row.appendChild(track); row.appendChild(val);
+    bars.appendChild(row);
+  });
+  // スタッフ別表
+  document.getElementById("staff-sum-title").textContent =
+    "スタッフ別 集計（直近30日間）"+(store ? "／"+store : "／全店舗");
+  var tb = document.getElementById("staff-sum-tbody");
+  tb.innerHTML = "";
+  perStaff.forEach(function(p){
+    var tr = document.createElement("tr");
+    var cells = [
+      { t:p.st.name }, { t:p.st.store },
+      { t:p.s.days+"日", num:true }, { t:fmtHours(p.s.total), num:true }, { t:fmtHours(p.s.ot), num:true },
+      { t:p.s.late+"回", num:true }, { t:p.s.early+"回", num:true }
+    ];
+    cells.forEach(function(c, i){
+      var td = document.createElement("td");
+      td.textContent = c.t;
+      if(c.num) td.className = "num";
+      if(i===0) td.style.fontWeight = "700";
+      if((i===5 && p.s.late>0) || (i===6 && p.s.early>0)){ td.style.color="#b3261e"; td.style.fontWeight="700"; }
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+}
+
+/* ================= 画面切替・初期化 ================= */
+function init(){
+  genRecords();
+  seedHistory();
+  // 店舗フィルタ
+  var lf = document.getElementById("list-store-filter");
+  STORES.forEach(function(s){
+    var op = document.createElement("option"); op.value = s; op.textContent = s; lf.appendChild(op);
+  });
+  lf.addEventListener("change", renderList);
+  // ナビ
+  var navBtns = document.querySelectorAll("nav.side button");
+  navBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      navBtns.forEach(function(x){ x.classList.remove("active"); });
+      b.classList.add("active");
+      document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active"); });
+      document.getElementById("view-"+b.getAttribute("data-view")).classList.add("active");
+    });
+  });
+  // 打刻ボタン
+  document.getElementById("staff-select").addEventListener("change", function(e){
+    selectedId = parseInt(e.target.value, 10); renderStamp();
+  });
+  document.getElementById("btn-in").addEventListener("click", function(){ doStamp("出勤"); });
+  document.getElementById("btn-out").addEventListener("click", function(){ doStamp("退勤"); });
+  document.getElementById("btn-brk").addEventListener("click", function(){ doStamp("休憩開始"); });
+  document.getElementById("btn-brk2").addEventListener("click", function(){ doStamp("休憩終了"); });
+  tickClock();
+  setInterval(tickClock, 1000);
+  renderStamp(); renderList(); renderSummary("");
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
