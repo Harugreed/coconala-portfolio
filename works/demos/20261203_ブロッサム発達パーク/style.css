@@ -130,19 +130,18 @@ section { padding: 96px 0; }
 .line-card { background: #fff; border-radius: 14px; padding: 12px 14px; max-width: 92%; box-shadow: 0 1px 2px rgba(30,42,37,.08); }
 .line-card-title { font-weight: 700; font-size: 13px; color: var(--line); }
 .line-card-text { font-size: 12.5px; line-height: 1.6; }
-.line-features { margin-top: 30px; display: flex; flex-direction: column; }
-.line-feature { display: grid; grid-template-columns: 240px 1fr; gap: 24px; padding: 20px 0; border-top: 1px solid var(--border); }
-.line-feature:last-child { border-bottom: 1px solid var(--border); }
-.line-feature dt { font-weight: 700; font-size: 16.5px; }
-.line-feature dd { font-size: 15px; }
-.line-note { margin-top: 18px; font-size: 12.5px; color: #4c5a53; }
+.line-scenes { margin-top: 40px; }
+.line-scene + .line-scene { margin-top: 36px; }
+.line-scene h3 { font-family: "Zen Maru Gothic", sans-serif; font-weight: 700; font-size: 20px; line-height: 1.5; }
+.line-scene p { margin-top: 8px; font-size: 15px; max-width: 36em; }
+.line-note { margin-top: 32px; font-size: 12.5px; color: #4c5a53; }
 
 /* はじめての方へ */
 .guide-section { padding-top: 24px; }
-.guide-list { margin-top: 36px; border-top: 1px solid var(--border); }
-.guide-item { display: grid; grid-template-columns: 320px 1fr; gap: 32px; padding: 28px 0; border-bottom: 1px solid var(--border); }
+.guide-list { margin-top: 40px; max-width: 46em; }
+.guide-item + .guide-item { margin-top: 34px; }
 .guide-item h3 { font-family: "Zen Maru Gothic", sans-serif; font-weight: 700; font-size: 20px; line-height: 1.5; }
-.guide-item p { font-size: 15px; }
+.guide-item p { font-size: 15px; margin-top: 8px; }
 .guide-photo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
 .guide-photo-row img { width: 100%; height: 300px; object-fit: cover; border-radius: 20px; }
 
@@ -268,8 +267,6 @@ section { padding: 96px 0; }
   .facility-actions { flex-direction: row; flex-wrap: wrap; min-width: 0; }
   .facility-btn { justify-self: start; }
   .column-list, .for-grid { grid-template-columns: 1fr; gap: 28px; }
-  .guide-item { grid-template-columns: 1fr; gap: 8px; }
-  .line-feature { grid-template-columns: 1fr; gap: 6px; }
 }
 @media (max-width: 768px) {
   body { padding-bottom: 64px; }
