@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ブロッサム発達パーク｜児童発達支援・放課後等デイサービス検索サイト</title>
+<meta name="description" content="全国26,119件以上の発達支援施設から、お子さまに合った場所をご紹介します。3つの質問に答えるだけの無料マッチング。LINEでの相談にも対応した検索サイトです。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#top" class="logo" aria-label="ブロッサム発達パーク トップへ">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M12 21v-8" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M12 13c0-3.5-2.8-5.5-7-5.5 0 4.2 2.3 6.5 7 5.5Z" fill="#fff"/><path d="M12 11c0-3.2 2.4-5 6.5-5 0 3.9-2 6-6.5 5Z" fill="#fff" opacity=".75"/></svg>
+      </span>
+      <span class="logo-text">ブロッサム発達パーク</span>
+    </a>
+    <nav class="header-nav" aria-label="メインナビゲーション">
+      <a href="#search">施設を探す</a>
+      <a href="#line">LINEで相談</a>
+      <a href="#guide">はじめての方へ</a>
+      <a href="#column">コラム</a>
+      <a href="#for-facilities">施設運営者の方へ</a>
+    </nav>
+    <a href="#matching" class="header-cta">無料マッチングをはじめる</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ヒーロー: 巨大数字 + チャット型マッチング -->
+  <section class="hero" id="matching">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="hero-service"><span class="nb">児童発達支援・</span><span class="nb">放課後等デイサービス</span><span class="nb">検索サイト</span></p>
+        <h1 class="hero-title"><span class="nb">はじめてでも、</span><br><span class="nb">安心して選べる。</span></h1>
+        <p class="hero-number"><span class="nb">全国</span><span class="num">26,119</span><span class="nb">件以上</span></p>
+        <p class="hero-text">発達支援施設の中から、<span class="nb">お子さまに合った場所を</span><span class="nb">ご紹介します。</span><span class="nb">探し方が分からない場合は、</span><span class="nb">LINEでそのまま</span><span class="nb">ご相談いただけます。</span></p>
+      </div>
+
+      <div class="chat-panel" aria-label="うちの子ぴったりマッチングのイメージ">
+        <div class="chat-head">
+          <span class="chat-name">うちの子ぴったりマッチング</span>
+          <span class="chat-free">無料・全3問</span>
+        </div>
+        <div class="chat-body">
+          <p class="bubble bubble-site"><span class="nb">お子さまのことを、</span><span class="nb">3つだけ教えてください。</span></p>
+          <p class="bubble bubble-q">お住まいの地域はどちらですか？</p>
+          <div class="chip-row" data-chips>
+            <button type="button" class="chip">東京都</button>
+            <button type="button" class="chip">神奈川県</button>
+            <button type="button" class="chip">千葉県</button>
+            <button type="button" class="chip">その他</button>
+          </div>
+          <p class="bubble bubble-q">お子さまの年齢を教えてください。</p>
+          <div class="chip-row" data-chips>
+            <button type="button" class="chip">未就学</button>
+            <button type="button" class="chip">小学生</button>
+            <button type="button" class="chip">中学生・高校生</button>
+          </div>
+          <p class="bubble bubble-q">いちばん気になることは何ですか？</p>
+          <div class="chip-row" data-chips>
+            <button type="button" class="chip">ことばの発達</button>
+            <button type="button" class="chip">集団生活</button>
+            <button type="button" class="chip">運動・感覚</button>
+          </div>
+          <p class="bubble bubble-site">回答結果とおすすめの施設は、<span class="nb">LINEでも受け取れます。</span></p>
+        </div>
+        <a href="#facilities" class="chat-cta">おすすめの施設を見る</a>
+        <p class="chat-note">約1分で完了します。会員登録は不要です。</p>
+      </div>
+    </div>
+    <div class="container">
+      <img src="images/hero.jpg" alt="床に座って積み木で遊ぶ子どもたちと見守る先生" class="hero-photo">
+    </div>
+  </section>
+
+  <!-- かんたん検索 -->
+  <section class="search-band" id="search">
+    <div class="container">
+      <h2 class="section-title"><span class="nb">かんたん検索</span></h2>
+      <p class="section-lead"><span class="nb">エリアとサービスの種類から、</span><span class="nb">施設を絞り込めます。</span></p>
+      <div class="search-controls">
+        <div class="chip-row chip-row-area" id="areaChips" role="group" aria-label="エリア">
+          <button type="button" class="chip chip-area is-on" data-area="all">すべてのエリア</button>
+          <button type="button" class="chip chip-area" data-area="tokyo">東京都</button>
+          <button type="button" class="chip chip-area" data-area="kanagawa">神奈川県</button>
+          <button type="button" class="chip chip-area" data-area="chiba">千葉県</button>
+        </div>
+        <label class="select-wrap">サービス種別
+          <select id="typeSelect">
+            <option value="all">すべて</option>
+            <option value="jihatsu">児童発達支援</option>
+            <option value="houdei">放課後等デイサービス</option>
+          </select>
+        </label>
+        <a href="#facilities" class="search-btn" id="searchBtn">この条件で探す</a>
+      </div>
+      <p class="search-result" id="searchResult" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- LINEでつながる -->
+  <section class="line-section" id="line">
+    <div class="container line-grid">
+      <div class="phone" aria-hidden="true">
+        <div class="phone-screen">
+          <div class="phone-head">ブロッサム発達パーク</div>
+          <p class="bubble bubble-site bubble-sm">マッチング結果が届きました。</p>
+          <div class="line-card">
+            <p class="line-card-title">おすすめの施設</p>
+            <p class="line-card-text">あおぞら発達サポート<br>東京都・児童発達支援<br>空きあり</p>
+          </div>
+          <p class="bubble bubble-site bubble-sm">希望エリアに新しい施設が掲載されました。</p>
+          <p class="bubble bubble-user bubble-sm">見学の相談をしたいです</p>
+          <p class="bubble bubble-site bubble-sm">承知しました。希望日を教えてください。</p>
+        </div>
+      </div>
+      <div class="line-copy">
+        <h2 class="section-title"><span class="nb">探したあとも、</span><br><span class="nb">LINEでずっとつながる。</span></h2>
+        <p class="section-lead"><span class="nb">施設探しは、一度で終わりません。</span><span class="nb">探す・比べる・見学する流れを、</span><span class="nb">LINE公式アカウントが</span><span class="nb">そのまま受け止めます。</span></p>
+        <dl class="line-features">
+          <div class="line-feature">
+            <dt>LINEで相談</dt>
+            <dd>施設選びで迷ったら、そのままメッセージでご相談いただけます。電話が苦手な方でも、空いた時間に送れます。</dd>
+          </div>
+          <div class="line-feature">
+            <dt>マッチング結果をLINEで受け取る</dt>
+            <dd>3つの質問への回答結果とおすすめの施設がトークに届きます。あとから見返したり、ご家族と共有したりできます。</dd>
+          </div>
+          <div class="line-feature">
+            <dt>新着・空き状況をLINEでお知らせ</dt>
+            <dd>希望エリアに新しい施設が掲載されたとき、気になる施設に空きが出たときに通知します。探し直す手間がなくなります。</dd>
+          </div>
+        </dl>
+        <p class="line-note">※ 本デモでは、実際のLINEアカウントへのリンクは設置していません。導線のデザイン提案です。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- はじめての方へ -->
+  <section class="guide-section" id="guide">
+    <div class="container">
+      <h2 class="section-title"><span class="nb">はじめての方へ</span></h2>
+      <p class="section-lead"><span class="nb">利用までの流れと</span><span class="nb">知っておきたい制度を</span><span class="nb">まとめました。</span></p>
+      <div class="guide-list">
+        <article class="guide-item">
+          <h3><span class="nb">受給者証の</span><span class="nb">取得の流れ</span></h3>
+          <p>利用に必要な通所受給者証は、お住まいの自治体への申請が必要です。相談先と申請の手順を、順番にご案内します。</p>
+        </article>
+        <article class="guide-item">
+          <h3><span class="nb">利用料金の</span><span class="nb">しくみ</span></h3>
+          <p>利用料金は世帯の所得に応じた上限額が決まっています。就学前の無償化の対象になる場合もあります。</p>
+        </article>
+        <article class="guide-item">
+          <h3><span class="nb">施設の探し方と</span><span class="nb">見学のポイント</span></h3>
+          <p>候補の絞り方から、見学で確認したい点、契約までの流れまで。初めての施設選びを順番にご案内します。</p>
+        </article>
+      </div>
+      <div class="guide-photo-row">
+        <img src="images/mom.jpg" alt="自宅で子どもと遊ぶ保護者">
+        <img src="images/teacher.jpg" alt="テーブルを囲んで子どもたちと活動する先生">
+      </div>
+    </div>
+  </section>
+
+  <!-- 新着の施設 -->
+  <section class="facilities-section" id="facilities">
+    <div class="container">
+      <h2 class="section-title"><span class="nb">新着の施設</span></h2>
+      <p class="section-lead"><span class="nb">新しく掲載された施設です。</span><span class="nb">気になる施設は、</span><span class="nb">LINEでそのまま</span><span class="nb">ご相談いただけます。</span></p>
+      <p class="dummy-note">※ 施設名・エリア・空き状況は、すべてダミーの表示です。</p>
+      <div class="facility-list" id="facilityList">
+        <article class="facility" data-area="tokyo" data-type="jihatsu">
+          <img src="images/blocks.jpg" alt="先生と一緒に積み木で遊ぶ子どもたち">
+          <div class="facility-body">
+            <p class="facility-meta"><span class="nb">東京都</span>・<span class="nb">児童発達支援</span></p>
+            <h3>あおぞら発達サポート（ダミー）</h3>
+            <p>少人数のグループで、ことば・集団生活の基礎を育てます。送迎あり・土曜営業。</p>
+            <p class="facility-status"><span class="status-open">空きあり</span></p>
+          </div>
+          <a href="#line" class="facility-btn">この施設について相談する</a>
+        </article>
+        <article class="facility" data-area="kanagawa" data-type="houdei">
+          <img src="images/park.jpg" alt="公園でボール遊びをする子どもと保護者">
+          <div class="facility-body">
+            <p class="facility-meta"><span class="nb">神奈川県</span>・<span class="nb">放課後等デイサービス</span></p>
+            <h3>ひまわり放課後クラブ（ダミー）</h3>
+            <p>運動と屋外活動を中心に、放課後の時間を過ごします。学校への送迎に対応しています。</p>
+            <p class="facility-status"><span class="status-open">空きあり</span></p>
+          </div>
+          <a href="#line" class="facility-btn">この施設について相談する</a>
+        </article>
+        <article class="facility" data-area="chiba" data-type="jihatsu">
+          <img src="images/art.jpg" alt="絵を描く活動に取り組む子どもたち">
+          <div class="facility-body">
+            <p class="facility-meta"><span class="nb">千葉県</span>・<span class="nb">児童発達支援</span></p>
+            <h3>にじいろ療育ルーム（ダミー）</h3>
+            <p>製作と感覚遊びを通して、手先の動きと表現する力を伸ばします。個別支援計画を作成します。</p>
+            <p class="facility-status"><span class="status-few">残りわずか</span></p>
+          </div>
+          <a href="#line" class="facility-btn">この施設について相談する</a>
+        </article>
+      </div>
+      <p class="no-result" id="noResult" hidden>条件に合う施設は、デモ用の3件の中にはありませんでした。エリアを広げてお探しください。</p>
+    </div>
+  </section>
+
+  <!-- コラム -->
+  <section class="column-section" id="column">
+    <div class="container">
+      <h2 class="section-title"><span class="nb">お役立ちコラム</span></h2>
+      <div class="column-list">
+        <article class="column-item">
+          <h3><span class="nb">児童発達支援と</span><span class="nb">放課後等デイサービス、</span><span class="nb">どう違う？</span></h3>
+          <p>対象年齢と利用のしかたの違いを、はじめての方にも分かるようにまとめました。</p>
+        </article>
+        <article class="column-item">
+          <h3><span class="nb">受給者証の申請は、</span><span class="nb">どこに相談すればいい？</span></h3>
+          <p>自治体の窓口と相談支援事業所の役割を、申請の流れに沿ってご案内します。</p>
+        </article>
+        <article class="column-item">
+          <h3><span class="nb">見学で</span><span class="nb">聞いておきたいこと</span></h3>
+          <p>スタッフの体制、送迎の範囲、一日の過ごし方。見学の前に整理しておきたい確認点を挙げました。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 施設運営者の方へ -->
+  <section class="for-section" id="for-facilities">
+    <div class="container">
+      <h2 class="section-title section-title-light"><span class="nb">施設運営者の方へ</span></h2>
+      <p class="section-lead section-lead-light"><span class="nb">ブロッサム発達パークに、</span><span class="nb">施設情報を掲載しませんか。</span><span class="nb">全国の保護者へ、</span><span class="nb">施設の魅力を届けられます。</span></p>
+      <div class="for-grid">
+        <div class="for-item">
+          <h3>掲載ページを完全代行</h3>
+          <p>写真と紹介文の作成も含めて代行します。最短5営業日で掲載できます。</p>
+        </div>
+        <div class="for-item">
+          <h3>初期費用0円</h3>
+          <p>料金は業界最安クラスで、明瞭でシンプルな体系です。</p>
+        </div>
+        <div class="for-item">
+          <h3>合う保護者に届く</h3>
+          <p>マッチング機能で、特性と年齢が合う保護者に施設情報が届きます。</p>
+        </div>
+      </div>
+      <a href="#contact" class="for-btn">掲載について相談する</a>
+    </div>
+  </section>
+
+  <!-- 最下部CTA -->
+  <section class="contact-section" id="contact">
+    <div class="container contact-inner">
+      <h2 class="section-title"><span class="nb">まずは、</span><span class="nb">3つの質問から。</span></h2>
+      <p class="section-lead"><span class="nb">施設探しのご相談は、</span><span class="nb">マッチングとLINEで</span><span class="nb">受け付けています。</span></p>
+      <a href="#matching" class="contact-btn">無料マッチングをはじめる</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-logo">ブロッサム発達パーク</p>
+    <nav class="footer-nav" aria-label="フッターナビゲーション">
+      <a href="#search">施設を探す</a>
+      <a href="#line">LINEで相談</a>
+      <a href="#guide">はじめての方へ</a>
+      <a href="#column">コラム</a>
+      <a href="#for-facilities">施設運営者の方へ</a>
+      <a href="https://www.blossom-h-park.jp/">現行サイト</a>
+    </nav>
+    <p class="footer-op">運営：ブロッサムグループ株式会社</p>
+    <p class="footer-note">本ページは、サイトリニューアル提案のためのデモです。施設情報にはダミーを含み、写真は仮素材を使用しています。</p>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a href="#line" class="mobile-bar-line">LINEで相談する</a>
+  <a href="#matching" class="mobile-bar-match">無料マッチング</a>
+</div>
+
+<script>
+(function () {
+  // チャットパネルのチップ選択（見た目のみ・単一選択）
+  document.querySelectorAll('[data-chips]').forEach(function (row) {
+    row.addEventListener('click', function (e) {
+      if (e.target.classList.contains('chip')) {
+        row.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('is-on'); });
+        e.target.classList.add('is-on');
+      }
+    });
+  });
+  // かんたん検索: エリアチップ + 種別セレクトで施設リストを絞り込む
+  var area = 'all', type = 'all';
+  var result = document.getElementById('searchResult');
+  var noResult = document.getElementById('noResult');
+  function apply() {
+    var n = 0;
+    document.querySelectorAll('#facilityList .facility').forEach(function (f) {
+      var ok = (area === 'all' || f.dataset.area === area) && (type === 'all' || f.dataset.type === type);
+      f.style.display = ok ? '' : 'none';
+      if (ok) n++;
+    });
+    noResult.hidden = n !== 0;
+    result.textContent = 'デモ用の施設 ' + n + ' 件が条件に合いました。';
+  }
+  document.getElementById('areaChips').addEventListener('click', function (e) {
+    if (e.target.classList.contains('chip-area')) {
+      this.querySelectorAll('.chip-area').forEach(function (c) { c.classList.remove('is-on'); });
+      e.target.classList.add('is-on');
+      area = e.target.dataset.area;
+      apply();
+    }
+  });
+  document.getElementById('typeSelect').addEventListener('change', function () { type = this.value; apply(); });
+  apply();
+})();
+</script>
+</body>
+</html>

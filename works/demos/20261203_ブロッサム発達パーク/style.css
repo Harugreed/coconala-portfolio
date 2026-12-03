@@ -1,0 +1,252 @@
+:root {
+  --green: #2e7d5f;
+  --green-deep: #245c46;
+  --ink: #1e2a25;
+  --line: #06c755;
+  --tint: #edf7f3;
+  --white: #ffffff;
+  --border: #d8e6df;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Noto Sans JP", sans-serif;
+  color: var(--ink);
+  background: var(--white);
+  font-size: 16px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+.nb { white-space: nowrap; }
+.container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* ヘッダー */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255,255,255,.96);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner { display: flex; align-items: center; gap: 32px; height: 72px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-mark {
+  width: 38px; height: 38px; border-radius: 12px;
+  background: var(--green); display: grid; place-items: center; flex: none;
+}
+.logo-text { font-family: "Zen Maru Gothic", sans-serif; font-weight: 900; font-size: 19px; letter-spacing: .02em; white-space: nowrap; }
+.header-nav { display: flex; gap: 26px; margin-left: auto; }
+.header-nav a { text-decoration: none; font-size: 14px; font-weight: 500; }
+.header-nav a:hover { color: var(--green); }
+.header-cta {
+  background: var(--green); color: #fff; text-decoration: none;
+  font-weight: 700; font-size: 14px; padding: 11px 20px; border-radius: 999px; flex: none; white-space: nowrap;
+}
+.header-cta:hover { background: var(--green-deep); }
+
+/* ヒーロー */
+.hero { padding: 72px 0 0; overflow: hidden; }
+.hero-grid {
+  display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: start;
+}
+.hero-copy { animation: heroIn .8s ease-out both; }
+.hero-service { font-weight: 700; color: var(--green); font-size: 15px; letter-spacing: .06em; }
+.hero-title {
+  font-family: "Zen Maru Gothic", sans-serif; font-weight: 900;
+  font-size: 44px; line-height: 1.35; margin: 18px 0 8px;
+}
+.hero-number { display: flex; align-items: baseline; gap: 10px; font-weight: 700; margin-top: 10px; }
+.hero-number .num {
+  font-family: "Inter", sans-serif; font-weight: 800;
+  font-size: clamp(96px, 13vw, 168px); line-height: 1; color: var(--green); letter-spacing: -.01em;
+}
+.hero-number .nb { font-size: 20px; }
+.hero-text { margin-top: 22px; max-width: 30em; }
+@keyframes heroIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* チャットパネル */
+.chat-panel {
+  background: var(--tint); border: 1px solid var(--border); border-radius: 24px;
+  padding: 22px 22px 26px; animation: heroIn .8s .12s ease-out both;
+}
+.chat-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.chat-name { font-family: "Zen Maru Gothic", sans-serif; font-weight: 900; font-size: 17px; }
+.chat-free { background: var(--green); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+.chat-body { display: flex; flex-direction: column; gap: 10px; }
+.bubble {
+  background: #fff; border-radius: 16px; border-bottom-left-radius: 4px;
+  padding: 10px 14px; font-size: 14px; line-height: 1.65; max-width: 92%;
+  box-shadow: 0 1px 2px rgba(30,42,37,.06);
+}
+.bubble-q { font-weight: 500; }
+.bubble-user { align-self: flex-end; background: var(--line); color: #fff; border-radius: 16px; border-bottom-right-radius: 4px; border-bottom-left-radius: 16px; }
+.bubble-sm { font-size: 12.5px; padding: 8px 12px; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font: inherit; font-size: 13.5px; font-weight: 500; cursor: pointer;
+  background: #fff; color: var(--ink); border: 1.5px solid var(--green);
+  padding: 6px 14px; border-radius: 999px;
+}
+.chip:hover { background: var(--tint); }
+.chip.is-on { background: var(--green); color: #fff; }
+.chat-cta {
+  display: block; text-align: center; margin-top: 20px;
+  background: var(--green); color: #fff; font-weight: 700; text-decoration: none;
+  padding: 14px; border-radius: 14px; font-size: 16px;
+}
+.chat-cta:hover { background: var(--green-deep); }
+.chat-note { text-align: center; font-size: 12.5px; margin-top: 10px; color: #4c5a53; }
+.hero-photo { width: 100%; height: 380px; object-fit: cover; border-radius: 24px; margin-top: 56px; }
+
+/* セクション共通 */
+section { padding: 96px 0; }
+.section-title { font-family: "Zen Maru Gothic", sans-serif; font-weight: 900; font-size: 30px; line-height: 1.45; }
+.section-lead { margin-top: 14px; max-width: 38em; }
+.section-title-light, .section-lead-light { color: #fff; }
+
+/* 検索 */
+.search-band { background: var(--tint); padding: 72px 0; margin-top: 96px; }
+.search-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 28px; }
+.chip-area { border-color: var(--green); }
+.select-wrap { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 14.5px; }
+.select-wrap select {
+  font: inherit; font-size: 14.5px; padding: 9px 12px; border-radius: 10px;
+  border: 1.5px solid var(--green); background: #fff; color: var(--ink);
+}
+.search-btn {
+  background: var(--ink); color: #fff; text-decoration: none; font-weight: 700;
+  padding: 11px 22px; border-radius: 999px; font-size: 14.5px;
+}
+.search-result { margin-top: 16px; font-size: 13.5px; color: #4c5a53; min-height: 1.5em; }
+
+/* LINE */
+.line-grid { display: grid; grid-template-columns: 340px 1fr; gap: 64px; align-items: center; }
+.phone {
+  width: 300px; margin: 0 auto; background: #111; border-radius: 40px; padding: 12px;
+  box-shadow: 0 24px 48px rgba(30,42,37,.18);
+}
+.phone-screen { background: #8cabd8; background: linear-gradient(180deg, #a8c3e4, #8fb0d9); border-radius: 30px; padding: 16px 14px 22px; min-height: 480px; display: flex; flex-direction: column; gap: 9px; }
+.phone-head { text-align: center; font-weight: 700; font-size: 13px; color: #fff; padding: 4px 0 10px; }
+.line-card { background: #fff; border-radius: 14px; padding: 12px 14px; max-width: 92%; box-shadow: 0 1px 2px rgba(30,42,37,.08); }
+.line-card-title { font-weight: 700; font-size: 13px; color: var(--line); }
+.line-card-text { font-size: 12.5px; line-height: 1.6; }
+.line-features { margin-top: 30px; display: flex; flex-direction: column; }
+.line-feature { display: grid; grid-template-columns: 240px 1fr; gap: 24px; padding: 20px 0; border-top: 1px solid var(--border); }
+.line-feature:last-child { border-bottom: 1px solid var(--border); }
+.line-feature dt { font-weight: 700; font-size: 16.5px; }
+.line-feature dd { font-size: 15px; }
+.line-note { margin-top: 18px; font-size: 12.5px; color: #4c5a53; }
+
+/* はじめての方へ */
+.guide-section { padding-top: 24px; }
+.guide-list { margin-top: 36px; border-top: 1px solid var(--border); }
+.guide-item { display: grid; grid-template-columns: 320px 1fr; gap: 32px; padding: 28px 0; border-bottom: 1px solid var(--border); }
+.guide-item h3 { font-family: "Zen Maru Gothic", sans-serif; font-weight: 700; font-size: 20px; line-height: 1.5; }
+.guide-item p { font-size: 15px; }
+.guide-photo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+.guide-photo-row img { width: 100%; height: 300px; object-fit: cover; border-radius: 20px; }
+
+/* 施設 */
+.facilities-section { background: var(--tint); }
+.dummy-note { margin-top: 12px; font-size: 13px; color: #4c5a53; }
+.facility-list { margin-top: 32px; display: flex; flex-direction: column; gap: 24px; }
+.facility {
+  background: #fff; border-radius: 20px; padding: 20px; display: grid;
+  grid-template-columns: 260px 1fr auto; gap: 28px; align-items: center;
+}
+.facility img { width: 260px; height: 180px; object-fit: cover; border-radius: 14px; }
+.facility-meta { font-size: 13px; font-weight: 700; color: var(--green); }
+.facility h3 { font-family: "Zen Maru Gothic", sans-serif; font-weight: 700; font-size: 20px; margin: 4px 0 6px; }
+.facility-body p { font-size: 14.5px; }
+.facility-status { margin-top: 10px; }
+.status-open, .status-few { font-size: 12.5px; font-weight: 700; padding: 3px 12px; border-radius: 999px; }
+.status-open { background: var(--tint); color: var(--green-deep); border: 1px solid var(--green); }
+.status-few { background: #fdf0e4; color: #9a5a1e; border: 1px solid #e5b877; }
+.facility-btn {
+  border: 1.5px solid var(--line); color: #04963f; font-weight: 700; font-size: 14px;
+  text-decoration: none; padding: 11px 18px; border-radius: 999px; text-align: center;
+}
+.facility-btn:hover { background: var(--line); color: #fff; }
+.no-result { margin-top: 24px; font-weight: 500; }
+
+/* コラム */
+.column-list { margin-top: 36px; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 40px; }
+.column-item h3 { font-family: "Zen Maru Gothic", sans-serif; font-weight: 700; font-size: 19px; line-height: 1.55; padding-top: 16px; border-top: 3px solid var(--green); }
+.column-item p { font-size: 14.5px; margin-top: 10px; }
+
+/* 施設運営者 */
+.for-section { background: var(--green-deep); }
+.for-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; margin-top: 40px; }
+.for-item h3 { font-family: "Zen Maru Gothic", sans-serif; font-weight: 700; font-size: 19px; color: #fff; }
+.for-item p { color: #dcebe3; font-size: 14.5px; margin-top: 8px; }
+.for-btn {
+  display: inline-block; margin-top: 44px; background: #fff; color: var(--green-deep);
+  font-weight: 700; text-decoration: none; padding: 13px 28px; border-radius: 999px;
+}
+
+/* 最下部CTA */
+.contact-inner { text-align: center; }
+.contact-section .section-lead { margin-left: auto; margin-right: auto; }
+.contact-btn {
+  display: inline-block; margin-top: 30px; background: var(--green); color: #fff;
+  font-weight: 700; font-size: 17px; text-decoration: none; padding: 16px 40px; border-radius: 999px;
+}
+.contact-btn:hover { background: var(--green-deep); }
+
+/* フッター */
+.site-footer { background: var(--ink); color: #cfd8d3; padding: 56px 0 96px; }
+.footer-logo { font-family: "Zen Maru Gothic", sans-serif; font-weight: 900; font-size: 20px; color: #fff; }
+.footer-nav { display: flex; flex-wrap: wrap; gap: 22px; margin: 22px 0; }
+.footer-nav a { text-decoration: none; font-size: 14px; }
+.footer-nav a:hover { color: #fff; }
+.footer-op { font-size: 14px; }
+.footer-note { font-size: 12.5px; margin-top: 14px; color: #93a29a; max-width: 44em; }
+
+/* スマホ固定バー */
+.mobile-bar { display: none; }
+
+@media (max-width: 900px) {
+  .header-nav { display: none; }
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .line-grid { grid-template-columns: 1fr; gap: 44px; }
+  .facility { grid-template-columns: 1fr; gap: 16px; }
+  .facility img { width: 100%; height: 210px; }
+  .facility-btn { justify-self: start; }
+  .column-list, .for-grid { grid-template-columns: 1fr; gap: 28px; }
+  .guide-item { grid-template-columns: 1fr; gap: 8px; }
+  .line-feature { grid-template-columns: 1fr; gap: 6px; }
+}
+@media (max-width: 768px) {
+  body { padding-bottom: 64px; }
+  section { padding: 64px 0; }
+  .search-band { padding: 56px 0; margin-top: 64px; }
+  .hero { padding-top: 44px; }
+  .hero-title { font-size: 30px; }
+  .hero-number { flex-wrap: wrap; }
+  .hero-number .num { font-size: 72px; }
+  .hero-number .nb { font-size: 16px; }
+  .header-inner { gap: 12px; height: 60px; }
+  .logo { gap: 7px; }
+  .logo-mark { width: 32px; height: 32px; border-radius: 10px; }
+  .chat-name { font-size: 15px; }
+  .chat-free { font-size: 11px; padding: 2px 8px; }
+  .hero-photo { height: 240px; margin-top: 40px; }
+  .section-title { font-size: 24px; }
+  .guide-photo-row { grid-template-columns: 1fr; }
+  .guide-photo-row img { height: 230px; }
+  .logo-text { font-size: 16.5px; }
+  .header-cta { font-size: 12.5px; padding: 9px 14px; }
+  .mobile-bar {
+    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    background: #fff; border-top: 1px solid var(--border); padding: 10px 14px; gap: 10px;
+  }
+  .mobile-bar a { flex: 1; text-align: center; text-decoration: none; font-weight: 700; font-size: 14.5px; padding: 12px 6px; border-radius: 12px; }
+  .mobile-bar-line { background: var(--line); color: #fff; }
+  @media (max-width: 480px) {
+    .logo-text { font-size: 14.5px; }
+    .header-cta { font-size: 11.5px; padding: 8px 12px; }
+    .container { padding: 0 16px; }
+  }
+  .mobile-bar-match { border: 1.5px solid var(--green); color: var(--green); flex: .8; }
+  .site-footer { padding-bottom: 40px; }
+}
