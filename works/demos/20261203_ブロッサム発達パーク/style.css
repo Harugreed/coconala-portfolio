@@ -136,12 +136,28 @@ section { padding: 96px 0; }
 .line-scene p { margin-top: 8px; font-size: 15px; max-width: 36em; }
 .line-note { margin-top: 32px; font-size: 12.5px; color: #4c5a53; }
 
-/* はじめての方へ */
+/* はじめての方へ（利用までの流れ） */
 .guide-section { padding-top: 24px; }
-.guide-list { margin-top: 40px; max-width: 46em; }
-.guide-item + .guide-item { margin-top: 34px; }
-.guide-item h3 { font-family: "Zen Maru Gothic", sans-serif; font-weight: 700; font-size: 20px; line-height: 1.5; }
-.guide-item p { font-size: 15px; margin-top: 8px; }
+.guide-flow { position: relative; margin-top: 48px; max-width: 46em; }
+.guide-flow::before {
+  content: ""; position: absolute; top: 16px; bottom: 16px; left: 39px;
+  width: 2px; background: var(--border);
+}
+.guide-step { position: relative; display: grid; grid-template-columns: 80px 1fr; gap: 30px; }
+.guide-step + .guide-step { margin-top: 46px; }
+.guide-step-num {
+  font-family: "Inter", sans-serif; font-weight: 800; font-size: 68px; line-height: 1;
+  color: var(--green); text-align: center; background: #fff;
+  position: relative; z-index: 1; align-self: start; padding: 4px 0;
+}
+.guide-step:not(:last-child)::after {
+  content: ""; position: absolute; left: 40px; bottom: -28px; transform: translateX(-50%);
+  border-left: 7px solid transparent; border-right: 7px solid transparent;
+  border-top: 10px solid var(--green); z-index: 1;
+}
+.guide-step-body { padding-top: 10px; }
+.guide-step-body h3 { font-family: "Zen Maru Gothic", sans-serif; font-weight: 700; font-size: 21px; line-height: 1.5; }
+.guide-step-body p { font-size: 15px; margin-top: 8px; }
 .guide-photo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
 .guide-photo-row img { width: 100%; height: 300px; object-fit: cover; border-radius: 20px; }
 
@@ -284,6 +300,14 @@ section { padding: 96px 0; }
   .chat-free { font-size: 11px; padding: 2px 8px; }
   .hero-photo { height: 240px; margin-top: 40px; }
   .section-title { font-size: 24px; }
+  .guide-flow { margin-top: 40px; }
+  .guide-flow::before { left: 27px; }
+  .guide-step { grid-template-columns: 56px 1fr; gap: 20px; }
+  .guide-step + .guide-step { margin-top: 40px; }
+  .guide-step-num { font-size: 48px; }
+  .guide-step:not(:last-child)::after { left: 28px; bottom: -25px; }
+  .guide-step-body { padding-top: 6px; }
+  .guide-step-body h3 { font-size: 19px; }
   .guide-photo-row { grid-template-columns: 1fr; }
   .guide-photo-row img { height: 230px; }
   .logo-text { font-size: 16.5px; }
