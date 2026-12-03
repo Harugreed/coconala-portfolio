@@ -92,6 +92,7 @@
           <button type="button" class="chip chip-area" data-area="kanagawa">神奈川県</button>
           <button type="button" class="chip chip-area" data-area="chiba">千葉県</button>
         </div>
+        <button type="button" class="chip chip-avail" id="availToggle" aria-pressed="false">空きありのみ</button>
         <label class="select-wrap">サービス種別
           <select id="typeSelect">
             <option value="all">すべて</option>
@@ -176,7 +177,7 @@
       <p class="section-lead"><span class="nb">新しく掲載された施設です。</span><span class="nb">気になる施設は、</span><span class="nb">LINEでそのまま</span><span class="nb">ご相談いただけます。</span></p>
       <p class="dummy-note">※ 施設名・エリア・空き状況は、すべてダミーの表示です。</p>
       <div class="facility-list" id="facilityList">
-        <article class="facility" data-area="tokyo" data-type="jihatsu">
+        <article class="facility" data-area="tokyo" data-type="jihatsu" data-avail="open">
           <img src="images/blocks.jpg" alt="先生と一緒に積み木で遊ぶ子どもたち">
           <div class="facility-body">
             <p class="facility-meta"><span class="nb">東京都</span>・<span class="nb">児童発達支援</span></p>
@@ -184,9 +185,12 @@
             <p>少人数のグループで、ことば・集団生活の基礎を育てます。送迎あり・土曜営業。</p>
             <p class="facility-status"><span class="status-open">空きあり</span></p>
           </div>
-          <a href="#line" class="facility-btn">この施設について相談する</a>
+          <div class="facility-actions">
+            <button type="button" class="fav-btn" data-fav aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg>お気に入り</button>
+            <a href="#line" class="facility-btn">この施設について相談する</a>
+          </div>
         </article>
-        <article class="facility" data-area="kanagawa" data-type="houdei">
+        <article class="facility" data-area="kanagawa" data-type="houdei" data-avail="open">
           <img src="images/park.jpg" alt="公園でボール遊びをする子どもと保護者">
           <div class="facility-body">
             <p class="facility-meta"><span class="nb">神奈川県</span>・<span class="nb">放課後等デイサービス</span></p>
@@ -194,9 +198,12 @@
             <p>運動と屋外活動を中心に、放課後の時間を過ごします。学校への送迎に対応しています。</p>
             <p class="facility-status"><span class="status-open">空きあり</span></p>
           </div>
-          <a href="#line" class="facility-btn">この施設について相談する</a>
+          <div class="facility-actions">
+            <button type="button" class="fav-btn" data-fav aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg>お気に入り</button>
+            <a href="#line" class="facility-btn">この施設について相談する</a>
+          </div>
         </article>
-        <article class="facility" data-area="chiba" data-type="jihatsu">
+        <article class="facility" data-area="chiba" data-type="jihatsu" data-avail="few">
           <img src="images/art.jpg" alt="絵を描く活動に取り組む子どもたち">
           <div class="facility-body">
             <p class="facility-meta"><span class="nb">千葉県</span>・<span class="nb">児童発達支援</span></p>
@@ -204,10 +211,33 @@
             <p>製作と感覚遊びを通して、手先の動きと表現する力を伸ばします。個別支援計画を作成します。</p>
             <p class="facility-status"><span class="status-few">残りわずか</span></p>
           </div>
-          <a href="#line" class="facility-btn">この施設について相談する</a>
+          <div class="facility-actions">
+            <button type="button" class="fav-btn" data-fav aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg>お気に入り</button>
+            <a href="#line" class="facility-btn">この施設について相談する</a>
+          </div>
+        </article>
+        <article class="facility" data-area="tokyo" data-type="houdei" data-avail="full">
+          <img src="images/teacher.jpg" alt="テーブルを囲んで子どもたちと活動する先生">
+          <div class="facility-body">
+            <p class="facility-meta"><span class="nb">東京都</span>・<span class="nb">放課後等デイサービス</span></p>
+            <h3>そらいろ放課後クラブ（ダミー）</h3>
+            <p>学習支援と創作活動を中心に、放課後を落ち着いて過ごせます。下校時のお迎えに対応しています。</p>
+            <p class="facility-status"><span class="status-full">空きなし</span></p>
+          </div>
+          <div class="facility-actions">
+            <button type="button" class="fav-btn" data-fav aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8Z"/></svg>お気に入り</button>
+            <a href="#line" class="facility-btn">この施設について相談する</a>
+          </div>
         </article>
       </div>
-      <p class="no-result" id="noResult" hidden>条件に合う施設は、デモ用の3件の中にはありませんでした。エリアを広げてお探しください。</p>
+      <div class="compare" id="compare">
+        <h3 class="compare-title">お気に入りの比較</h3>
+        <p class="compare-empty" id="compareEmpty">お気に入りに追加した施設が、ここに並びます。</p>
+        <div class="compare-scroll" id="compareScroll" hidden>
+          <table class="compare-table" id="compareTable"></table>
+        </div>
+      </div>
+      <p class="no-result" id="noResult" hidden>条件に合う施設は、デモ用の施設の中にはありませんでした。エリアを広げてお探しください。</p>
     </div>
   </section>
 
@@ -251,7 +281,25 @@
           <p>マッチング機能で、特性と年齢が合う保護者に施設情報が届きます。</p>
         </div>
       </div>
-      <a href="#contact" class="for-btn">掲載について相談する</a>
+      <div class="for-actions">
+        <a href="#facility-form" class="for-btn">掲載について相談する</a>
+        <a href="#facility-form" class="for-btn for-btn-outline">資料請求する</a>
+      </div>
+      <div class="for-form-wrap" id="facility-form">
+        <h3 class="for-form-title">掲載相談フォーム</h3>
+        <p class="for-form-lead">掲載のご相談と資料請求は、こちらのフォームから受け付けています。</p>
+        <form class="for-form" id="facilityForm">
+          <label>施設名<input type="text" name="facility-name" autocomplete="organization"></label>
+          <label>ご担当者名<input type="text" name="person-name" autocomplete="name"></label>
+          <label>メールアドレス<input type="email" name="email" autocomplete="email"></label>
+          <label>電話番号<input type="tel" name="tel" autocomplete="tel"></label>
+          <label class="for-form-wide">ご相談内容<textarea name="message" rows="4"></textarea></label>
+          <div class="for-form-wide">
+            <button type="submit" class="for-form-btn">送信する</button>
+            <p class="for-form-done" id="formDone" hidden>送信を受け付けました（デモのため、実際には送信されません）。</p>
+          </div>
+        </form>
+      </div>
     </div>
   </section>
 
@@ -282,9 +330,15 @@
   </div>
 </footer>
 
+<a href="#contact" class="consult-fab">
+  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+  <span>相談する</span>
+</a>
+
 <div class="mobile-bar">
   <a href="#line" class="mobile-bar-line">LINEで相談する</a>
   <a href="#matching" class="mobile-bar-match">無料マッチング</a>
+  <a href="#contact" class="mobile-bar-consult">相談する</a>
 </div>
 
 <script>
@@ -298,14 +352,16 @@
       }
     });
   });
-  // かんたん検索: エリアチップ + 種別セレクトで施設リストを絞り込む
-  var area = 'all', type = 'all';
+  // かんたん検索: エリアチップ + 種別セレクト + 空きありのみで施設リストを絞り込む
+  var area = 'all', type = 'all', availOnly = false;
   var result = document.getElementById('searchResult');
   var noResult = document.getElementById('noResult');
   function apply() {
     var n = 0;
     document.querySelectorAll('#facilityList .facility').forEach(function (f) {
-      var ok = (area === 'all' || f.dataset.area === area) && (type === 'all' || f.dataset.type === type);
+      var ok = (area === 'all' || f.dataset.area === area)
+        && (type === 'all' || f.dataset.type === type)
+        && (!availOnly || f.dataset.avail !== 'full');
       f.style.display = ok ? '' : 'none';
       if (ok) n++;
     });
@@ -321,7 +377,87 @@
     }
   });
   document.getElementById('typeSelect').addEventListener('change', function () { type = this.value; apply(); });
+  var availToggle = document.getElementById('availToggle');
+  availToggle.addEventListener('click', function () {
+    availOnly = !availOnly;
+    availToggle.classList.toggle('is-on', availOnly);
+    availToggle.setAttribute('aria-pressed', String(availOnly));
+    apply();
+  });
   apply();
+
+  // お気に入り・比較: カードのボタンで登録し、比較表に並べる
+  var favs = [];
+  var compareEmpty = document.getElementById('compareEmpty');
+  var compareScroll = document.getElementById('compareScroll');
+  var compareTable = document.getElementById('compareTable');
+  function facilityData(f) {
+    return {
+      name: f.querySelector('h3').textContent,
+      meta: f.querySelector('.facility-meta').textContent.replace(/\s+/g, ' ').trim(),
+      status: f.querySelector('.facility-status span').textContent,
+      desc: f.querySelector('.facility-body p:not(.facility-meta):not(.facility-status)').textContent
+    };
+  }
+  function renderCompare() {
+    compareTable.textContent = '';
+    if (!favs.length) {
+      compareEmpty.hidden = false;
+      compareScroll.hidden = true;
+      return;
+    }
+    compareEmpty.hidden = true;
+    compareScroll.hidden = false;
+    var thead = document.createElement('thead');
+    var htr = document.createElement('tr');
+    var th0 = document.createElement('th');
+    th0.textContent = '施設名';
+    htr.appendChild(th0);
+    favs.forEach(function (f) {
+      var th = document.createElement('th');
+      th.textContent = facilityData(f).name;
+      htr.appendChild(th);
+    });
+    thead.appendChild(htr);
+    compareTable.appendChild(thead);
+    var tbody = document.createElement('tbody');
+    [['エリアとサービス種別', 'meta'], ['空き状況', 'status'], ['特徴', 'desc']].forEach(function (r) {
+      var tr = document.createElement('tr');
+      var th = document.createElement('th');
+      th.textContent = r[0];
+      tr.appendChild(th);
+      favs.forEach(function (f) {
+        var td = document.createElement('td');
+        td.textContent = facilityData(f)[r[1]];
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    compareTable.appendChild(tbody);
+  }
+  document.querySelectorAll('[data-fav]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var card = btn.closest('.facility');
+      var i = favs.indexOf(card);
+      if (i >= 0) {
+        favs.splice(i, 1);
+        btn.classList.remove('is-on');
+        btn.setAttribute('aria-pressed', 'false');
+      } else {
+        favs.push(card);
+        btn.classList.add('is-on');
+        btn.setAttribute('aria-pressed', 'true');
+      }
+      renderCompare();
+    });
+  });
+  renderCompare();
+
+  // 施設向けフォーム: デモのため送信はせず、受け付け表示のみ
+  document.getElementById('facilityForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('formDone').hidden = false;
+  });
 })();
 </script>
 </body>

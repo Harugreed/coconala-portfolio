@@ -159,15 +159,37 @@ section { padding: 96px 0; }
 .facility h3 { font-family: "Zen Maru Gothic", sans-serif; font-weight: 700; font-size: 20px; margin: 4px 0 6px; }
 .facility-body p { font-size: 14.5px; }
 .facility-status { margin-top: 10px; }
-.status-open, .status-few { font-size: 12.5px; font-weight: 700; padding: 3px 12px; border-radius: 999px; }
+.status-open, .status-few, .status-full { font-size: 12.5px; font-weight: 700; padding: 3px 12px; border-radius: 999px; }
 .status-open { background: var(--tint); color: var(--green-deep); border: 1px solid var(--green); }
 .status-few { background: #fdf0e4; color: #9a5a1e; border: 1px solid #e5b877; }
+.status-full { background: #f2f3f0; color: #68736c; border: 1px solid #c9cdc6; }
+.facility-actions { display: flex; flex-direction: column; gap: 10px; min-width: 196px; }
 .facility-btn {
   border: 1.5px solid var(--line); color: #04963f; font-weight: 700; font-size: 14px;
-  text-decoration: none; padding: 11px 18px; border-radius: 999px; text-align: center;
+  text-decoration: none; padding: 11px 18px; border-radius: 999px; text-align: center; white-space: nowrap;
 }
 .facility-btn:hover { background: var(--line); color: #fff; }
+.fav-btn {
+  font: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px;
+  background: #fff; color: var(--ink); border: 1.5px solid var(--border);
+  font-weight: 700; font-size: 13.5px; padding: 10px 16px; border-radius: 999px; white-space: nowrap;
+}
+.fav-btn svg { width: 16px; height: 16px; fill: none; stroke: var(--green); stroke-width: 2; flex: none; }
+.fav-btn:hover { border-color: var(--green); }
+.fav-btn.is-on { background: var(--tint); border-color: var(--green); color: var(--green-deep); }
+.fav-btn.is-on svg { fill: var(--green); }
 .no-result { margin-top: 24px; font-weight: 500; }
+
+/* お気に入りの比較 */
+.compare { margin-top: 40px; background: #fff; border-radius: 20px; padding: 28px; }
+.compare-title { font-family: "Zen Maru Gothic", sans-serif; font-weight: 700; font-size: 20px; }
+.compare-empty { margin-top: 10px; font-size: 14.5px; color: #4c5a53; }
+.compare-scroll { overflow-x: auto; margin-top: 18px; }
+.compare-table { border-collapse: collapse; width: 100%; min-width: 540px; font-size: 14px; line-height: 1.65; }
+.compare-table th, .compare-table td { border: 1px solid var(--border); padding: 10px 14px; text-align: left; vertical-align: top; }
+.compare-table thead th { background: var(--tint); font-family: "Zen Maru Gothic", sans-serif; font-size: 15px; }
+.compare-table tbody th { background: #fbfcfb; font-weight: 700; white-space: nowrap; width: 132px; }
+.compare-table th:first-child { position: sticky; left: 0; z-index: 1; }
 
 /* コラム */
 .column-list { margin-top: 36px; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 40px; }
@@ -179,10 +201,31 @@ section { padding: 96px 0; }
 .for-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; margin-top: 40px; }
 .for-item h3 { font-family: "Zen Maru Gothic", sans-serif; font-weight: 700; font-size: 19px; color: #fff; }
 .for-item p { color: #dcebe3; font-size: 14.5px; margin-top: 8px; }
+.for-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 44px; }
 .for-btn {
-  display: inline-block; margin-top: 44px; background: #fff; color: var(--green-deep);
+  display: inline-block; background: #fff; color: var(--green-deep);
   font-weight: 700; text-decoration: none; padding: 13px 28px; border-radius: 999px;
 }
+.for-btn-outline { background: transparent; color: #fff; border: 1.5px solid #fff; }
+.for-form-wrap {
+  margin-top: 48px; scroll-margin-top: 96px;
+  border: 1px solid rgba(255,255,255,.35); border-radius: 20px; padding: 32px;
+}
+.for-form-title { font-family: "Zen Maru Gothic", sans-serif; font-weight: 700; font-size: 21px; color: #fff; }
+.for-form-lead { color: #dcebe3; font-size: 14.5px; margin-top: 8px; }
+.for-form { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.for-form label { display: flex; flex-direction: column; gap: 6px; color: #fff; font-size: 13.5px; font-weight: 700; }
+.for-form input, .for-form textarea {
+  font: inherit; font-size: 14.5px; font-weight: 400; color: var(--ink);
+  background: #fff; border: none; border-radius: 10px; padding: 11px 12px; width: 100%;
+}
+.for-form-wide { grid-column: 1 / -1; }
+.for-form-btn {
+  font: inherit; cursor: pointer; background: #fff; color: var(--green-deep);
+  font-weight: 700; font-size: 15px; border: none; padding: 13px 44px; border-radius: 999px;
+}
+.for-form-btn:hover { background: var(--tint); }
+.for-form-done { color: #fff; font-size: 14px; margin-top: 14px; }
 
 /* 最下部CTA */
 .contact-inner { text-align: center; }
@@ -202,6 +245,17 @@ section { padding: 96px 0; }
 .footer-op { font-size: 14px; }
 .footer-note { font-size: 12.5px; margin-top: 14px; color: #93a29a; max-width: 44em; }
 
+/* 常時表示の相談ボタン（デスクトップ: 右下フローティング） */
+.consult-fab {
+  position: fixed; right: 24px; bottom: 24px; z-index: 70;
+  display: flex; align-items: center; gap: 9px;
+  background: var(--green); color: #fff; text-decoration: none;
+  font-weight: 700; font-size: 15px; white-space: nowrap;
+  padding: 14px 24px; border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(30,42,37,.28);
+}
+.consult-fab:hover { background: var(--green-deep); }
+
 /* スマホ固定バー */
 .mobile-bar { display: none; }
 
@@ -211,6 +265,7 @@ section { padding: 96px 0; }
   .line-grid { grid-template-columns: 1fr; gap: 44px; }
   .facility { grid-template-columns: 1fr; gap: 16px; }
   .facility img { width: 100%; height: 210px; }
+  .facility-actions { flex-direction: row; flex-wrap: wrap; min-width: 0; }
   .facility-btn { justify-self: start; }
   .column-list, .for-grid { grid-template-columns: 1fr; gap: 28px; }
   .guide-item { grid-template-columns: 1fr; gap: 8px; }
@@ -242,10 +297,16 @@ section { padding: 96px 0; }
   }
   .mobile-bar a { flex: 1; text-align: center; text-decoration: none; font-weight: 700; font-size: 14.5px; padding: 12px 6px; border-radius: 12px; }
   .mobile-bar-line { background: var(--line); color: #fff; }
+  .mobile-bar-consult { background: var(--green); color: #fff; }
+  .consult-fab { display: none; }
+  .for-form { grid-template-columns: 1fr; }
+  .for-form-wrap { padding: 24px 20px; }
+  .compare { padding: 22px 18px; }
   @media (max-width: 480px) {
     .logo-text { font-size: 14.5px; }
     .header-cta { font-size: 11.5px; padding: 8px 12px; }
     .container { padding: 0 16px; }
+    .mobile-bar a { font-size: 13px; padding: 12px 2px; }
   }
   .mobile-bar-match { border: 1.5px solid var(--green); color: var(--green); flex: .8; }
   .site-footer { padding-bottom: 40px; }
