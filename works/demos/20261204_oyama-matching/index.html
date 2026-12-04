@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>おやまタスク便｜地域密着型マッチングMVP 触れるデモ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-note">これは提案用の試作デモです。表示される<span class="nowrap">サービス名・料金・人名・件数</span>は、すべて架空のサンプルデータです。実際の決済や通知送信は行われません。</div>
+
+<header class="head">
+  <div class="head-inner">
+    <div class="brand">OYAMA TASK MATCHING — MVP DEMO</div>
+    <h1>おやまタスク便｜<span class="nowrap">地域密着型マッチング</span> <span class="nowrap">触れるデモ</span></h1>
+    <p>小山市エリアの短時間タスクマッチングを想定したMVPの画面デモです。依頼者・スタッフ・管理画面の3つが連動して動きます。</p>
+  </div>
+</header>
+
+<div class="howto">
+  <div class="howto-inner"><b>触り方：</b><span class="nowrap">①「依頼者」タブで依頼を作成</span> → <span class="nowrap">②「スタッフ」タブで受諾し、PINを照合</span> → <span class="nowrap">③「管理画面」タブで集計を確認</span>できます。</div>
+</div>
+
+<nav class="tabs">
+  <button class="tab active" data-view="client">依頼者</button>
+  <button class="tab" data-view="staff">スタッフ</button>
+  <button class="tab" data-view="admin">管理画面</button>
+</nav>
+
+<div class="panel">
+<div class="panel-inner">
+
+  <!-- ================= 依頼者ビュー ================= -->
+  <section class="view active" id="view-client">
+    <div class="phone">
+
+      <!-- C1: タスク選択 -->
+      <div class="screen active" id="c-menu">
+        <div class="step-label">STEP 1 / 4</div>
+        <div class="step-dots"><span class="on"></span><span></span><span></span><span></span></div>
+        <h2>どのタスクを<span class="nowrap">依頼しますか</span></h2>
+        <div id="menu-list"></div>
+        <button class="btn btn-blue" id="c-to-form" disabled>選んだタスクで進む</button>
+        <p class="fine">料金は目安です。スタッフ決定後に変わることはありません。</p>
+      </div>
+
+      <!-- C2: 入力 -->
+      <div class="screen" id="c-form">
+        <div class="step-label">STEP 2 / 4</div>
+        <div class="step-dots"><span class="on"></span><span class="on"></span><span></span><span></span></div>
+        <h2>依頼の内容を<span class="nowrap">入力してください</span></h2>
+        <dl class="staff-card" style="margin-bottom:16px;">
+          <div><dt>タスク</dt><dd id="f-menu-name">—</dd></div>
+          <div><dt>料金（目安）</dt><dd id="f-menu-price">—</dd></div>
+        </dl>
+        <div class="field">
+          <label for="f-name">お名前</label>
+          <input type="text" id="f-name" value="依頼者A">
+        </div>
+        <div class="field">
+          <label for="f-date">希望日</label>
+          <select id="f-date">
+            <option value="本日">本日</option>
+            <option value="明日">明日</option>
+            <option value="明後日">明後日</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-time">開始時刻</label>
+          <select id="f-time">
+            <option>9:00</option><option>10:00</option><option selected>11:00</option>
+            <option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-area">エリア</label>
+          <select id="f-area">
+            <option>小山市中心部</option><option>小山市北部</option>
+            <option>小山市南部</option><option>小山市東部</option><option>小山市西部</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-people">必要な人数</label>
+          <select id="f-people">
+            <option value="1">1名</option><option value="2">2名</option><option value="3">3名</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-memo">スタッフへのメモ（任意）</label>
+          <textarea id="f-memo" placeholder="例：玄関先に荷物を置いてあります"></textarea>
+        </div>
+        <button class="btn btn-blue" id="c-to-pay">内容を確認してお支払いへ</button>
+        <button class="btn btn-sub" data-goto="c-menu">タスク選択に戻る</button>
+      </div>
+
+      <!-- C3: 決済モック -->
+      <div class="screen" id="c-pay">
+        <div class="step-label">STEP 3 / 4</div>
+        <div class="step-dots"><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+        <h2>事前決済の<span class="nowrap">確認</span></h2>
+        <table class="sum-table">
+          <tr><td id="p-menu">—</td><td class="r num" id="p-price">—</td></tr>
+          <tr><td>日時</td><td class="r" id="p-when">—</td></tr>
+          <tr><td>エリア</td><td class="r" id="p-area">—</td></tr>
+          <tr class="total"><td>お支払い合計</td><td class="r num" id="p-total">—</td></tr>
+        </table>
+        <div class="mock-note">デモのため、実際の決済は行われません。カード情報は入力しても送信されません。本番ではStripe等の決済サービスと連携します。</div>
+        <div class="field">
+          <label for="p-card">カード番号</label>
+          <input type="text" id="p-card" value="4242 4242 4242 4242" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="p-exp">有効期限／セキュリティコード</label>
+          <input type="text" id="p-exp" value="12 / 28 ・ 123">
+        </div>
+        <button class="btn btn-blue" id="c-do-pay">支払って依頼を確定する</button>
+        <button class="btn btn-sub" data-goto="c-form">入力に戻る</button>
+      </div>
+
+      <!-- C4: PIN・進行確認 -->
+      <div class="screen" id="c-progress">
+        <div class="step-label">STEP 4 / 4</div>
+        <div class="step-dots"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></div>
+        <h2>依頼が<span class="nowrap">確定しました</span></h2>
+        <div class="pin-box">
+          <div class="pl">当日の照合用PIN</div>
+          <div class="pv num" id="my-pin">----</div>
+          <div class="pd">スタッフが到着したら、この4桁をスタッフの画面で照合します。PINが一致するまで作業は始まりません。</div>
+        </div>
+        <ol class="stepper" id="my-stepper"></ol>
+        <dl class="staff-card" id="my-staff-card" style="display:none;">
+          <div><dt>担当スタッフ</dt><dd id="my-staff-name">—</dd></div>
+          <div><dt>タスク</dt><dd id="my-task-name">—</dd></div>
+          <div><dt>日時</dt><dd id="my-when">—</dd></div>
+        </dl>
+        <div class="notif">
+          <h3>通知の履歴（モック）</h3>
+          <ul id="my-notifs"></ul>
+        </div>
+        <div class="ok-msg" id="my-report" style="display:none;"></div>
+        <button class="btn btn-outline" id="c-new">新しい依頼を作る</button>
+        <p class="fine">スタッフタブでは、この依頼へのオファー対応を体験できます。</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= スタッフビュー ================= -->
+  <section class="view" id="view-staff">
+    <div class="phone">
+
+      <!-- S1: オファー一覧 -->
+      <div class="screen active" id="s-list">
+        <div class="step-label">スタッフ用</div>
+        <h2>届いている<span class="nowrap">オファー</span></h2>
+        <p style="font-size:13px; color:var(--sub); margin-bottom:14px;">あなたは「スタッフB（伊藤）」として操作しています。受諾できる依頼が表示されます。</p>
+        <div id="offer-list"></div>
+      </div>
+
+      <!-- S2: 詳細・受諾〜作業 -->
+      <div class="screen" id="s-detail">
+        <div class="step-label">スタッフ用</div>
+        <h2 id="s-title">依頼の詳細</h2>
+        <dl class="staff-card">
+          <div><dt>タスク</dt><dd id="s-menu">—</dd></div>
+          <div><dt>依頼者</dt><dd id="s-client">—</dd></div>
+          <div><dt>日時</dt><dd id="s-when">—</dd></div>
+          <div><dt>エリア</dt><dd id="s-area">—</dd></div>
+          <div><dt>報酬</dt><dd id="s-price">—</dd></div>
+          <div><dt>状態</dt><dd id="s-status">—</dd></div>
+        </dl>
+        <p id="s-memo" style="font-size:13px; margin-bottom:14px;"></p>
+
+        <div id="s-phase-accept">
+          <button class="btn btn-blue" id="s-accept">この依頼を受諾する</button>
+        </div>
+
+        <div id="s-phase-pin" style="display:none;">
+          <p style="font-size:13px; margin-bottom:4px;">現地に到着したら、依頼者の画面に表示されている<span class="nowrap">4桁のPIN</span>を入力してください。</p>
+          <div class="pin-input">
+            <input type="text" inputmode="numeric" maxlength="1" class="pin-d">
+            <input type="text" inputmode="numeric" maxlength="1" class="pin-d">
+            <input type="text" inputmode="numeric" maxlength="1" class="pin-d">
+            <input type="text" inputmode="numeric" maxlength="1" class="pin-d">
+          </div>
+          <div class="err" id="pin-err"></div>
+          <button class="btn btn-blue" id="s-check-pin">PINを照合する</button>
+          <p class="fine">デモのヒント：依頼者タブの進行画面にPINが表示されています。</p>
+        </div>
+
+        <div id="s-phase-work" style="display:none;">
+          <div class="ok-msg">PINが一致しました。本人確認が取れています。</div>
+          <button class="btn btn-blue" id="s-start">作業を開始する</button>
+        </div>
+
+        <div id="s-phase-finish" style="display:none;">
+          <div class="ok-msg">作業中です。終わったら終了ボタンを押してください。</div>
+          <button class="btn btn-blue" id="s-finish">作業を終了する</button>
+        </div>
+
+        <div id="s-phase-report" style="display:none;">
+          <div class="field">
+            <label for="s-report-text">完了報告（依頼者へのひとこと）</label>
+            <textarea id="s-report-text" placeholder="例：買い物が完了し、玄関先にお渡ししました"></textarea>
+          </div>
+          <button class="btn btn-blue" id="s-report">完了報告を送る</button>
+        </div>
+
+        <div id="s-phase-done" style="display:none;">
+          <div class="ok-msg">完了報告を送信しました。おつかれさまでした。</div>
+        </div>
+
+        <button class="btn btn-sub" data-goto="s-list">オファー一覧に戻る</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= 管理ビュー ================= -->
+  <section class="view" id="view-admin">
+    <div class="admin-head">
+      <h2>運営管理画面（モック）</h2>
+      <button class="mini-btn" id="a-csv">集計CSVを出力</button>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="kl">本日の依頼件数</div><div class="kv num" id="k-total">0<small> 件</small></div></div>
+      <div class="kpi"><div class="kl">進行中</div><div class="kv num" id="k-active">0<small> 件</small></div></div>
+      <div class="kpi"><div class="kl">完了</div><div class="kv num" id="k-done">0<small> 件</small></div></div>
+      <div class="kpi"><div class="kl">売上合計（完了分）</div><div class="kv num" id="k-sales">¥0</div></div>
+    </div>
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr><th>依頼ID</th><th>タスク</th><th>依頼者</th><th>日時</th><th>金額</th><th>状態</th><th>担当</th><th>運営操作</th></tr>
+        </thead>
+        <tbody id="a-rows"></tbody>
+      </table>
+    </div>
+    <p style="font-size:12px; color:var(--sub);">運営操作では、依頼の取消と返金済みへの変更ができます。実証実験では、こちらの画面でキャンセル対応と返金の補助を行います。</p>
+  </section>
+
+  <p class="foot-note">おやまタスク便（仮称）は試作デモ用の架空サービスです。料金・人名・件数・売上はすべてサンプルデータであり、実在の実績ではありません。通知はモック表示のみで、実際のLINE・メール送信は行われません。</p>
+</div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
