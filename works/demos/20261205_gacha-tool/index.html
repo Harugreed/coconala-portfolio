@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宵咲ゆらの配信ガチャ — 試作デモ</title>
+<style>
+  :root{
+    --ground:#FFFFFF; --ink:#333333; --red:#B91C1C; --line:#DDDDDD;
+    --ssr:#F0B90B; --sr:#7B5EA7; --r:#3B82C4; --n:#8A8A8A;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
+    font-size:16px;line-height:1.9}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px 80px}
+  header{padding:28px 0 8px;border-bottom:1px solid var(--ink)}
+  header .demo-note{font-size:13px;color:#666;margin:0 0 6px}
+  h1{font-size:clamp(28px,6vw,40px);line-height:1.4;margin:0 0 4px;font-weight:700}
+  header p.sub{margin:0 0 14px;font-size:15px}
+  nav{font-size:14px;padding:10px 0}
+  nav a{color:var(--ink);text-decoration:none;margin-right:18px}
+  nav a:hover{text-decoration:underline}
+  section{padding:32px 0;border-top:1px solid var(--line)}
+  section:first-of-type{border-top:none}
+  h2{font-size:24px;line-height:1.5;margin:0 0 6px;font-weight:700}
+  .lead{margin:0 0 20px;font-size:15px}
+  .nowrap{white-space:nowrap}
+  /* machine */
+  .machine{border:2px solid var(--ink);padding:28px 16px 24px;text-align:center}
+  .reels{display:flex;justify-content:center;gap:12px;margin:8px 0 20px}
+  .reel{width:96px;height:120px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;
+    background:var(--ground)}
+  .sym{display:block;width:56px;height:56px}
+  .sym-ssr{background:#F0B90B;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+  .sym-sr{background:#7B5EA7;transform:rotate(45deg);width:44px;height:44px}
+  .sym-r{background:#3B82C4;border-radius:50%}
+  .sym-n{background:#8A8A8A;clip-path:polygon(50% 0,100% 100%,0 100%)}
+  .reel.landed{animation:land .18s ease-out}
+  @keyframes land{0%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+  .spin-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  button{font-family:inherit;cursor:pointer}
+  .btn-spin{background:var(--red);color:#fff;border:2px solid var(--red);
+    font-size:19px;font-weight:700;padding:14px 34px;min-width:200px}
+  .btn-ten{background:var(--ground);color:var(--ink);border:2px solid var(--ink);
+    font-size:19px;font-weight:700;padding:14px 28px}
+  button:disabled{opacity:.45;cursor:default}
+  .pity{margin:18px 0 0;font-size:15px}
+  .pity strong{font-size:20px;color:var(--red)}
+  .fair{margin:6px 0 0;font-size:13px;color:#666}
+  /* result */
+  .result{margin-top:24px;padding:28px 20px;text-align:center;display:none}
+  .result.show{display:block}
+  .result .rar{font-size:15px;font-weight:700;letter-spacing:.12em}
+  .result .prize{font-size:clamp(26px,6vw,36px);font-weight:700;line-height:1.4;margin:6px 0}
+  .result .flav{font-size:15px;margin:0}
+  .result.ssr{background:var(--ssr);color:#1A1208}
+  .result.sr{background:var(--sr);color:#fff}
+  .result.r{background:var(--r);color:#fff}
+  .result.n{background:#F2F2F2;color:var(--ink)}
+  .ten-list{margin:20px 0 0;padding:0;list-style:none;text-align:left}
+  .ten-list li{padding:8px 0;border-top:1px solid rgba(0,0,0,.18);font-size:15px}
+  .ten-list .dot{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px}
+  /* rates */
+  table.rates{width:100%;border-collapse:collapse;font-size:15px}
+  table.rates th,table.rates td{padding:10px 6px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  table.rates th{font-size:14px;color:#666;font-weight:400}
+  .chip{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-1px}
+  .rate-input{width:64px;font-size:16px;padding:4px 6px;border:1px solid var(--ink);font-family:inherit;text-align:right}
+  .rate-note{font-size:13px;color:#666;margin:10px 0 0}
+  .rate-warn{font-size:14px;color:var(--red);margin:10px 0 0;display:none}
+  /* history */
+  .hist{list-style:none;margin:0;padding:0;font-size:15px}
+  .hist li{padding:9px 0;border-top:1px solid var(--line)}
+  .hist li:first-child{border-top:none}
+  .hist .no{color:#888;margin-right:10px}
+  .hist-empty{color:#666;margin:0}
+  /* admin */
+  .admin-total{font-size:17px;margin:0 0 16px}
+  .bar-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+  .bar-row .nm{width:88px;flex:none}
+  .bar{flex:1;height:16px;background:#F0F0F0;position:relative}
+  .bar i{display:block;height:100%}
+  .bar-row .ct{width:170px;flex:none;text-align:right;font-size:14px;white-space:nowrap}
+  .admin-btns{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn-line{background:var(--ground);color:var(--ink);border:1px solid var(--ink);font-size:15px;padding:10px 18px}
+  .stock-row{margin-top:18px;font-size:15px}
+  .stock-row label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+  .stock-row input{width:18px;height:18px;margin-top:4px;flex:none}
+  .stock-note{font-size:13px;color:#666;margin:6px 0 0}
+  /* obs */
+  .obs-note{font-size:13px;color:#666;margin:10px 0 0}
+  footer{border-top:1px solid var(--ink);margin-top:40px;padding:20px 0;font-size:13px;color:#666}
+  body.obs header nav,body.obs #rates,body.obs #history,body.obs #admin,body.obs #obssec,body.obs footer{display:none}
+  #btnObsFloat{display:none;position:fixed;top:12px;right:12px;z-index:50;
+    background:var(--ground);color:var(--ink);border:1px solid var(--ink);
+    font-size:14px;padding:8px 14px}
+  body.obs #btnObsFloat{display:block}
+  #btnTransparent{display:none}
+  body.obs #btnTransparent{display:inline-block}
+  body.obs{background:transparent}
+  body.obs .wrap{padding-bottom:20px}
+  body.obs.transparent{background:transparent}
+  body.obs.transparent .machine{border-color:#fff;color:#fff;background:transparent}
+  body.obs.transparent .reel{border-color:#fff;background:transparent;color:#fff}
+  body.obs.transparent .btn-ten{background:transparent;color:#fff;border-color:#fff}
+  body.obs.transparent .pity,body.obs.transparent .fair{color:#ddd}
+  @media (prefers-reduced-motion:reduce){
+    .reel.landed{animation:none}
+  }
+  @media (max-width:640px){
+    table.rates thead{display:none}
+    table.rates tr{display:block;padding:12px 0;border-top:1px solid var(--line)}
+    table.rates td{display:block;border:none;padding:2px 0}
+    table.rates td:nth-child(1){font-weight:700}
+  }
+  @media (max-width:480px){
+    .reel{width:76px;height:96px;font-size:48px}
+    .btn-spin{min-width:0;width:100%}
+    .btn-ten{width:100%}
+    .bar-row .ct{width:auto;font-size:13px}
+  }
+</style>
+</head>
+<body>
+<button id="btnObsFloat" type="button">通常表示に戻す</button>
+<div class="wrap">
+<header>
+  <p class="demo-note">試作デモ・架空サンプル</p>
+  <h1><span class="nowrap">宵咲ゆらの</span><span class="nowrap">配信ガチャ</span></h1>
+  <p class="sub">スロットを回して、配信の景品を決める道具です。景品も確率も架空のサンプルです。</p>
+  <nav>
+    <a href="#machine">ガチャ</a><a href="#rates">確率表</a><a href="#history">抽選履歴</a><a href="#admin">管理画面</a>
+  </nav>
+</header>
+
+<section id="machine">
+  <h2>配信ガチャ</h2>
+  <p class="lead">ボタンを押すとスロットが回ります。結果は回し始めたときに決まります。</p>
+  <div class="machine" id="machineBox">
+    <div class="reels" aria-live="polite">
+      <div class="reel" id="reel0"><span class="sym sym-ssr"></span></div>
+      <div class="reel" id="reel1"><span class="sym sym-ssr"></span></div>
+      <div class="reel" id="reel2"><span class="sym sym-ssr"></span></div>
+    </div>
+    <div class="spin-row">
+      <button class="btn-spin" id="btnOne" type="button">1回まわす</button>
+      <button class="btn-ten" id="btnTen" type="button">10連でまわす</button>
+    </div>
+    <p class="pity">SSR確定まであと <strong id="pityLeft">30</strong> 回</p>
+    <p class="fair">止めるタイミングで確率は変わりません。結果は回転開始時に決まります。</p>
+  </div>
+  <div class="result" id="result" aria-live="polite"></div>
+</section>
+
+<section id="rates">
+  <h2>確率表</h2>
+  <p class="lead">景品ごとの設定確率です。数字を変えれば、その場で抽選に反映されます。</p>
+  <table class="rates">
+    <thead><tr><th>レアリティ</th><th>設定確率</th><th>景品</th><th>在庫</th></tr></thead>
+    <tbody id="rateBody"></tbody>
+  </table>
+  <p class="rate-note">合計が100%でないときは注意文が出ます。合計が100%のときに抽選できます。</p>
+  <p class="rate-warn" id="rateWarn">確率の合計が100%になっていません。数字を直してから回してください。</p>
+</section>
+
+<section id="history">
+  <h2>抽選履歴</h2>
+  <p class="lead">回した結果を新しい順に残します。</p>
+  <p class="hist-empty" id="histEmpty">まだ回していません。</p>
+  <ul class="hist" id="histList"></ul>
+</section>
+
+<section id="admin">
+  <h2>管理画面</h2>
+  <p class="lead">抽選の集計です。配信の裏側で見る画面の見本です。</p>
+  <p class="admin-total">総抽選回数 <strong id="totalDraws">0</strong> 回</p>
+  <div id="adminBars"></div>
+  <div class="stock-row">
+    <label><input type="checkbox" id="stockMode">
+      <span><span class="nowrap">在庫モードにする</span><br>
+      <span class="stock-note">在庫がある景品だけが出ます。在庫が0の景品は出なくなります。切ると在庫は元に戻ります。</span></span>
+    </label>
+  </div>
+  <div class="admin-btns">
+    <button class="btn-line" id="btnCsv" type="button">履歴をCSVで保存する</button>
+    <button class="btn-line" id="btnReset" type="button">履歴と集計をリセットする</button>
+  </div>
+</section>
+
+<section id="obssec">
+  <h2>配信表示</h2>
+  <p class="lead">OBSのブラウザソースに載せるときの表示です。操作する画面と視聴者に見せる画面を分けます。</p>
+  <div class="admin-btns" style="margin-top:0">
+    <button class="btn-line" id="btnObs" type="button">配信表示にする</button>
+  </div>
+  <p class="obs-note">配信表示では確率表・履歴・管理画面を隠し、ガチャだけを<span class="nowrap">大きく出します</span>。背景の透過は配信表示の中で<span class="nowrap">切り替えられます</span>。</p>
+</section>
+
+<footer>
+  <p>※本ページはガチャツールの試作デモです。景品・確率・天井回数は架空のサンプルです。実際の企画書とデザインに合わせて作り替えます。</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var KEY="gacha-demo-20261205";
+  var RARITIES=[
+    {key:"SSR",label:"SSR",color:"#F0B90B",glyph:"ssr",rate:3,
+     prizes:[{name:"サイン入りチェキ",stock:5},{name:"1on1通話券",stock:3}]},
+    {key:"SR",label:"SR",color:"#7B5EA7",glyph:"sr",rate:12,
+     prizes:[{name:"ボイスメッセージ",stock:10},{name:"オリジナルステッカー",stock:15}]},
+    {key:"R",label:"R",color:"#3B82C4",glyph:"r",rate:35,
+     prizes:[{name:"リクエスト曲",stock:30},{name:"配信の裏話メモ",stock:30}]},
+    {key:"N",label:"N",color:"#8A8A8A",glyph:"n",rate:50,
+     prizes:[{name:"応援スタンプ",stock:Infinity},{name:"今日のひとこと",stock:Infinity}]}
+  ];
+  var PITY_MAX=30;
+  var state={draws:0,sinceSSR:0,history:[],counts:{SSR:0,SR:0,R:0,N:0},
+    rates:{SSR:3,SR:12,R:35,N:50},stockMode:false,
+    stock:{}};
+  function defaultStock(){
+    var s={};
+    RARITIES.forEach(function(r){r.prizes.forEach(function(p){s[p.name]=p.stock;});});
+    return s;
+  }
+  state.stock=defaultStock();
+  try{
+    var saved=JSON.parse(localStorage.getItem(KEY)||"null");
+    if(saved&&saved.rates){state=saved;state.stock=state.stock||defaultStock();}
+  }catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  var $=function(id){return document.getElementById(id);};
+  var spinning=false;
+  function ratesSum(){
+    var s=0;RARITIES.forEach(function(r){s+=+state.rates[r.key]||0;});return s;
+  }
+  function availableRarities(){
+    return RARITIES.filter(function(r){
+      if(!state.stockMode)return true;
+      return r.prizes.some(function(p){return state.stock[p.name]>0;});
+    });
+  }
+  function pickRarity(){
+    if(state.sinceSSR>=PITY_MAX-1){
+      var av=availableRarities();
+      if(av.length&&av[0].key==="SSR")return RARITIES[0];
+      return av[0]||RARITIES[3];
+    }
+    var pool=availableRarities(),total=0;
+    pool.forEach(function(r){total+=+state.rates[r.key]||0;});
+    if(total<=0)return RARITIES[3];
+    var x=Math.random()*total;
+    for(var i=0;i<pool.length;i++){
+      x-=+state.rates[pool[i].key]||0;
+      if(x<=0)return pool[i];
+    }
+    return pool[pool.length-1];
+  }
+  function pickPrize(r){
+    var cands=r.prizes.filter(function(p){
+      return !state.stockMode||state.stock[p.name]>0;
+    });
+    if(!cands.length)cands=r.prizes;
+    return cands[Math.floor(Math.random()*cands.length)];
+  }
+  function doDraw(){
+    var r=pickRarity(),p=pickPrize(r);
+    if(state.stockMode&&isFinite(state.stock[p.name])){
+      state.stock[p.name]=Math.max(0,state.stock[p.name]-1);
+    }
+    state.draws++;
+    state.counts[r.key]++;
+    state.sinceSSR=(r.key==="SSR")?0:state.sinceSSR+1;
+    var rec={n:state.draws,rarity:r.key,prize:p.name};
+    state.history.unshift(rec);
+    if(state.history.length>100)state.history.length=100;
+    save();render();
+    return {rarity:r,prize:p,rec:rec};
+  }
+  var GLYPHS=["ssr","sr","r","n"];
+  function symHtml(key){return '<span class="sym sym-'+key+'"></span>';}
+  function spinReels(targetGlyph,done){
+    var reels=[$("reel0"),$("reel1"),$("reel2")];
+    var timers=[];
+    reels.forEach(function(el,i){
+      el.classList.remove("landed");
+      var iv=setInterval(function(){
+        el.innerHTML=symHtml(GLYPHS[Math.floor(Math.random()*GLYPHS.length)]);
+      },70);
+      timers.push(iv);
+      setTimeout(function(){
+        clearInterval(iv);
+        el.innerHTML=symHtml(targetGlyph);
+        el.classList.add("landed");
+        if(i===2)done();
+      },650+i*550);
+    });
+  }
+  function showResult(items){
+    var box=$("result");
+    var best=items[0];
+    ["SSR","SR","R"].forEach(function(k){
+      if(items.some(function(it){return it.rarity.key===k;}))best=items.filter(function(it){return it.rarity.key===k;})[0];
+    });
+    var cls=best.rarity.key.toLowerCase();
+    box.className="result show "+cls;
+    var html='<p class="rar">'+best.rarity.label+'</p>'+
+      '<p class="prize"><span class="nowrap">'+escapeHtml(best.prize.name)+'</span></p>'+
+      '<p class="flav">'+flavText(best.rarity.key)+'</p>';
+    if(items.length>1){
+      html+='<ul class="ten-list">'+items.map(function(it){
+        return '<li><span class="dot" style="background:'+it.rarity.color+'"></span>'+
+          '<span class="nowrap">'+it.rarity.label+'</span>　'+escapeHtml(it.prize.name)+'</li>';
+      }).join("")+'</ul>';
+    }
+    box.innerHTML=html;
+    box.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+  function flavText(k){
+    return {SSR:"いちばんの当たりです。おめでとうございます。",
+      SR:"いい引きです。配信が盛り上がります。",
+      R:"まずまずの当たりです。",
+      N:"はずれではありません。応援の気持ちです。"}[k]||"";
+  }
+  function escapeHtml(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function renderRates(){
+    var tb=$("rateBody");tb.innerHTML="";
+    RARITIES.forEach(function(r){
+      var tr=document.createElement("tr");
+      var prizes=r.prizes.map(function(p){
+        var st=state.stockMode?(isFinite(state.stock[p.name])?("残り"+state.stock[p.name]):"残り無制限"):"—";
+        return escapeHtml(p.name)+"（"+st+"）";
+      }).join("<br>");
+      tr.innerHTML='<td><span class="chip" style="background:'+r.color+'"></span>'+r.label+'</td>'+
+        '<td><input class="rate-input" type="number" min="0" max="100" value="'+state.rates[r.key]+'" data-k="'+r.key+'" aria-label="'+r.label+'の確率"> %</td>'+
+        '<td>'+prizes+'</td>'+
+        '<td>'+(state.stockMode?"在庫あり":"確率固定")+'</td>';
+      tb.appendChild(tr);
+    });
+    tb.querySelectorAll(".rate-input").forEach(function(inp){
+      inp.addEventListener("change",function(){
+        var v=Math.max(0,Math.min(100,+inp.value||0));
+        state.rates[inp.getAttribute("data-k")]=v;inp.value=v;
+        save();render();
+      });
+    });
+    var sum=ratesSum();
+    $("rateWarn").style.display=(sum===100)?"none":"block";
+    $("btnOne").disabled=spinning||sum!==100;
+    $("btnTen").disabled=spinning||sum!==100;
+  }
+  function renderHistory(){
+    var ul=$("histList");ul.innerHTML="";
+    $("histEmpty").style.display=state.history.length?"none":"block";
+    state.history.slice(0,20).forEach(function(h){
+      var r=RARITIES.filter(function(x){return x.key===h.rarity;})[0];
+      var li=document.createElement("li");
+      li.innerHTML='<span class="no">#'+h.n+'</span>'+
+        '<span class="chip" style="background:'+r.color+'"></span>'+
+        '<span class="nowrap">'+r.label+'</span>　'+escapeHtml(h.prize);
+      ul.appendChild(li);
+    });
+  }
+  function renderAdmin(){
+    $("totalDraws").textContent=state.draws;
+    $("pityLeft").textContent=Math.max(0,PITY_MAX-state.sinceSSR);
+    var box=$("adminBars");box.innerHTML="";
+    var max=Math.max(1,state.draws);
+    RARITIES.forEach(function(r){
+      var c=state.counts[r.key]||0;
+      var actual=state.draws?Math.round(c/state.draws*1000)/10:0;
+      var row=document.createElement("div");
+      row.className="bar-row";
+      row.innerHTML='<span class="nm"><span class="chip" style="background:'+r.color+'"></span>'+r.label+'</span>'+
+        '<span class="bar"><i style="width:'+(state.draws?Math.max(2,c/max*100):0)+'%;background:'+r.color+'"></i></span>'+
+        '<span class="ct">'+c+'回（実績 '+actual+'%／設定 '+state.rates[r.key]+'%）</span>';
+      box.appendChild(row);
+    });
+  }
+  function render(){renderRates();renderHistory();renderAdmin();}
+  function runSpin(n){
+    if(spinning)return;
+    if(ratesSum()!==100)return;
+    spinning=true;render();
+    var items=[];
+    for(var i=0;i<n;i++)items.push(doDraw());
+    var best=items[0];
+    ["SSR","SR","R"].forEach(function(k){
+      if(items.some(function(it){return it.rarity.key===k;}))best=items.filter(function(it){return it.rarity.key===k;})[0];
+    });
+    spinReels(best.rarity.glyph,function(){
+      showResult(items);
+      spinning=false;render();
+    });
+  }
+  $("btnOne").addEventListener("click",function(){runSpin(1);});
+  $("btnTen").addEventListener("click",function(){runSpin(10);});
+  $("stockMode").checked=!!state.stockMode;
+  $("stockMode").addEventListener("change",function(){
+    state.stockMode=this.checked;
+    if(!state.stockMode)state.stock=defaultStock();
+    save();render();
+  });
+  $("btnCsv").addEventListener("click",function(){
+    var rows=[["回数","レアリティ","景品"]];
+    state.history.slice().reverse().forEach(function(h){rows.push([h.n,h.rarity,h.prize]);});
+    var csv=rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"';}).join(",");}).join("\r\n");
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob(["\uFEFF"+csv],{type:"text/csv"}));
+    a.download="gacha-history.csv";a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+  });
+  $("btnReset").addEventListener("click",function(){
+    if(!confirm("履歴と集計をリセットします。よろしいですか。"))return;
+    state.draws=0;state.sinceSSR=0;state.history=[];
+    state.counts={SSR:0,SR:0,R:0,N:0};state.stock=defaultStock();
+    save();render();$("result").className="result";$("result").innerHTML="";
+  });
+  function setObs(on){
+    document.body.classList.toggle("obs",on);
+    $("btnObs").textContent=on?"通常表示に戻す":"配信表示にする";
+    if(on&&!$("btnTransparent")){
+      var b=document.createElement("button");
+      b.className="btn-line";b.id="btnTransparent";b.type="button";
+      b.textContent="背景を透過にする";
+      b.style.marginTop="12px";
+      b.addEventListener("click",function(){
+        var t=document.body.classList.toggle("transparent");
+        this.textContent=t?"背景を元に戻す":"背景を透過にする";
+      });
+      $("machineBox").appendChild(b);
+    }
+  }
+  $("btnObs").addEventListener("click",function(){
+    setObs(!document.body.classList.contains("obs"));
+  });
+  $("btnObsFloat").addEventListener("click",function(){setObs(false);});
+  render();
+})();
+</script>
+</body>
+</html>
