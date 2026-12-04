@@ -4,133 +4,169 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>宵咲ゆらの配信ガチャ — 試作デモ</title>
+<!-- css-check: gradient-approved 店の色由来 -->
 <style>
   :root{
-    --ground:#FFFFFF; --ink:#333333; --red:#B91C1C; --line:#DDDDDD;
-    --ssr:#F0B90B; --sr:#7B5EA7; --r:#3B82C4; --n:#8A8A8A;
+    --bg:#0B0E1A; --panel:#141830; --panel2:#1A1F3D; --line:#2A3054;
+    --ink:#F2EFE6; --body:#C6CADB; --sub:#A6ACC4;
+    --gold:#F0B90B; --red:#B91C1C; --red-hi:#E0483A; --red-dk:#7F1D1D;
+    --sr:#7B5EA7; --sr-hi:#B79CE8; --r:#3B82C4; --n:#8A8A8A; --stage:#0D1122;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--ground);color:var(--ink);
+  body{margin:0;background:var(--bg);color:var(--ink);
     font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
     font-size:16px;line-height:1.9}
-  .wrap{max-width:960px;margin:0 auto;padding:0 20px 80px}
-  header{padding:28px 0 8px;border-bottom:1px solid var(--ink)}
-  header .demo-note{font-size:13px;color:#666;margin:0 0 6px}
-  h1{font-size:clamp(28px,6vw,40px);line-height:1.4;margin:0 0 4px;font-weight:700}
-  header p.sub{margin:0 0 14px;font-size:15px}
-  nav{font-size:14px;padding:10px 0}
-  nav a{color:var(--ink);text-decoration:none;margin-right:18px}
-  nav a:hover{text-decoration:underline}
-  section{padding:32px 0;border-top:1px solid var(--line)}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+  header{padding:28px 0 10px;border-bottom:2px solid var(--gold)}
+  header .demo-note{font-size:13px;color:var(--gold);margin:0 0 6px;font-weight:700}
+  h1{font-size:clamp(30px,6vw,44px);line-height:1.35;margin:0 0 6px;font-weight:700;letter-spacing:.02em}
+  header p.sub{margin:0 0 14px;font-size:15px;color:var(--body)}
+  nav{font-size:14px;padding:10px 0 4px}
+  nav a{color:var(--sub);text-decoration:none;margin-right:18px}
+  nav a:hover{color:var(--ink);text-decoration:underline}
+  section{padding:34px 0;border-top:1px solid var(--line)}
   section:first-of-type{border-top:none}
-  h2{font-size:24px;line-height:1.5;margin:0 0 6px;font-weight:700}
-  .lead{margin:0 0 20px;font-size:15px}
+  h2{font-size:24px;line-height:1.5;margin:0 0 8px;font-weight:700;border-left:6px solid var(--gold);padding-left:12px}
+  .lead{margin:0 0 20px;font-size:15px;color:var(--body)}
   .nowrap{white-space:nowrap}
-  /* stage: wide landscape machine */
-  .machine{border:2px solid var(--ink);padding:24px 20px 20px;text-align:center}
-  .stage{position:relative;min-height:340px;border:2px solid var(--ink);
-    display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--ground)}
-  .capsule-wrap{text-align:center}
-  .capsule{width:120px;height:120px;position:relative;margin:0 auto;border:2px solid var(--ink);border-radius:50%;overflow:hidden}
-  .cap-top{position:absolute;top:0;left:0;right:0;height:60px;background:#E3E3E3}
-  .cap-bot{position:absolute;bottom:0;left:0;right:0;height:60px;background:var(--red)}
-  .capsule.tumbling{animation:tumble 1.1s ease-in-out}
-  @keyframes tumble{
-    0%{transform:translateY(0) rotate(0deg)}
-    25%{transform:translateY(-46px) rotate(180deg)}
-    50%{transform:translateY(0) rotate(360deg)}
-    75%{transform:translateY(-30px) rotate(540deg)}
-    100%{transform:translateY(0) rotate(720deg)}
-  }
-  .capsule.pop{animation:pop .28s ease-in forwards}
-  @keyframes pop{0%{transform:scale(1);opacity:1}100%{transform:scale(1.7);opacity:0}}
-  .stage-hint{margin:14px 0 0;font-size:14px;color:#666}
-  .stage-result{position:absolute;inset:0;display:none;flex-direction:column;
-    align-items:center;justify-content:center;text-align:center;padding:20px}
+  .machine{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 20px 24px}
+  .stage{position:relative;min-height:384px;border-radius:12px;overflow:hidden;background:var(--stage);display:flex;align-items:stretch}
+  .stage-glow{position:absolute;inset:0;background:radial-gradient(ellipse 72% 56% at 42% 24%, rgba(240,185,11,.17), rgba(240,185,11,0) 62%);pointer-events:none}
+  .machine-unit{position:relative;z-index:2;flex:0 0 46%;display:flex;align-items:center;justify-content:center;padding:16px 0 8px}
+  .machine-unit svg{width:min(320px,92%);height:auto;display:block}
+  .stage.spinning .machine-unit{animation:unitShake .11s linear infinite}
+  @keyframes unitShake{0%{transform:translate(0,0)}25%{transform:translate(1.6px,-1px)}50%{transform:translate(-1.6px,1px)}75%{transform:translate(1px,1.4px)}100%{transform:translate(0,0)}}
+  .mini{transform-box:fill-box;transform-origin:center}
+  .stage.spinning .mini{animation:miniTumble .38s ease-in-out infinite alternate}
+  @keyframes miniTumble{0%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(3px,-9px) rotate(140deg)}100%{transform:translate(-3px,-3px) rotate(300deg)}}
+  .chara-idle{position:relative;z-index:2;margin-left:auto;flex:0 0 31%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+  .chara-idle img{height:306px;width:100%;object-fit:cover;object-position:50% 0;display:block;border-left:3px solid var(--gold)}
+  .chara-name{margin:0;position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:var(--stage);border:1px solid var(--gold);color:var(--gold);font-size:13px;font-weight:700;padding:2px 14px;letter-spacing:.14em;white-space:nowrap}
+  .capsule,.tk-hole{border-radius:50%}
+  .hero-capsule{position:absolute;z-index:4;left:50%;top:50%;width:136px;height:136px;margin:-68px 0 0 -68px;opacity:0;transform:scale(.5);pointer-events:none}
+  .hero-capsule.show{opacity:1;transform:scale(1);transition:transform .25s ease-out,opacity .18s ease-out}
+  .capsule{width:136px;height:136px;position:relative;overflow:hidden}
+  .cap-top{position:absolute;top:0;left:0;right:0;height:68px;background:linear-gradient(rgba(255,255,255,.5), rgba(255,255,255,0)),#E85D8A;transition:transform .3s ease-in,opacity .3s ease-in}
+  .cap-bot{position:absolute;bottom:0;left:0;right:0;height:68px;background:linear-gradient(rgba(255,255,255,0), rgba(0,0,0,.16)),#F0B90B;transition:transform .3s ease-in,opacity .3s ease-in}
+  .hero-capsule.shake .capsule{animation:capShake .45s ease-in-out}
+  @keyframes capShake{0%{transform:rotate(0deg)}20%{transform:rotate(-7deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(3deg)}100%{transform:rotate(0deg)}}
+  .hero-capsule.crack .cap-top{transform:translate(-36px,-42px) rotate(-26deg);opacity:0}
+  .hero-capsule.crack .cap-bot{transform:translate(12px,32px) rotate(9deg);opacity:0}
+  .flash{position:absolute;z-index:3;left:50%;top:50%;width:360px;height:360px;margin:-180px 0 0 -180px;background:radial-gradient(circle, rgba(255,255,255,.95), rgba(255,255,255,0) 65%);opacity:0;pointer-events:none}
+  .flash.go{animation:flashGo .45s ease-out}
+  @keyframes flashGo{0%{opacity:0;transform:scale(.4)}35%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+  #fxCanvas{position:absolute;inset:0;z-index:6;pointer-events:none}
+  .stage-result{position:absolute;inset:0;z-index:5;display:none;flex-direction:row;align-items:center;justify-content:flex-start;text-align:left;padding:24px 34px;overflow:hidden}
   .stage-result.show{display:flex}
-  .stage-result .cutin{font-size:clamp(40px,7vw,64px);font-weight:700;line-height:1.1;
-    letter-spacing:.06em;animation:slidein .35s ease-out}
-  @keyframes slidein{0%{transform:translateX(-60px);opacity:0}100%{transform:translateX(0);opacity:1}}
-  .stage-result .prize{font-size:clamp(24px,5vw,34px);font-weight:700;line-height:1.4;margin:4px 0 2px}
+  .stage-result.ssr{background:radial-gradient(circle at 32% 42%, #FFE066, #F0B90B 56%, #D99A06);color:#2A1D05}
+  .stage-result.sr{background:#43307A;color:#fff}
+  .stage-result.r{background:radial-gradient(circle at 38% 45%, #5B9BD5, #3B82C4 60%, #2C639E);color:#fff}
+  .stage-result.n{background:#22263C;color:#C9CEDA}
+  .rays{position:absolute;inset:-48%;z-index:0;animation:raySpin 16s linear infinite;pointer-events:none}
+  .ray{position:absolute;left:50%;top:50%;width:13%;height:56%;transform-origin:50% 0;background:rgba(255,255,255,.10)}
+  @keyframes raySpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+  .speedlines{position:absolute;inset:0;z-index:0;background:repeating-linear-gradient(100deg, rgba(255,255,255,.16) 0 12px, rgba(255,255,255,0) 12px 30px);animation:linesMove .45s linear infinite;pointer-events:none}
+  @keyframes linesMove{0%{background-position:0 0}100%{background-position:64px 0}}
+  .sr-hl{position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 38% 45%, rgba(255,255,255,.16), rgba(255,255,255,0) 60%);pointer-events:none}
+  .rv-text{position:relative;z-index:1;max-width:60%}
+  .rv-badge{margin:0 0 14px}
+  .rv-badge .dia{display:inline-flex;width:118px;height:118px;transform:rotate(45deg);border:4px solid currentColor;background:rgba(0,0,0,.16);align-items:center;justify-content:center;animation:badgeIn .32s ease-out}
+  .rv-badge .dia span{transform:rotate(-45deg);font-size:36px;font-weight:700;letter-spacing:.05em;line-height:1}
+  @keyframes badgeIn{0%{transform:rotate(45deg) scale(1.7);opacity:0}100%{transform:rotate(45deg) scale(1);opacity:1}}
+  .stage-result.ssr .rv-badge .dia span{text-shadow:2px 2px 0 rgba(138,109,31,.55)}
+  .stage-result .prize{font-size:clamp(28px,5.2vw,44px);font-weight:700;line-height:1.35;margin:0 0 4px}
   .stage-result .flav{font-size:15px;margin:0}
-  .stage-result.ssr{background:var(--ssr);color:#1A1208}
-  .stage-result.sr{background:var(--sr);color:#fff}
-  .stage-result.r{background:var(--r);color:#fff}
-  .stage-result.n{background:#F2F2F2;color:var(--ink)}
-  .stage-result .ten-count{font-size:14px;margin:10px 0 0}
-  /* tickets */
+  .stage-result .ten-count{font-size:14px;margin:12px 0 0}
+  .rv-chara{position:absolute;z-index:1;right:1.5%;bottom:0;height:118%;max-width:52%;object-fit:cover;object-position:50% 0;animation:charaIn .5s cubic-bezier(.2,1.35,.4,1)}
+  @keyframes charaIn{0%{transform:translateX(90px);opacity:0}100%{transform:translateX(0);opacity:1}}
+  .stage-hint{margin:14px 0 0;font-size:14px;color:var(--sub);text-align:center}
   .ticket-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px 0 0}
-  .ticket{border:2px solid var(--ink);background:var(--ground);color:var(--ink);
-    font-size:15px;font-weight:700;padding:10px 18px}
-  .ticket.sel{border-color:var(--red);color:var(--red)}
-  .ticket-note{margin:10px 0 0;font-size:14px;color:#666}
-  .spin-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .ticket{position:relative;background:var(--panel2);color:var(--body);border:2px solid #3A4166;border-radius:10px;font-size:15px;font-weight:700;padding:12px 18px 12px 40px;text-align:left}
+  .ticket::before{content:"";position:absolute;left:25px;top:7px;bottom:7px;border-left:2px dashed #454C75}
+  .tk-hole{position:absolute;left:19px;width:14px;height:14px;background:var(--panel)}
+  .tk-hole.t{top:-7px}
+  .tk-hole.b{bottom:-7px}
+  .ticket small{display:block;font-size:12px;font-weight:400;color:var(--sub);margin-top:2px}
+  .ticket.sel{border-color:var(--gold);color:var(--gold);background:#232A52}
+  .ticket.sel small{color:var(--sr-hi)}
+  .ticket.sel::before{border-left-color:var(--gold)}
+  .ticket-note{margin:10px 0 0;font-size:14px;color:var(--sub);text-align:center}
+  .spin-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:18px}
   button{font-family:inherit;cursor:pointer}
-  .btn-spin{background:var(--red);color:#fff;border:2px solid var(--red);
-    font-size:19px;font-weight:700;padding:14px 34px;min-width:220px}
-  .btn-ten{background:var(--ground);color:var(--ink);border:2px solid var(--ink);
-    font-size:19px;font-weight:700;padding:14px 28px}
+  .btn-spin{background:linear-gradient(#E0483A, #B91C1C);color:#fff;border:2px solid var(--red-dk);border-bottom:6px solid var(--red-dk);border-radius:12px;font-size:20px;font-weight:700;padding:13px 34px;min-width:230px}
+  .btn-spin:active{transform:translateY(4px);border-bottom-width:2px}
+  .btn-ten{background:#1B2140;color:var(--gold);border:2px solid var(--gold);border-bottom:6px solid #6E5A14;border-radius:12px;font-size:20px;font-weight:700;padding:13px 28px}
+  .btn-ten:active{transform:translateY(4px);border-bottom-width:2px}
   button:disabled{opacity:.45;cursor:default}
-  .pity{margin:18px 0 0;font-size:15px}
-  .pity strong{font-size:20px;color:var(--red)}
-  .fair{margin:6px 0 0;font-size:13px;color:#666}
+  .pity{margin:18px 0 0;font-size:15px;text-align:center}
+  .pity strong{font-size:21px;color:var(--gold)}
+  .pity-bar{height:10px;background:#232847;border-radius:5px;overflow:hidden;margin:8px auto 0;max-width:520px}
+  .pity-bar i{display:block;height:100%;background:var(--gold);width:0}
+  .fair{margin:8px 0 0;font-size:13px;color:var(--sub);text-align:center}
   .ten-list{margin:20px 0 0;padding:0;list-style:none;text-align:left}
-  .ten-list li{padding:8px 0;border-top:1px solid rgba(0,0,0,.18);font-size:15px}
+  .ten-list li{padding:8px 0;border-top:1px solid rgba(255,255,255,.16);font-size:15px}
   .ten-list .dot{display:inline-block;width:12px;height:12px;margin-right:8px;vertical-align:-1px}
-  /* rates */
   table.rates{width:100%;border-collapse:collapse;font-size:15px}
   table.rates th,table.rates td{padding:10px 6px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
-  table.rates th{font-size:14px;color:#666;font-weight:400}
+  table.rates th{font-size:14px;color:var(--sub);font-weight:400}
   .chip{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-1px}
-  .rate-input{width:64px;font-size:16px;padding:4px 6px;border:1px solid var(--ink);font-family:inherit;text-align:right}
-  .prize-input{width:150px;max-width:100%;font-size:15px;padding:4px 6px;border:1px solid #999;font-family:inherit}
-  .prize-stock{font-size:13px;color:#666;white-space:nowrap}
-  .rate-note{font-size:13px;color:#666;margin:10px 0 0}
-  .rate-warn{font-size:14px;color:var(--red);margin:10px 0 0;display:none}
-  /* history */
+  .rate-input{width:64px;font-size:16px;padding:5px 6px;background:var(--stage);color:var(--ink);border:1px solid #3A4166;border-radius:6px;font-family:inherit;text-align:right}
+  .prize-input{width:170px;max-width:100%;font-size:15px;padding:5px 6px;background:var(--stage);color:var(--ink);border:1px solid #3A4166;border-radius:6px;font-family:inherit}
+  .prize-stock{font-size:13px;color:var(--sub);white-space:nowrap}
+  .rate-note{font-size:13px;color:var(--sub);margin:10px 0 0}
+  .rate-warn{font-size:14px;color:#FF8A7A;margin:10px 0 0;display:none;font-weight:700}
   .hist{list-style:none;margin:0;padding:0;font-size:15px}
   .hist li{padding:9px 0;border-top:1px solid var(--line)}
   .hist li:first-child{border-top:none}
-  .hist .no{color:#888;margin-right:10px}
-  .hist-empty{color:#666;margin:0}
-  /* admin */
+  .hist .no{color:var(--sub);margin-right:10px}
+  .hist-empty{color:var(--sub);margin:0}
   .admin-total{font-size:17px;margin:0 0 16px}
+  .admin-total strong{color:var(--gold);font-size:20px}
   .bar-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
   .bar-row .nm{width:88px;flex:none}
-  .bar{flex:1;height:16px;background:#F0F0F0;position:relative}
+  .bar{flex:1;height:16px;background:#232847;position:relative}
   .bar i{display:block;height:100%}
-  .bar-row .ct{width:170px;flex:none;text-align:right;font-size:14px;white-space:nowrap}
+  .bar-row .ct{width:190px;flex:none;text-align:right;font-size:14px;white-space:nowrap;color:var(--body)}
   .admin-btns{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
-  .btn-line{background:var(--ground);color:var(--ink);border:1px solid var(--ink);font-size:15px;padding:10px 18px}
+  .btn-line{background:var(--panel2);color:var(--ink);border:1px solid #3A4166;border-radius:8px;font-size:15px;padding:10px 18px}
+  .btn-line:hover{border-color:var(--gold);color:var(--gold)}
   .stock-row{margin-top:18px;font-size:15px}
   .stock-row label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
-  .stock-row input{width:18px;height:18px;margin-top:4px;flex:none}
-  .stock-note{font-size:13px;color:#666;margin:6px 0 0}
-  /* obs */
-  .obs-note{font-size:13px;color:#666;margin:10px 0 0}
-  footer{border-top:1px solid var(--ink);margin-top:40px;padding:20px 0;font-size:13px;color:#666}
+  .stock-row input{width:18px;height:18px;margin-top:4px;flex:none;accent-color:var(--gold)}
+  .stock-note{font-size:13px;color:var(--sub);margin:6px 0 0}
+  .obs-note{font-size:13px;color:var(--sub);margin:10px 0 0}
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0;font-size:13px;color:var(--sub)}
   body.obs header nav,body.obs #rates,body.obs #history,body.obs #admin,body.obs #obssec,body.obs footer{display:none}
-  #btnObsFloat{display:none;position:fixed;top:12px;right:12px;z-index:50;
-    background:var(--ground);color:var(--ink);border:1px solid var(--ink);
-    font-size:14px;padding:8px 14px}
+  #btnObsFloat{display:none;position:fixed;top:12px;right:12px;z-index:50;background:var(--panel2);color:var(--ink);border:1px solid var(--gold);border-radius:8px;font-size:14px;padding:8px 14px}
   body.obs #btnObsFloat{display:block}
   #btnTransparent{display:none}
   body.obs #btnTransparent{display:inline-block}
-  body.obs{background:transparent}
   body.obs .wrap{padding-bottom:20px}
+  body.obs .stage{min-height:430px}
   body.obs.transparent{background:transparent}
-  body.obs.transparent .machine{border-color:#fff;color:#fff;background:transparent}
-  body.obs.transparent .stage{border-color:#fff;background:transparent}
-  body.obs.transparent .btn-ten{background:transparent;color:#fff;border-color:#fff}
-  body.obs.transparent .pity,body.obs.transparent .fair,body.obs.transparent .stage-hint,body.obs.transparent .ticket-note{color:#ddd}
-  body.obs.transparent .ticket{background:transparent;color:#fff;border-color:#fff}
-  body.obs.transparent .ticket.sel{border-color:var(--ssr);color:var(--ssr)}
+  body.obs.transparent .machine{background:transparent;border-color:transparent}
+  body.obs.transparent .stage{background:transparent}
+  body.obs.transparent .stage-glow{display:none}
+  body.obs.transparent .tk-hole{display:none}
   @media (prefers-reduced-motion:reduce){
-    .capsule.tumbling,.capsule.pop,.stage-result .cutin{animation:none}
+    .stage.spinning .machine-unit,.stage.spinning .mini,.hero-capsule.shake .capsule,.rv-badge .dia,.rv-chara,.rays,.speedlines,.flash.go{animation:none}
+    .cap-top,.cap-bot,.hero-capsule.show{transition:none}
+  }
+  @media (max-width:720px){
+    .stage{min-height:308px}
+    .machine-unit{flex-basis:57%}
+    .chara-idle{flex-basis:43%}
+    .chara-idle img{height:224px}
+    .hero-capsule{width:104px;height:104px;margin:-52px 0 0 -52px}
+    .capsule{width:104px;height:104px}
+    .cap-top,.cap-bot{height:52px}
+    .rv-badge .dia{width:88px;height:88px;border-width:3px}
+    .rv-badge .dia span{font-size:27px}
+    .rv-text{max-width:64%}
+    .stage-result{padding:18px}
   }
   @media (max-width:640px){
-    .stage{min-height:260px}
     table.rates thead{display:none}
     table.rates tr{display:block;padding:12px 0;border-top:1px solid var(--line)}
     table.rates td{display:block;border:none;padding:2px 0}
@@ -161,16 +197,38 @@
   <p class="lead">チケットを選んで、<span class="nowrap">ボタン</span>を押してください。<span class="nowrap">カプセル</span>が回って、レアリティごとの演出で<span class="nowrap">結果が出ます</span>。結果は<span class="nowrap">ボタン</span>を押したときに<span class="nowrap">決まります</span>。</p>
   <div class="machine" id="machineBox">
     <div class="stage" id="stage" aria-live="polite">
-      <div class="capsule-wrap" id="capsuleWrap">
-        <div class="capsule" id="capsule"><span class="cap-top"></span><span class="cap-bot"></span></div>
-        <p class="stage-hint"><span class="nowrap">ボタン</span>を押すと<span class="nowrap">カプセル</span>が回ります</p>
+      <div class="stage-glow"></div>
+      <div class="machine-unit">
+        <svg id="machineSvg" viewBox="0 0 300 292" role="img" aria-label="ガチャマシン">
+          <ellipse cx="150" cy="274" rx="106" ry="11" fill="#000000" opacity=".35"/>
+          <circle cx="150" cy="112" r="88" fill="#FFFFFF" opacity=".07"/>
+          <g id="miniLayer"></g>
+          <circle cx="150" cy="112" r="88" fill="none" stroke="#9AA7C7" stroke-width="3" opacity=".85"/>
+          <ellipse cx="118" cy="64" rx="36" ry="15" fill="#FFFFFF" opacity=".26" transform="rotate(-18 118 64)"/>
+          <rect x="112" y="196" width="76" height="14" fill="#2A3050"/>
+          <path d="M84 210 h132 a6 6 0 0 1 6 6 v44 a10 10 0 0 1 -10 10 H88 a10 10 0 0 1 -10 -10 v-44 a6 6 0 0 1 6 -6 Z" fill="#B91C1C"/>
+          <rect x="98" y="224" width="86" height="26" rx="6" fill="#0D1122"/>
+          <rect x="106" y="232" width="70" height="10" rx="5" fill="#FFFFFF" opacity=".12"/>
+          <circle cx="202" cy="237" r="9" fill="#F0B90B" stroke="#0D1122" stroke-width="2"/>
+          <rect x="98" y="256" width="104" height="6" rx="3" fill="#7F1D1D"/>
+        </svg>
       </div>
+      <div class="chara-idle" id="charaIdle">
+        <img src="assets/media-generation-yura-cutin-0-bbaa7a96-e8c7-434c-9edb-95bde30670e3.webp" alt="宵咲ゆら">
+        <p class="chara-name">宵咲ゆら</p>
+      </div>
+      <div class="flash" id="flash"></div>
+      <div class="hero-capsule" id="heroCapsule">
+        <div class="capsule"><span class="cap-top"></span><span class="cap-bot"></span></div>
+      </div>
+      <canvas id="fxCanvas" width="960" height="430"></canvas>
       <div class="stage-result" id="stageResult"></div>
     </div>
+    <p class="stage-hint"><span class="nowrap">ボタン</span>を押すと<span class="nowrap">カプセル</span>が回ります</p>
     <div class="ticket-row" role="group" aria-label="チケットの種類">
-      <button type="button" class="ticket sel" data-t="normal">通常チケット</button>
-      <button type="button" class="ticket" data-t="srplus">SR以上確定チケット</button>
-      <button type="button" class="ticket" data-t="ssr">SSR確定チケット</button>
+      <button type="button" class="ticket sel" data-t="normal"><span class="tk-hole t"></span><span class="tk-hole b"></span>通常チケット<small>設定確率どおり</small></button>
+      <button type="button" class="ticket" data-t="srplus"><span class="tk-hole t"></span><span class="tk-hole b"></span>SR以上確定チケット<small>SRとSSRだけ</small></button>
+      <button type="button" class="ticket" data-t="ssr"><span class="tk-hole t"></span><span class="tk-hole b"></span>SSR確定チケット<small>必ずSSR</small></button>
     </div>
     <p class="ticket-note" id="ticketNote">通常の確率で抽選します。</p>
     <div class="spin-row">
@@ -178,6 +236,7 @@
       <button class="btn-ten" id="btnTen" type="button">10連で回す</button>
     </div>
     <p class="pity">SSR確定まであと <strong id="pityLeft">30</strong> 回</p>
+    <div class="pity-bar"><i id="pityBar"></i></div>
     <p class="fair">結果は<span class="nowrap">ボタン</span>を押したときに<span class="nowrap">決まります</span>。回っている途中で<span class="nowrap">確率</span>は変わりません。</p>
     <ul class="ten-list" id="tenList"></ul>
   </div>
@@ -200,13 +259,13 @@
 </section>
 <section id="admin">
   <h2>管理画面</h2>
-  <p class="lead">抽選の集計です。配信の裏側で見る画面の見本です。<span class="nowrap">景品</span>の名前は<span class="nowrap">確率表</span>で変えられます。</p>
+  <p class="lead">抽選の集計です。<span class="nowrap">配信の裏側で見る画面の見本です</span>。<span class="nowrap">景品の名前は確率表で変えられます</span>。</p>
   <p class="admin-total">総抽選回数 <strong id="totalDraws">0</strong> 回</p>
   <div id="adminBars"></div>
   <div class="stock-row">
     <label><input type="checkbox" id="stockMode">
       <span><span class="nowrap">在庫モードにする</span><br>
-      <span class="stock-note"><span class="nowrap">在庫</span>がある<span class="nowrap">景品</span>だけが出ます。<span class="nowrap">在庫</span>が0の<span class="nowrap">景品</span>は出なくなります。切ると<span class="nowrap">在庫</span>は元に戻ります。</span></span>
+      <span class="stock-note"><span class="nowrap">在庫がある景品だけが出ます</span>。<span class="nowrap">在庫が0の景品は出なくなります</span>。<span class="nowrap">切ると在庫は元に戻ります</span>。</span></span>
     </label>
   </div>
   <div class="admin-btns">
@@ -216,14 +275,14 @@
 </section>
 <section id="obssec">
   <h2>配信表示</h2>
-  <p class="lead">OBSの<span class="nowrap">ブラウザソース</span>に載せるときの表示です。手動で回すため、配信との<span class="nowrap">連携</span>はいりません。操作する画面と視聴者に見せる画面を分けます。</p>
+  <p class="lead">OBSの<span class="nowrap">ブラウザソース</span>に載せるときの表示です。手動で回すため、配信との<span class="nowrap">連携</span>はいりません。<span class="nowrap">操作する画面と視聴者に見せる画面を分けます</span>。</p>
   <div class="admin-btns" style="margin-top:0">
     <button class="btn-line" id="btnObs" type="button">配信表示にする</button>
   </div>
   <p class="obs-note"><span class="nowrap">配信表示</span>では<span class="nowrap">確率表</span>・履歴・<span class="nowrap">管理画面</span>を隠し、ガチャだけを<span class="nowrap">大きく出します</span>。背景の<span class="nowrap">透過</span>は<span class="nowrap">配信表示</span>の中で<span class="nowrap">切り替えられます</span>。</p>
 </section>
 <footer>
-  <p>※本ページはガチャツールの試作デモです。<span class="nowrap">景品</span>・確率・<span class="nowrap">天井回数</span>は架空のサンプルです。実際の<span class="nowrap">企画書</span>と<span class="nowrap">デザイン</span>に合わせて作り替えます。</p>
+  <p>※本ページはガチャツールの試作デモです。<span class="nowrap">景品</span>・確率・<span class="nowrap">天井回数</span>は架空のサンプルです。実際の<span class="nowrap">企画書</span>と<span class="nowrap">デザイン</span>に合わせて<span class="nowrap">作り替えます</span>。</p>
 </footer>
 </div>
 <script>
@@ -252,6 +311,7 @@
     srplus:"SR以上だけが出ます。SRとSSRの確率を<span class=\"nowrap\">割り直して</span>抽選します。",
     ssr:"必ずSSRが出ます。<span class=\"nowrap\">天井の回数</span>はリセットされます。"
   };
+  var CHARA="assets/media-generation-yura-cutin-0-bbaa7a96-e8c7-434c-9edb-95bde30670e3.webp";
   function defaultState(){
     var names={},stock={};
     PRIZES.forEach(function(p){names[p.id]=p.name;stock[p.id]=p.stock;});
@@ -336,6 +396,70 @@
       R:"まずまずの当たりです。",
       N:"はずれではありません。<span class=\"nowrap\">応援の気持ち</span>です。"}[k]||"";
   }
+  var MINIS=[
+    {x:104,y:150,a:"#F0B90B",b:"#FFFFFF",d:"-0.05s"},
+    {x:128,y:168,a:"#E85D8A",b:"#FFFFFF",d:"-0.22s"},
+    {x:154,y:158,a:"#3B82C4",b:"#FFFFFF",d:"-0.13s"},
+    {x:180,y:166,a:"#7B5EA7",b:"#FFFFFF",d:"-0.30s"},
+    {x:197,y:144,a:"#B91C1C",b:"#FFFFFF",d:"-0.08s"},
+    {x:93,y:126,a:"#3B82C4",b:"#F0B90B",d:"-0.26s"},
+    {x:118,y:134,a:"#7B5EA7",b:"#FFFFFF",d:"-0.17s"},
+    {x:143,y:142,a:"#E85D8A",b:"#F0B90B",d:"-0.02s"},
+    {x:169,y:136,a:"#F0B90B",b:"#FFFFFF",d:"-0.34s"},
+    {x:150,y:182,a:"#B91C1C",b:"#F0B90B",d:"-0.11s"},
+    {x:124,y:184,a:"#3B82C4",b:"#FFFFFF",d:"-0.28s"},
+    {x:176,y:184,a:"#E85D8A",b:"#FFFFFF",d:"-0.19s"}
+  ];
+  function buildMinis(){
+    var layer=$("miniLayer");
+    if(!layer)return;
+    layer.innerHTML=MINIS.map(function(m){
+      return '<g transform="translate('+m.x+" "+m.y+')"><g class="mini" style="animation-delay:'+m.d+'">'+
+        '<path d="M-12 0 A12 12 0 0 1 12 0 Z" fill="'+m.a+'"/>'+
+        '<path d="M-12 0 A12 12 0 0 0 12 0 Z" fill="'+m.b+'"/>'+
+        '<circle r="12" fill="none" stroke="#0D1122" stroke-opacity=".25"/></g></g>';
+    }).join("");
+  }
+  var fx={parts:[],raf:0};
+  function spawnParticles(key){
+    var counts={SSR:110,SR:60,R:34,N:0};
+    var n=counts[key]||0;
+    if(!n)return;
+    var cv=$("fxCanvas"),stage=$("stage");
+    var w=stage.clientWidth,h=stage.clientHeight;
+    cv.width=w;cv.height=h;
+    var palettes={SSR:["#F0B90B","#FFE066","#FFFFFF","#E85D8A"],SR:["#7B5EA7","#B79CE8","#FFFFFF"],R:["#3B82C4","#9CC3E5","#FFFFFF"]};
+    var cols=palettes[key]||palettes.R;
+    var cx=w/2,cy=h/2;
+    for(var i=0;i<n;i++){
+      var ang=Math.random()*Math.PI*2,sp=1.2+Math.random()*5.4;
+      fx.parts.push({x:cx,y:cy,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp-1.7,
+        s:3+Math.random()*6,rot:Math.random()*Math.PI,vr:(Math.random()-.5)*.3,
+        life:0,max:55+Math.random()*45,c:cols[i%cols.length],shape:i%3});
+    }
+    if(!fx.raf)fxTick();
+  }
+  function fxTick(){
+    var cv=$("fxCanvas"),ctx=cv.getContext("2d");
+    ctx.clearRect(0,0,cv.width,cv.height);
+    fx.parts=fx.parts.filter(function(p){return p.life<p.max;});
+    fx.parts.forEach(function(p){
+      p.life++;p.x+=p.vx;p.y+=p.vy;p.vy+=.09;p.vx*=.985;p.rot+=p.vr;
+      var al=1-p.life/p.max;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=al;ctx.fillStyle=p.c;
+      if(p.shape===0){ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);}
+      else if(p.shape===1){ctx.beginPath();ctx.arc(0,0,p.s/2.4,0,Math.PI*2);ctx.fill();}
+      else{ctx.beginPath();ctx.moveTo(0,-p.s);ctx.lineTo(p.s*.28,-p.s*.28);ctx.lineTo(p.s,0);ctx.lineTo(p.s*.28,p.s*.28);ctx.lineTo(0,p.s);ctx.lineTo(-p.s*.28,p.s*.28);ctx.lineTo(-p.s,0);ctx.lineTo(-p.s*.28,-p.s*.28);ctx.closePath();ctx.fill();}
+      ctx.restore();
+    });
+    if(fx.parts.length){fx.raf=requestAnimationFrame(fxTick);}
+    else{fx.raf=0;ctx.clearRect(0,0,cv.width,cv.height);}
+  }
+  function raysHtml(){
+    var s="";
+    for(var i=0;i<8;i++){s+='<span class="ray" style="transform:rotate('+(i*45)+'deg)"></span>';}
+    return '<div class="rays">'+s+"</div>";
+  }
   function showResult(items){
     var box=$("stageResult");
     var best=items[0];
@@ -344,11 +468,18 @@
     });
     var cls=best.rarity.key.toLowerCase();
     box.className="stage-result show "+cls;
-    var html='<p class="cutin">'+best.rarity.label+'</p>'+
+    var deco="";
+    if(cls==="ssr")deco=raysHtml()+'<div class="speedlines"></div>';
+    else if(cls==="sr")deco=raysHtml()+'<div class="sr-hl"></div>';
+    var html=deco+'<div class="rv-text"><p class="rv-badge"><span class="dia"><span>'+best.rarity.label+'</span></span></p>'+
       '<p class="prize"><span class="nowrap">'+escapeHtml(best.prize)+'</span></p>'+
       '<p class="flav">'+flavText(best.rarity.key)+'</p>';
     if(items.length>1){
       html+='<p class="ten-count">'+items.length+'連の結果です。<span class="nowrap">いちばん上の当たり</span>を大きく出しています。</p>';
+    }
+    html+="</div>";
+    if(cls==="ssr"){
+      html+='<img class="rv-chara" src="'+CHARA+'" alt="">';
     }
     box.innerHTML=html;
     var tl=$("tenList");
@@ -360,11 +491,14 @@
     }else{
       tl.innerHTML="";
     }
+    spawnParticles(best.rarity.key);
   }
   function hideResult(){
     var box=$("stageResult");
     box.className="stage-result";box.innerHTML="";
     $("tenList").innerHTML="";
+    $("heroCapsule").className="hero-capsule";
+    $("stage").classList.remove("spinning");
   }
   function runSpin(n){
     if(spinning)return;
@@ -373,14 +507,24 @@
     hideResult();
     var items=[];
     for(var i=0;i<n;i++)items.push(doDraw());
-    var cap=$("capsule");
-    cap.classList.remove("pop");cap.classList.add("tumbling");
+    var stage=$("stage"),hero=$("heroCapsule"),flash=$("flash");
+    stage.classList.add("spinning");
     setTimeout(function(){
-      cap.classList.remove("tumbling");cap.classList.add("pop");
+      stage.classList.remove("spinning");
+      hero.classList.add("show");
+    },1050);
+    setTimeout(function(){hero.classList.add("shake");},1420);
+    setTimeout(function(){
+      hero.classList.add("crack");
+      flash.classList.remove("go");
+      void flash.offsetWidth;
+      flash.classList.add("go");
+    },1880);
+    setTimeout(function(){
+      hero.className="hero-capsule";
       showResult(items);
       spinning=false;render();
-      setTimeout(function(){cap.classList.remove("pop");},320);
-    },1150);
+    },2200);
   }
   function renderTickets(){
     document.querySelectorAll(".ticket").forEach(function(b){
@@ -444,6 +588,7 @@
   function renderAdmin(){
     $("totalDraws").textContent=state.draws;
     $("pityLeft").textContent=Math.max(0,PITY_MAX-state.sinceSSR);
+    $("pityBar").style.width=Math.round(state.sinceSSR/PITY_MAX*100)+"%";
     var box=$("adminBars");box.innerHTML="";
     var max=Math.max(1,state.draws);
     RARITIES.forEach(function(r){
@@ -510,6 +655,7 @@
     setObs(!document.body.classList.contains("obs"));
   });
   $("btnObsFloat").addEventListener("click",function(){setObs(false);});
+  buildMinis();
   render();
 })();
 </script>
