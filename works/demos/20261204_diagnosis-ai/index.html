@@ -4,128 +4,178 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>学び方タイプ診断｜試作デモ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F5F8FA; --card:#FFFFFF; --ink:#343C4B; --ink-sub:#5A6B7C;
-  --accent:#4298B4; --accent-dark:#347990; --line-g:#06C755;
-  --border:#DDE5EA; --chip:#EAF3F6;
+  --bg:#FFFFFF; --ink:#343C4B; --sub:#51596A;
+  --accent:#4298B4; --accent-dark:#347990;
+  --hair:#DDDFE2; --pale:#F6F6F7; --line-g:#06C755;
 }
 *{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:auto;}
 body{
-  font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;
-  background:var(--bg); color:var(--ink); line-height:1.8; font-size:16px;
+  font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.9; font-size:16.5px;
+  -webkit-font-smoothing:antialiased;
 }
 .demo-bar{
   background:var(--ink); color:#fff; text-align:center;
-  font-size:13px; padding:8px 16px; letter-spacing:.02em;
+  font-size:12.5px; padding:7px 16px; line-height:1.6;
 }
-header.site{
-  background:var(--card); border-bottom:1px solid var(--border);
-  position:sticky; top:0; z-index:10;
-}
+header.site{border-bottom:1px solid var(--hair);}
 .header-in{
-  max-width:960px; margin:0 auto; padding:14px 20px;
-  display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  max-width:680px; margin:0 auto; padding:16px 20px;
+  display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap;
 }
-.logo{font-size:19px; font-weight:700; color:var(--ink);}
-.logo span{color:var(--accent);}
-nav.tabs{display:flex; gap:8px; flex-wrap:wrap;}
+.logo{font-size:17px; font-weight:700; letter-spacing:.02em;}
+nav.tabs{display:flex; gap:20px;}
 nav.tabs button{
-  font-family:inherit; font-size:14px; padding:8px 16px; border-radius:10px;
-  border:1px solid var(--border); background:#fff; color:var(--ink-sub); cursor:pointer;
+  font-family:inherit; font-size:14.5px; padding:2px 0 4px;
+  border:none; border-bottom:2px solid transparent; background:none;
+  color:var(--sub); cursor:pointer;
 }
-nav.tabs button.active{background:var(--accent); border-color:var(--accent); color:#fff; font-weight:700;}
-main{max-width:960px; margin:0 auto; padding:28px 20px 64px;}
+nav.tabs button.active{color:var(--ink); font-weight:700; border-bottom-color:var(--ink);}
+main{max-width:680px; margin:0 auto; padding:36px 20px 72px;}
 .view{display:none;}
 .view.active{display:block;}
-.card{
-  background:var(--card); border:1px solid var(--border); border-radius:12px;
-  padding:32px 28px;
-}
-h1{font-size:30px; line-height:1.5; margin-bottom:14px;}
-h1 .keep, h2 .keep, .keep{white-space:nowrap;}
-h2{font-size:22px; line-height:1.6; margin-bottom:12px;}
-.lead{color:var(--ink-sub); margin-bottom:22px;}
+.keep{white-space:nowrap;}
+h1{font-size:34px; line-height:1.55; font-weight:700; margin-bottom:18px;}
+h2{font-size:23px; line-height:1.6; font-weight:700; margin-bottom:12px;}
+.lead{color:var(--sub); margin-bottom:26px;}
 .btn{
-  display:inline-block; font-family:inherit; font-size:16px; font-weight:700;
-  padding:14px 34px; border-radius:10px; border:none; cursor:pointer;
+  display:inline-block; font-family:inherit; font-size:16.5px; font-weight:700;
+  padding:15px 38px; border-radius:8px; border:none; cursor:pointer;
   background:var(--accent); color:#fff; text-decoration:none; text-align:center;
 }
 .btn:hover{background:var(--accent-dark);}
-.btn.sub{background:#fff; color:var(--accent); border:1px solid var(--accent);}
-.btn.line-btn{background:var(--line-g);}
-.btn.small{padding:9px 20px; font-size:14px;}
-.feature-list{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin:24px 0;}
-.feature{
-  background:var(--chip); border-radius:12px; padding:16px 18px; font-size:14px;
+.btn.plain{
+  background:none; color:var(--ink); border:1px solid var(--hair);
+  font-weight:400; padding:11px 22px; font-size:15px;
 }
-.feature b{display:block; font-size:15px; margin-bottom:4px; color:var(--ink);}
-.progress-wrap{background:#E3EBEF; border-radius:10px; height:10px; overflow:hidden; margin:14px 0 24px;}
-.progress-bar{background:var(--accent); height:100%; width:0; transition:width .35s ease;}
-.q-count{font-size:14px; color:var(--accent-dark); font-weight:700;}
-.q-text{font-size:21px; font-weight:700; line-height:1.6; margin:8px 0 22px;}
-.choices{display:grid; gap:12px;}
+.btn.plain:hover{border-color:var(--ink); background:none;}
+.btn.line-btn{background:var(--line-g); color:#fff;}
+.btn.line-btn:hover{background:#05ad49;}
+.text-link{
+  font-family:inherit; font-size:15px; color:var(--accent-dark);
+  background:none; border:none; cursor:pointer; padding:0;
+  text-decoration:underline; text-underline-offset:3px;
+}
+.notice{font-size:13.5px; color:var(--sub); margin-top:14px; line-height:1.8;}
+/* ---- トップ ---- */
+.type-index{margin:38px 0 8px;}
+.type-index h2{font-size:17px; margin-bottom:6px;}
+.type-row{
+  display:flex; align-items:center; gap:12px;
+  padding:11px 2px; border-bottom:1px solid var(--hair); font-size:16px;
+}
+.type-row:first-of-type{border-top:1px solid var(--hair);}
+.dot{display:inline-flex; flex:none;}
+.dot svg{display:block;}
+.type-row.current{font-weight:700;}
+.side-links{margin-top:44px; padding-top:22px; border-top:1px solid var(--hair);}
+.side-links p{color:var(--sub); font-size:15px; margin-bottom:8px;}
+/* ---- 質問 ---- */
+.progress-line{height:3px; background:var(--pale); margin:-36px -20px 0;}
+.progress-fill{height:100%; background:var(--accent); width:0; transition:width .3s ease;}
+.q-count{text-align:right; font-size:14px; color:var(--sub); margin:14px 0 26px;}
+.q-text{font-size:20.5px; font-weight:700; line-height:1.65; margin-bottom:10px;}
+.choices{margin-top:6px;}
 .choice{
-  font-family:inherit; text-align:left; font-size:16px; line-height:1.7;
-  background:#fff; border:2px solid var(--border); border-radius:12px;
-  padding:16px 18px; cursor:pointer; color:var(--ink);
+  display:flex; align-items:center; gap:14px; width:100%;
+  font-family:inherit; text-align:left; font-size:16.5px; line-height:1.7;
+  background:none; border:none; border-bottom:1px solid var(--hair);
+  padding:17px 2px; cursor:pointer; color:var(--ink);
 }
-.choice:hover{border-color:var(--accent); background:var(--chip);}
-.back-link{display:inline-block; margin-top:18px; font-size:14px; color:var(--ink-sub); background:none; border:none; cursor:pointer; font-family:inherit; text-decoration:underline;}
+.choice:first-child{border-top:1px solid var(--hair);}
+.choice .mark{display:inline-flex; flex:none;}
+.choice .mark svg{display:block;}
+.choice .mark circle{fill:#fff; stroke:#B9BEC7; stroke-width:2;}
+.choice:hover .mark circle{stroke:var(--accent);}
+.choice.picked .mark circle{fill:var(--accent); stroke:var(--accent);}
+.choice.picked{font-weight:700;}
+.back-link{
+  display:inline-block; margin-top:22px; font-size:14.5px; color:var(--sub);
+  background:none; border:none; cursor:pointer; font-family:inherit;
+  text-decoration:underline; text-underline-offset:3px;
+}
+/* ---- 結果 ---- */
+#step-result{margin:-36px -20px -72px; padding:44px 20px 64px;}
+.result-inner{max-width:680px; margin:0 auto;}
+.result-intro{font-size:16px; color:var(--sub);}
 .result-type{
-  font-size:38px; font-weight:700; color:var(--accent-dark); line-height:1.4; margin:6px 0 12px;
+  font-size:clamp(44px, 10.5vw, 72px); font-weight:700; line-height:1.3;
+  margin:8px 0 14px; letter-spacing:.01em;
 }
-.result-label{font-size:14px; color:var(--ink-sub); font-weight:700; letter-spacing:.06em;}
-.trait{margin:12px 0;}
-.trait-head{display:flex; justify-content:space-between; font-size:14px; margin-bottom:5px;}
-.trait-bar{background:#E3EBEF; border-radius:10px; height:9px; overflow:hidden;}
-.trait-fill{background:var(--accent); height:100%;}
-.result-actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:26px;}
-canvas#resultCard{width:100%; max-width:600px; height:auto; border:1px solid var(--border); border-radius:12px; display:block; margin-top:10px;}
-.section-gap{margin-top:28px;}
-table{width:100%; border-collapse:collapse; font-size:14px;}
-th,td{border-bottom:1px solid var(--border); padding:10px 8px; text-align:left; vertical-align:top;}
-th{color:var(--ink-sub); font-size:13px; background:#F0F5F7;}
+.result-catch{font-size:19px; line-height:1.8; font-weight:700; margin-bottom:34px;}
+.result-reveal{animation:rise .55s ease both;}
+@keyframes rise{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
+@media (prefers-reduced-motion: reduce){ .result-reveal{animation:none;} .progress-fill{transition:none;} }
+.result-block{margin-top:40px;}
+.result-block h2{font-size:20px;}
+canvas#resultCard{
+  width:100%; max-width:640px; height:auto; display:block;
+  border:1px solid var(--hair); background:#fff;
+}
+.result-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;}
+.trait{margin:14px 0;}
+.trait-head{display:flex; justify-content:space-between; font-size:15px; margin-bottom:5px;}
+.trait-bar{background:#E7EAED; height:8px; overflow:hidden;}
+.trait-fill{height:100%;}
+.step-row{padding:12px 2px; border-bottom:1px solid var(--hair); font-size:16.5px;}
+.step-row:first-of-type{border-top:1px solid var(--hair);}
+/* ---- 管理画面 ---- */
+.count-row{display:flex; align-items:center; gap:12px; padding:9px 0; font-size:15.5px;}
+.count-row .cname{width:150px; flex:none;}
+.count-row .cbar{flex:1; background:var(--pale); height:9px;}
+.count-row .cfill{background:var(--ink); height:100%;}
+.count-row .cnum{width:52px; flex:none; text-align:right; color:var(--sub);}
+table{width:100%; border-collapse:collapse; font-size:14.5px;}
+th,td{border-bottom:1px solid var(--hair); padding:10px 6px; text-align:left; vertical-align:top;}
+th{color:var(--sub); font-size:13px; font-weight:400;}
 .table-wrap{overflow-x:auto;}
-.stat-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin:18px 0 26px;}
-.stat{background:var(--chip); border-radius:12px; padding:14px 16px;}
-.stat .num{font-size:24px; font-weight:700; color:var(--accent-dark);}
-.stat .name{font-size:13px; color:var(--ink-sub);}
-.edit-row{margin-bottom:16px;}
-.edit-row label{display:block; font-size:13px; font-weight:700; color:var(--ink-sub); margin-bottom:5px;}
+.edit-row{padding:14px 0; border-bottom:1px solid var(--hair);}
+.edit-row label{display:block; font-size:13.5px; color:var(--sub); margin-bottom:4px;}
 .edit-row input{
-  width:100%; font-family:inherit; font-size:15px; padding:11px 12px;
-  border:1px solid var(--border); border-radius:10px; color:var(--ink);
+  width:100%; font-family:inherit; font-size:16px; padding:6px 2px;
+  border:none; border-bottom:1px solid var(--hair); color:var(--ink); background:none;
 }
-.notice{font-size:13px; color:var(--ink-sub); margin-top:12px;}
-.saved-msg{font-size:14px; color:var(--accent-dark); font-weight:700; margin-top:10px; display:none;}
+.edit-row input:focus{outline:none; border-bottom-color:var(--accent);}
+.saved-msg{font-size:15px; color:var(--accent-dark); font-weight:700; margin-top:12px; display:none;}
+.admin-block{margin-top:42px;}
+.admin-block:first-of-type{margin-top:0;}
+/* ---- 知識AI ---- */
 .chat-box{
-  border:1px solid var(--border); border-radius:12px; background:#fff;
+  border:1px solid var(--hair); border-radius:8px; background:#fff;
   height:340px; overflow-y:auto; padding:18px; display:flex; flex-direction:column; gap:12px;
 }
-.msg{max-width:82%; padding:11px 15px; border-radius:14px; font-size:15px; line-height:1.7;}
-.msg.bot{background:var(--chip); align-self:flex-start; border-bottom-left-radius:4px;}
-.msg.user{background:var(--accent); color:#fff; align-self:flex-end; border-bottom-right-radius:4px;}
-.msg .src{display:block; font-size:12px; color:var(--accent-dark); margin-top:6px; font-weight:700;}
-.chat-form{display:flex; gap:10px; margin-top:14px;}
-.chat-form input{
-  flex:1; font-family:inherit; font-size:15px; padding:12px 14px;
-  border:1px solid var(--border); border-radius:10px; color:var(--ink);
-}
+.msg{max-width:84%; padding:11px 15px; border-radius:10px; font-size:15.5px; line-height:1.75;}
+.msg.bot{background:var(--pale); align-self:flex-start;}
+.msg.user{background:var(--ink); color:#fff; align-self:flex-end;}
+.msg .src{display:block; font-size:12.5px; color:var(--accent-dark); margin-top:6px; font-weight:700;}
 .chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;}
 .chip{
-  font-family:inherit; font-size:13px; padding:7px 14px; border-radius:10px;
-  border:1px solid var(--accent); color:var(--accent-dark); background:#fff; cursor:pointer;
+  font-family:inherit; font-size:13.5px; padding:7px 13px; border-radius:6px;
+  border:1px solid var(--hair); color:var(--ink); background:#fff; cursor:pointer;
 }
+.chip:hover{border-color:var(--accent); color:var(--accent-dark);}
+.chat-form{display:flex; gap:10px; margin-top:14px;}
+.chat-form input{
+  flex:1; font-family:inherit; font-size:16px; padding:11px 12px;
+  border:1px solid var(--hair); border-radius:8px; color:var(--ink);
+}
+.chat-form .btn{padding:11px 24px; font-size:15.5px;}
 footer.site{
-  border-top:1px solid var(--border); background:var(--card);
-  padding:22px 20px; text-align:center; font-size:13px; color:var(--ink-sub);
+  border-top:1px solid var(--hair);
+  padding:24px 20px; text-align:center; font-size:13px; color:var(--sub); line-height:1.8;
 }
 @media (max-width:600px){
-  h1{font-size:25px;}
-  .result-type{font-size:29px;}
-  .card{padding:24px 18px;}
-  .q-text{font-size:19px;}
+  h1{font-size:29px;}
+  main{padding-top:28px;}
+  .progress-line{margin-top:-28px;}
+  #step-result{margin-top:-28px;}
+  .count-row .cname{width:118px;}
 }
 </style>
 </head>
@@ -134,9 +184,9 @@ footer.site{
 
 <header class="site">
   <div class="header-in">
-    <div class="logo">学び方タイプ<span>診断</span></div>
+    <div class="logo">学び方タイプ診断</div>
     <nav class="tabs">
-      <button id="tab-diag" class="active" onclick="showView('diag')">診断を受ける</button>
+      <button id="tab-diag" class="active" onclick="showView('diag')">診断</button>
       <button id="tab-admin" onclick="showView('admin')">管理画面</button>
       <button id="tab-ai" onclick="showView('ai')">知識AI</button>
     </nav>
@@ -147,62 +197,95 @@ footer.site{
   <!-- ============ 診断ビュー ============ -->
   <section id="view-diag" class="view active">
 
-    <div id="step-start" class="card">
-      <h1><span class="keep">7つの質問</span>で分かる、<span class="keep">あなたの学び方</span></h1>
-      <p class="lead">7つの質問に答えるだけで、6タイプの中から合った学び方が分かります。結果は画像で<span class="keep">保存</span>でき、そのまま<span class="keep">SNSでシェア</span>できます。</p>
+    <div id="step-start">
+      <h1>あなたの学び方は、<span class="keep">どのタイプ？</span></h1>
+      <p class="lead">7つの質問に答えるだけで、6タイプの中から合った学び方が分かります。結果は<span class="keep">画像</span>で保存でき、そのままSNSでシェアできます。</p>
       <button class="btn" onclick="startQuiz()">診断をはじめる</button>
-      <div class="feature-list">
-        <div class="feature"><b>結果カードを自動生成</b>結果がそのまま画像になります</div>
-        <div class="feature"><b>回答データは管理画面へ</b>回答はそのまま蓄積されます</div>
-        <div class="feature"><b>質問はあとから変更可能</b>管理画面で差し替えできます</div>
+      <div class="type-index">
+        <h2>結果は全部で6タイプ</h2>
+        <div id="startTypeList"></div>
       </div>
       <p class="notice">※このデモの診断テーマと質問は架空のサンプルです。本番ではご提供いただく診断内容に入れ替えます。</p>
+      <div class="side-links">
+        <p>運営側の画面もご用意しています。回答の集計と質問の編集は管理画面で、教材をもとに<span class="keep">答える</span>AIは知識AIでご確認いただけます。</p>
+        <button class="text-link" onclick="showView('admin')">管理画面を見る</button>　
+        <button class="text-link" onclick="showView('ai')">知識AIを試す</button>
+      </div>
     </div>
 
-    <div id="step-quiz" class="card" style="display:none;">
-      <div class="q-count"><span id="qNow">1</span> / 7 問目</div>
-      <div class="progress-wrap"><div class="progress-bar" id="qBar"></div></div>
+    <div id="step-quiz" style="display:none;">
+      <div class="progress-line"><div class="progress-fill" id="qBar"></div></div>
+      <div class="q-count"><span id="qNow">1</span> / 7</div>
       <div class="q-text" id="qText"></div>
       <div class="choices" id="qChoices"></div>
-      <button class="back-link" id="qBack" onclick="prevQuestion()">← 前の質問にもどる</button>
+      <button class="back-link" id="qBack" onclick="prevQuestion()">前の質問にもどる</button>
     </div>
 
-    <div id="step-result" class="card" style="display:none;">
-      <div class="result-label">あなたの学び方タイプは</div>
-      <div class="result-type" id="rType"></div>
-      <p id="rDesc"></p>
-      <div class="section-gap" id="rTraits"></div>
-      <div class="section-gap">
-        <h2>結果カード</h2>
-        <p class="lead">結果は画像として自動で生成されます。<span class="keep">保存</span>して<span class="keep">シェア</span>できます。</p>
-        <canvas id="resultCard" width="1200" height="630"></canvas>
-        <div class="result-actions">
-          <a class="btn sub small" id="dlCard" href="#" download="result-card.png">画像を保存する</a>
-          <a class="btn sub small" id="shareX" href="#" target="_blank" rel="noopener">Xでシェアする</a>
-          <a class="btn small" style="background:#000;" id="shareLine" href="#" target="_blank" rel="noopener">LINEで送る</a>
+    <div id="step-result" style="display:none;">
+      <div class="result-inner">
+        <p class="result-intro">あなたの学び方は</p>
+        <div class="result-type" id="rType"></div>
+        <p class="result-catch" id="rCatch"></p>
+
+        <div class="result-block">
+          <h2>結果カード</h2>
+          <canvas id="resultCard" width="1200" height="630"></canvas>
+          <div class="result-actions">
+            <a class="btn plain" id="dlCard" href="#" download="result-card.png">画像を保存する</a>
+            <a class="btn plain" id="shareX" href="#" target="_blank" rel="noopener">Xでシェアする</a>
+            <a class="btn plain" id="shareLine" href="#" target="_blank" rel="noopener">LINEで送る</a>
+          </div>
+          <p class="notice">結果カードは自動で生成されます。保存した画像はそのまま投稿に使えます。</p>
         </div>
-      </div>
-      <div class="section-gap">
-        <h2>詳しい解説は<span class="keep">公式LINE</span>で</h2>
-        <p class="lead">タイプ別の詳しい学び方のコツは、公式LINEでお届けします。</p>
-        <a class="btn line-btn" href="#view-diag" onclick="return false;">公式LINEに登録する</a>
-        <p class="notice">※ボタンの遷移先はモックです。本番では正式なLINE公式アカウントへ差し替えます。</p>
-      </div>
-      <div class="result-actions">
-        <button class="btn sub" onclick="resetQuiz()">もう一度診断する</button>
-        <button class="btn sub" onclick="showView('admin')">管理画面で回答を見る</button>
+
+        <div class="result-block">
+          <h2>あなたの特性</h2>
+          <div id="rTraits"></div>
+        </div>
+
+        <div class="result-block">
+          <h2>つまずきやすい場面</h2>
+          <p id="rStuck"></p>
+        </div>
+
+        <div class="result-block">
+          <h2>次の一手</h2>
+          <div id="rSteps"></div>
+        </div>
+
+        <div class="result-block">
+          <h2>タイプ別の学び方のコツは公式LINEで</h2>
+          <p class="lead" style="margin-bottom:18px;">結果に合わせた学び方の続きは、公式LINEでお届けします。</p>
+          <a class="btn line-btn" href="#view-diag" onclick="return false;">公式LINEに登録する</a>
+          <p class="notice">※ボタンの遷移先はモックです。本番では正式な<span class="keep">LINE公式アカウント</span>へ差し替えます。</p>
+        </div>
+
+        <div class="result-block">
+          <h2>結果は全部で6タイプ</h2>
+          <div id="resultTypeList"></div>
+        </div>
+
+        <div class="result-actions" style="margin-top:36px;">
+          <button class="btn plain" onclick="resetQuiz()">もう一度診断する</button>
+          <button class="btn plain" onclick="showView('admin')">管理画面で回答を見る</button>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ============ 管理画面ビュー ============ -->
   <section id="view-admin" class="view">
-    <div class="card">
-      <h2>管理画面<span style="font-size:14px; color:var(--ink-sub);">（モック）</span></h2>
-      <p class="lead">診断の回答は自動で保存され、ここで確認できます。このデモで診断を受けると結果が一覧の先頭に加わります。</p>
-      <h2 style="font-size:17px;">タイプ別の回答数</h2>
-      <div class="stat-grid" id="statGrid"></div>
-      <h2 style="font-size:17px;">回答データ一覧</h2>
+    <h1 style="font-size:27px;">管理画面<span style="font-size:14px; color:var(--sub);">（モック）</span></h1>
+    <p class="lead">診断の回答は自動で保存され、ここで確認できます。このデモで診断を受けた結果は、一覧の先頭に加わります。</p>
+
+    <div class="admin-block">
+      <h2>タイプ別の回答数</h2>
+      <p id="statSummary" style="margin-bottom:10px;"></p>
+      <div id="statList"></div>
+    </div>
+
+    <div class="admin-block">
+      <h2>回答データ一覧</h2>
       <div class="table-wrap">
         <table>
           <thead><tr><th>回答ID</th><th>結果タイプ</th><th>回答の要点</th><th>区分</th></tr></thead>
@@ -211,65 +294,85 @@ footer.site{
       </div>
     </div>
 
-    <div class="card section-gap">
-      <h2>質問の編集<span style="font-size:14px; color:var(--ink-sub);">（モック）</span></h2>
-      <p class="lead">質問の文面はここで変更できます。反映すれば、診断画面の質問がその場で差し替わります。</p>
+    <div class="admin-block">
+      <h2>質問の編集<span style="font-size:14px; color:var(--sub);">（モック）</span></h2>
+      <p class="lead" style="margin-bottom:8px;">質問の文面はここで変更できます。反映すれば、診断画面の質問がその場で<span class="keep">差し替わります</span>。</p>
       <div id="editList"></div>
-      <button class="btn" onclick="applyEdits()">編集を反映する</button>
-      <div class="saved-msg" id="savedMsg">反映しました。診断画面でご確認ください。</div>
+      <div style="margin-top:20px;">
+        <button class="btn" onclick="applyEdits()">編集を反映する</button>
+        <div class="saved-msg" id="savedMsg">反映しました。診断画面でご確認ください。</div>
+      </div>
       <p class="notice">※本番では質問の追加やタイプの変更も同じ画面から行えます。</p>
     </div>
   </section>
 
   <!-- ============ 知識AIビュー ============ -->
   <section id="view-ai" class="view">
-    <div class="card">
-      <h2>知識AI<span style="font-size:14px; color:var(--ink-sub);">（モック）</span></h2>
-      <p class="lead">教材の内容をもとに答えるAIです。資料にある内容は出典つきで答え、資料にない内容は分からないと答えます。下の質問例から試せます。</p>
-      <div class="chat-box" id="chatBox">
-        <div class="msg bot">こんにちは。教材についてのご質問にお答えします。受講の進め方や確認テストのことなど、お気軽にお尋ねください。</div>
-      </div>
-      <div class="chips">
-        <button class="chip" onclick="askChip(this)">確認テストの合格基準は？</button>
-        <button class="chip" onclick="askChip(this)">復習のタイミングは？</button>
-        <button class="chip" onclick="askChip(this)">対応している端末は？</button>
-        <button class="chip" onclick="askChip(this)">明日の天気は？</button>
-      </div>
-      <form class="chat-form" onsubmit="return sendChat();">
-        <input type="text" id="chatInput" placeholder="教材について質問する" autocomplete="off">
-        <button class="btn small" type="submit">送信</button>
-      </form>
-      <p class="notice">※内蔵している教材は架空のサンプルです。本番ではご提供いただく教材に入れ替えます。</p>
+    <h1 style="font-size:27px;">知識AI<span style="font-size:14px; color:var(--sub);">（モック）</span></h1>
+    <p class="lead">教材の内容をもとに答えるAIです。資料にある内容は出典つきで答え、資料にない内容は分からないと答えます。下の質問例から試せます。</p>
+    <div class="chat-box" id="chatBox">
+      <div class="msg bot">こんにちは。教材についてのご質問にお答えします。受講の進め方や確認テストのことなど、お気軽にお尋ねください。</div>
     </div>
+    <div class="chips">
+      <button class="chip" onclick="askChip(this)">確認テストの合格基準は？</button>
+      <button class="chip" onclick="askChip(this)">復習のタイミングは？</button>
+      <button class="chip" onclick="askChip(this)">対応している端末は？</button>
+      <button class="chip" onclick="askChip(this)">明日の天気は？</button>
+    </div>
+    <form class="chat-form" onsubmit="return sendChat();">
+      <input type="text" id="chatInput" placeholder="教材について質問する" autocomplete="off">
+      <button class="btn" type="submit">送信</button>
+    </form>
+    <p class="notice">※内蔵している教材は架空のサンプルです。本番ではご提供いただく教材に入れ替えます。</p>
   </section>
 </main>
 
 <footer class="site">
-  ※本ページはホームページ・Webアプリ制作のご提案用に作成した試作デモです。登場する診断・教材・データはすべて架空のサンプルで、実在のサービスではありません。
+  ※本ページはホームページ・Webアプリ制作のご提案用に作成した試作デモです。登場する診断・教材・データは<span class="keep">すべて</span>架空のサンプルで、実在のサービスではありません。
 </footer>
 
 <script>
 // ===== 架空データ（試作デモ用） =====
+// タイプ色は16PersonalitiesのCSS内に実在する色から採った
 var TYPES = [
-  { id:"plan",  name:"計画コツコツ型",
+  { id:"plan",  name:"計画コツコツ型", color:"#4298B4", tint:"#EDF5F8",
+    catch:"決めた範囲を決めた順に進めることが、一番の近道になるタイプです。",
     desc:"やることを決めてから進めると力が伸びるタイプです。範囲を小さく区切って積み上げる進め方が合っています。予定が目に見えると安心して取り組めるため、学習の記録を残す習慣と相性がよいタイプです。",
-    traits:[["計画性",92],["着実さ",85],["段取り力",78]] },
-  { id:"flash", name:"直感ひらめき型",
+    stuck:"計画が崩れた日に、そのまま止まってしまうことがあります。予定通りにいかない日用の小さなメニューも決めておくと、崩れずに続けられます。",
+    steps:["1日の範囲を前日に決める","終わったら記録にチェックを入れる","週の終わりに計画と実績を見比べる"],
+    axes:[95,55,60] },
+  { id:"flash", name:"直感ひらめき型", color:"#E4AE3A", tint:"#FBF5E2",
+    catch:"面白そうと感じた直感が当たるタイプです。火がついた瞬間を逃さないのが鍵です。",
     desc:"面白そうと感じたところから入ると伸びるタイプです。興味の火がついた瞬間の集中力が高く、予想を立ててから答え合わせをする進め方が合っています。飽きる前に区切る短時間の学習が効果的です。",
-    traits:[["好奇心",90],["ひらめき",86],["瞬発力",74]] },
-  { id:"deep",  name:"探究とことん型",
+    stuck:"興味が移ると、前の教材が中途半端になりがちです。区切りを短くして、終わらせた感触をこまめに作る進め方が合っています。",
+    steps:["始める前に答えの予想を立てる","25分で区切って取り組む","面白かった問題に印を付けておく"],
+    axes:[35,95,70] },
+  { id:"deep",  name:"探究とことん型", color:"#88619A", tint:"#F3EFF5",
+    catch:"なぜを納得してから進むタイプです。仕組みが分かると一気に伸びます。",
     desc:"なぜそうなるのかを納得するまで考えるタイプです。仕組みから理解すると応用が利くようになります。時間をかけて深く掘る学習が合っていて、図や表にまとめる作業で理解が定着します。",
-    traits:[["探究心",93],["理解の深さ",87],["分析力",76]] },
-  { id:"team",  name:"協働わいわい型",
+    stuck:"納得するまで先へ進めず、時間がかかりすぎることがあります。疑問はメモに逃がして、まず一周終わらせる進め方が得策です。",
+    steps:["疑問はメモに書いて先へ進む","章ごとに図や表にまとめ直す","分かったことを自分の言葉で書き出す"],
+    axes:[65,90,45] },
+  { id:"team",  name:"協働わいわい型", color:"#C14B4E", tint:"#FAF0F0",
+    catch:"人と話すほど理解が固まるタイプです。教え合う場が力になります。",
     desc:"人と関わりながら学ぶと伸びるタイプです。教え合うことで自分の理解も確かになります。質問し合える相手や場があると継続しやすく、声に出す学習と相性がよいタイプです。",
-    traits:[["対話力",89],["継続力",80],["共有力",77]] },
-  { id:"try",   name:"実践どんどん型",
+    stuck:"相手の予定に引っ張られて、自分のペースを失うことがあります。ひとりで進める時間も先に確保しておくと安定します。",
+    steps:["週に1回、教え合う時間を決める","疑問はその場で声に出す","ひとりの学習時間も先に確保する"],
+    axes:[50,70,75] },
+  { id:"try",   name:"実践どんどん型", color:"#33A474", tint:"#EBF5F0",
+    catch:"解いた量がそのまま力になるタイプです。まず手を動かすのが正解です。",
     desc:"手を動かして試すほど身につくタイプです。問題を解く量がそのまま力になります。本番に近い形の演習を繰り返す進め方が合っていて、間違い直しをためない習慣が伸びを支えます。",
-    traits:[["実践量",91],["行動力",84],["対応力",73]] },
-  { id:"focus", name:"集中マイペース型",
+    stuck:"解く量が増える一方で、間違いの見直しが後回しになりがちです。間違い直しの時間を先に予定へ入れておくのが鍵です。",
+    steps:["本番形式の演習から始める","間違いはその日のうちに解き直す","解いた数を記録して見える化する"],
+    axes:[45,60,95] },
+  { id:"focus", name:"集中マイペース型", color:"#51596A", tint:"#F0F1F3",
+    catch:"静けさと自分のペースが武器のタイプです。短く深くが合っています。",
     desc:"静かな環境で自分のペースを守ると伸びるタイプです。短い時間でも集中の密度が高く、切り替えが上手です。場所と時間を固定して淡々と進める進め方が合っています。",
-    traits:[["集中力",94],["安定感",82],["自己管理",75]] }
+    stuck:"静かな環境が確保できない日に、手が止まってしまうことがあります。場所が変わっても使える短い型を持っておくと崩れません。",
+    steps:["場所と開始時刻を固定する","1回を短く、集中して終える","終わりの合図を決めて切り替える"],
+    axes:[80,50,55] }
 ];
+var AXIS_NAMES = ["計画性","好奇心","行動量"];
 
 var QUESTIONS = [
   { q:"勉強を始めるとき、まず何をしますか？", choices:[
@@ -323,7 +426,7 @@ var myCount = 0;
 
 var KB = [
   { keys:["確認テスト","テスト","合格"], title:"章末の確認テスト",
-    body:"各章の終わりには確認テストがあります。合格の基準は100点満点で80点以上です。不合格の場合は同じ章を復習してから再受験できます。",
+    body:"各章の終わりには確認テストがあります。合格の基準は100点満点で80点以上です。不合格なら、同じ章を復習して再受験できます。",
     src:"学習サポート教材サンプル 第1章「受講の進め方」" },
   { keys:["進め方","受講","順番","始め"], title:"受講の進め方",
     body:"教材は第1章から順に進める構成です。各章は解説を読む、例題を解く、確認テストを受ける、の3つで1セットになっています。",
@@ -348,6 +451,17 @@ function showView(name){
   if(name==="admin"){ renderAdmin(); }
   window.scrollTo(0,0);
 }
+function typeRowHTML(t, currentId){
+  return '<div class="type-row' + (t.id===currentId ? ' current' : '') + '">'
+    + '<span class="dot"><svg width="11" height="11" viewBox="0 0 11 11"><circle cx="5.5" cy="5.5" r="5" fill="' + t.color + '"/></svg></span>'
+    + '<span>' + t.name + '</span></div>';
+}
+function renderTypeLists(currentId){
+  var h = "";
+  TYPES.forEach(function(t){ h += typeRowHTML(t, currentId); });
+  document.getElementById("startTypeList").innerHTML = h;
+  document.getElementById("resultTypeList").innerHTML = h;
+}
 
 // ===== 診断フロー =====
 var cur = 0, answers = [];
@@ -357,6 +471,7 @@ function startQuiz(){
   document.getElementById("step-result").style.display = "none";
   document.getElementById("step-quiz").style.display = "block";
   renderQuestion();
+  window.scrollTo(0,0);
 }
 function renderQuestion(){
   var q = QUESTIONS[cur];
@@ -368,22 +483,26 @@ function renderQuestion(){
   box.innerHTML = "";
   q.choices.forEach(function(c, i){
     var b = document.createElement("button");
-    b.className = "choice"; b.textContent = c.t;
-    b.onclick = function(){ pickAnswer(i); };
+    b.className = "choice";
+    b.innerHTML = '<span class="mark"><svg width="19" height="19" viewBox="0 0 19 19"><circle cx="9.5" cy="9.5" r="8"/></svg></span><span></span>';
+    b.lastChild.textContent = c.t;
+    if(answers[cur] === i) b.classList.add("picked");
+    b.onclick = function(){ pickAnswer(i, b); };
     box.appendChild(b);
   });
 }
-function pickAnswer(i){
+function pickAnswer(i, btn){
   answers[cur] = i;
-  if(cur < QUESTIONS.length - 1){ cur++; renderQuestion(); }
-  else { finishQuiz(); }
+  var box = document.getElementById("qChoices");
+  Array.prototype.forEach.call(box.children, function(el){ el.classList.remove("picked"); });
+  btn.classList.add("picked");
+  setTimeout(function(){
+    if(cur < QUESTIONS.length - 1){ cur++; renderQuestion(); }
+    else { finishQuiz(); }
+  }, 190);
 }
 function prevQuestion(){
   if(cur > 0){ cur--; renderQuestion(); }
-}
-function typeById(id){
-  for(var i=0;i<TYPES.length;i++){ if(TYPES[i].id===id) return TYPES[i]; }
-  return TYPES[0];
 }
 function finishQuiz(){
   var score = {};
@@ -394,6 +513,15 @@ function finishQuiz(){
   });
   var best = TYPES[0];
   TYPES.forEach(function(t){ if(score[t.id] > score[best.id]) best = t; });
+  // 共通3軸: タイプ別スコアで重み付けした平均
+  var total = 0;
+  TYPES.forEach(function(t){ total += score[t.id]; });
+  var axes = [0,0,0];
+  TYPES.forEach(function(t){
+    for(var i=0;i<3;i++){ axes[i] += score[t.id] * t.axes[i]; }
+  });
+  axes = axes.map(function(v){ return Math.round(v / total); });
+
   myCount++;
   resultsData.unshift({
     id:"R-" + String(8 + myCount).padStart(3,"0"),
@@ -404,15 +532,26 @@ function finishQuiz(){
   document.getElementById("step-quiz").style.display = "none";
   var rv = document.getElementById("step-result");
   rv.style.display = "block";
-  document.getElementById("rType").textContent = best.name;
-  document.getElementById("rDesc").textContent = best.desc;
+  rv.style.background = best.tint;
+  rv.classList.remove("result-reveal");
+  void rv.offsetWidth;
+  rv.classList.add("result-reveal");
+  var rt = document.getElementById("rType");
+  rt.textContent = best.name;
+  rt.style.color = best.color;
+  document.getElementById("rCatch").textContent = best.catch;
+  document.getElementById("rStuck").textContent = best.stuck;
   var th = "";
-  best.traits.forEach(function(tr){
-    th += '<div class="trait"><div class="trait-head"><span>' + tr[0] + '</span><span>' + tr[1] + '</span></div>'
-        + '<div class="trait-bar"><div class="trait-fill" style="width:' + tr[1] + '%"></div></div></div>';
+  AXIS_NAMES.forEach(function(name, i){
+    th += '<div class="trait"><div class="trait-head"><span>' + name + '</span><span>' + axes[i] + '</span></div>'
+        + '<div class="trait-bar"><div class="trait-fill" style="width:' + axes[i] + '%; background:' + best.color + '"></div></div></div>';
   });
   document.getElementById("rTraits").innerHTML = th;
-  drawCard(best);
+  var sh = "";
+  best.steps.forEach(function(s){ sh += '<div class="step-row">' + s + '</div>'; });
+  document.getElementById("rSteps").innerHTML = sh;
+  renderTypeLists(best.id);
+  drawCard(best, axes);
   var shareText = encodeURIComponent("学び方タイプ診断の結果は「" + best.name + "」でした。");
   var pageUrl = encodeURIComponent(location.href);
   document.getElementById("shareX").href = "https://twitter.com/intent/tweet?text=" + shareText + "&url=" + pageUrl;
@@ -426,30 +565,31 @@ function resetQuiz(){
 }
 
 // ===== 結果カード（Canvas） =====
-function drawCard(type){
+function drawCard(type, axes){
   var cv = document.getElementById("resultCard");
   var ctx = cv.getContext("2d");
-  var grad = ctx.createLinearGradient(0,0,1200,630);
-  grad.addColorStop(0,"#4298B4"); grad.addColorStop(1,"#347990");
-  ctx.fillStyle = grad; ctx.fillRect(0,0,1200,630);
+  ctx.fillStyle = type.color; ctx.fillRect(0,0,1200,630);
+  ctx.fillStyle = "rgba(255,255,255,.92)";
+  ctx.font = "700 27px 'Noto Sans JP', sans-serif";
+  ctx.fillText("学び方タイプ診断", 80, 96);
   ctx.fillStyle = "#FFFFFF";
-  roundRect(ctx, 70, 60, 1060, 510, 28); ctx.fill();
-  ctx.fillStyle = "#5A6B7C"; ctx.font = "700 30px sans-serif";
-  ctx.fillText("学び方タイプ診断 結果カード", 120, 145);
-  ctx.fillStyle = "#347990"; ctx.font = "700 84px sans-serif";
-  ctx.fillText(type.name, 120, 260);
-  ctx.fillStyle = "#343C4B"; ctx.font = "28px sans-serif";
-  wrapText(ctx, type.desc, 120, 330, 960, 44, 4);
-  ctx.fillStyle = "#5A6B7C"; ctx.font = "24px sans-serif";
-  ctx.fillText("※試作デモの架空サンプルです", 120, 530);
+  ctx.font = "700 92px 'Noto Sans JP', sans-serif";
+  ctx.fillText(type.name, 76, 218);
+  ctx.font = "400 29px 'Noto Sans JP', sans-serif";
+  wrapText(ctx, type.catch, 80, 292, 1040, 46, 2);
+  // 特性バー（白）
+  for(var i=0;i<3;i++){
+    var y = 392 + i * 56;
+    ctx.fillStyle = "#FFFFFF"; ctx.font = "700 24px 'Noto Sans JP', sans-serif";
+    ctx.fillText(AXIS_NAMES[i], 80, y + 8);
+    ctx.fillStyle = "rgba(255,255,255,.35)"; ctx.fillRect(220, y - 12, 560, 16);
+    ctx.fillStyle = "#FFFFFF"; ctx.fillRect(220, y - 12, 560 * axes[i] / 100, 16);
+    ctx.font = "700 26px 'Noto Sans JP', sans-serif";
+    ctx.fillText(String(axes[i]), 810, y + 8);
+  }
+  ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.font = "400 22px 'Noto Sans JP', sans-serif";
+  ctx.fillText("※試作デモの架空サンプルです", 80, 584);
   document.getElementById("dlCard").href = cv.toDataURL("image/png");
-}
-function roundRect(ctx,x,y,w,h,r){
-  ctx.beginPath();
-  ctx.moveTo(x+r,y);
-  ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
-  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r);
-  ctx.closePath();
 }
 function wrapText(ctx, text, x, y, maxW, lh, maxLines){
   var line = "", lines = 0;
@@ -461,7 +601,6 @@ function wrapText(ctx, text, x, y, maxW, lh, maxLines){
   for(var i=0;i<text.length;i++){
     var test = line + text[i];
     if(ctx.measureText(test).width > maxW && line){
-      // prefer breaking right after a punctuation mark in the latter half
       var cut = -1;
       for(var j=line.length-1; j>=Math.floor(line.length/2); j--){
         if(line[j]==="、" || line[j]==="。"){ cut = j; break; }
@@ -483,11 +622,18 @@ function renderAdmin(){
   var counts = {};
   TYPES.forEach(function(t){ counts[t.name] = 0; });
   resultsData.forEach(function(r){ counts[r.type] = (counts[r.type]||0) + 1; });
-  var sg = "";
+  var total = resultsData.length;
+  document.getElementById("statSummary").textContent = "回答は全部で" + total + "件です。";
+  var max = 1;
+  TYPES.forEach(function(t){ if(counts[t.name] > max) max = counts[t.name]; });
+  var sl = "";
   TYPES.forEach(function(t){
-    sg += '<div class="stat"><div class="num">' + (counts[t.name]||0) + '件</div><div class="name">' + t.name + '</div></div>';
+    var c = counts[t.name] || 0;
+    sl += '<div class="count-row"><span class="cname">' + t.name + '</span>'
+      + '<span class="cbar"><span class="cfill" style="display:block; width:' + (c / max * 100) + '%"></span></span>'
+      + '<span class="cnum">' + c + '件</span></div>';
   });
-  document.getElementById("statGrid").innerHTML = sg;
+  document.getElementById("statList").innerHTML = sl;
   var rows = "";
   resultsData.forEach(function(r){
     rows += "<tr><td>" + r.id + "</td><td>" + r.type + "</td><td>" + r.point + "</td><td>" + r.kind + "</td></tr>";
@@ -554,6 +700,7 @@ function askChip(btn){
   addMsg(v, "user", null);
   setTimeout(function(){ answerAI(v); }, 350);
 }
+renderTypeLists(null);
 </script>
 </body>
 </html>
