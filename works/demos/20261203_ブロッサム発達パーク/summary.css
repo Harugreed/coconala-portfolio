@@ -1,0 +1,139 @@
+/* 君和田 選考用まとめページ — デモの文法を引き継ぐ */
+:root {
+  --green: #2e7d5f;
+  --green-deep: #245c46;
+  --ink: #1e2a25;
+  --line: #06c755;
+  --tint: #edf7f3;
+  --white: #ffffff;
+  --border: #d8e6df;
+  --muted: #5a6b63;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Noto Sans JP", sans-serif;
+  color: var(--ink);
+  background: var(--white);
+  font-size: 16px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--green-deep); }
+.nb { white-space: nowrap; }
+.container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+/* ヘッダー */
+.doc-header { background: var(--green-deep); color: #fff; padding: 56px 0 48px; }
+.doc-header .eyebrow { font-weight: 700; font-size: 14px; letter-spacing: .08em; color: #bfe3d3; }
+.doc-header h1 {
+  font-family: "Zen Maru Gothic", sans-serif; font-weight: 900;
+  font-size: 36px; line-height: 1.4; margin: 14px 0 12px;
+}
+.doc-header .lead { font-size: 15px; color: #dcebe4; max-width: 720px; }
+.doc-meta { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 20px; font-size: 14px; color: #cfe6da; }
+.doc-meta strong { color: #fff; font-weight: 700; }
+
+/* セクション共通 */
+.doc-section { padding: 56px 0 8px; }
+.doc-section h2 {
+  font-family: "Zen Maru Gothic", sans-serif; font-weight: 900;
+  font-size: 26px; line-height: 1.45; margin-bottom: 10px;
+  padding-left: 16px; border-left: 6px solid var(--green);
+}
+.doc-section .section-lead { color: var(--muted); margin-bottom: 28px; }
+
+/* 考え方 */
+.concept { background: var(--tint); border-radius: 16px; padding: 28px 32px; margin-bottom: 20px; }
+.concept h3 {
+  font-family: "Zen Maru Gothic", sans-serif; font-weight: 900;
+  font-size: 22px; line-height: 1.5; margin-bottom: 8px;
+}
+.concept-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.concept-point h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+.concept-point p { font-size: 15px; color: var(--muted); }
+
+/* 構成図 */
+.diagram { border: 1px solid var(--border); border-radius: 16px; padding: 28px; }
+.diagram-title { font-weight: 700; font-size: 17px; margin-bottom: 16px; }
+.flow { display: flex; flex-direction: column; gap: 0; }
+.flow-step {
+  display: flex; gap: 16px; align-items: flex-start;
+  padding: 14px 0; border-bottom: 1px dashed var(--border);
+}
+.flow-step:last-child { border-bottom: none; }
+.flow-num {
+  flex: none; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--green); color: #fff; font-weight: 700;
+  display: grid; place-items: center; font-size: 16px; margin-top: 2px;
+}
+.flow-step h3 { font-size: 17px; font-weight: 700; }
+.flow-step p { font-size: 14px; color: var(--muted); }
+.sub-pages { margin-top: 24px; background: var(--tint); border-radius: 12px; padding: 20px 24px; }
+.sub-pages h3 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+.sub-pages ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.sub-pages li {
+  background: #fff; border: 1px solid var(--border); border-radius: 999px;
+  padding: 6px 16px; font-size: 14px; font-weight: 500;
+}
+.diagram-note { font-size: 13px; color: var(--muted); margin-top: 16px; }
+
+/* サイトイメージ */
+.shots { display: grid; grid-template-columns: 1fr; gap: 28px; }
+.anno-pair { display: grid; grid-template-columns: 1.55fr 0.85fr; gap: 28px; margin-top: 28px; align-items: start; }
+@media (max-width: 760px) { .anno-pair { grid-template-columns: 1fr; } }
+.shot figure { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.shot img { width: 100%; }
+.shot figcaption { padding: 12px 16px; font-size: 14px; background: var(--tint); }
+.shot figcaption strong { font-weight: 700; }
+.demo-link {
+  display: inline-block; margin-top: 24px; background: var(--green); color: #fff;
+  font-weight: 700; text-decoration: none; padding: 14px 28px; border-radius: 999px;
+}
+.demo-link:hover { background: var(--green-deep); }
+.demo-url { font-size: 14px; color: var(--muted); margin-top: 10px; word-break: break-all; }
+
+/* 機能一覧 */
+.feature-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.feature-table th, .feature-table td {
+  text-align: left; vertical-align: top;
+  padding: 14px 16px; border-bottom: 1px solid var(--border);
+}
+.feature-table thead th { background: var(--tint); font-weight: 700; }
+.feature-table tbody th { font-weight: 700; white-space: nowrap; }
+.feature-table td:last-child { color: var(--muted); font-size: 14px; }
+
+/* 見積もり・納期 */
+.quote { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.quote-card { border: 1px solid var(--border); border-radius: 16px; padding: 24px 28px; }
+.quote-card .label { font-size: 14px; font-weight: 700; color: var(--green); }
+.quote-card .value {
+  font-family: "Zen Maru Gothic", sans-serif; font-weight: 900;
+  font-size: 30px; line-height: 1.4; margin: 6px 0;
+}
+.quote-card p { font-size: 14px; color: var(--muted); }
+.share-note {
+  margin-top: 20px; background: var(--tint); border-radius: 12px;
+  padding: 20px 24px; font-size: 15px;
+}
+.share-note strong { font-weight: 700; }
+
+/* フッター */
+.doc-footer { margin-top: 64px; border-top: 1px solid var(--border); padding: 28px 0 48px; font-size: 13px; color: var(--muted); }
+.doc-footer p { margin-bottom: 6px; }
+
+@media (max-width: 834px) {
+  .doc-header h1 { font-size: 30px; }
+  .concept-points { grid-template-columns: 1fr; }
+  .quote { grid-template-columns: 1fr; }
+  .feature-table tbody th { white-space: normal; }
+}
+@media (max-width: 390px) {
+  .doc-header { padding: 40px 0 36px; }
+  .doc-header h1 { font-size: 26px; }
+  .doc-section { padding: 40px 0 4px; }
+  .doc-section h2 { font-size: 22px; }
+  .feature-table { font-size: 14px; }
+  .feature-table th, .feature-table td { padding: 10px 8px; }
+}

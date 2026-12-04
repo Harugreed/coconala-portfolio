@@ -1,0 +1,54 @@
+/* 社内共有用1ページ資料 — A4縦・印刷用 */
+@page { size: A4 portrait; margin: 12mm 14mm; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Noto Sans JP", sans-serif;
+  color: #1e2a25; background: #fff;
+  font-size: 10.5pt; line-height: 1.5;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+img { max-width: 100%; display: block; }
+a { color: #245c46; text-decoration: none; }
+.nb { white-space: nowrap; }
+
+.sheet-head { border-bottom: 3px solid #2e7d5f; padding-bottom: 6px; margin-bottom: 8px; }
+.sheet-head .kicker { font-size: 9pt; font-weight: 700; color: #2e7d5f; letter-spacing: .06em; }
+.sheet-head h1 { font-family: "Zen Maru Gothic", sans-serif; font-weight: 900; font-size: 18pt; line-height: 1.35; margin: 2px 0; }
+.sheet-head .concept { font-size: 10.5pt; color: #5a6b63; }
+
+.sheet-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 14px; }
+h2.sec, .sheet-grid h2 {
+  font-family: "Zen Maru Gothic", sans-serif; font-weight: 900;
+  font-size: 12pt; line-height: 1.4; margin: 10px 0 5px;
+  padding-left: 8px; border-left: 4px solid #2e7d5f;
+}
+.anno-row { display: flex; gap: 10px; align-items: flex-start; }
+.anno-row .a1 { width: 80mm; flex: none; }
+.anno-row .a3 { width: 30mm; flex: none; }
+.anno-row .a-after { flex: 1; }
+.flow { list-style: none; }
+.flow li { display: flex; gap: 7px; padding: 2px 0; border-bottom: 1px dashed #d8e6df; font-size: 10pt; }
+.flow li:last-child { border-bottom: none; }
+.flow .n {
+  flex: none; width: 17px; height: 17px; border-radius: 50%;
+  background: #2e7d5f; color: #fff; font-weight: 700; font-size: 9pt;
+  display: grid; place-items: center; margin-top: 1px;
+}
+.flow li p { font-size: 9.5pt; color: #5a6b63; }
+.sub-note { font-size: 9pt; color: #5a6b63; margin-top: 5px; }
+
+.feat { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+.feat th, .feat td { text-align: left; vertical-align: top; padding: 2.5px 6px 2.5px 0; border-bottom: 1px solid #d8e6df; }
+.feat th { font-weight: 700; white-space: nowrap; }
+.feat td { color: #3c4a44; }
+
+.shot { border: 1px solid #d8e6df; border-radius: 6px; overflow: hidden; }
+.shot figcaption { padding: 5px 8px; font-size: 8.5pt; background: #edf7f3; }
+.quote-box { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.quote-card { border: 1px solid #d8e6df; border-radius: 8px; padding: 8px 10px; }
+.quote-card .label { font-size: 8.5pt; font-weight: 700; color: #2e7d5f; }
+.quote-card .value { font-family: "Zen Maru Gothic", sans-serif; font-weight: 900; font-size: 13pt; line-height: 1.3; white-space: nowrap; }
+.quote-card p { font-size: 8.5pt; color: #5a6b63; }
+.share { margin-top: 6px; background: #edf7f3; border-radius: 8px; padding: 8px 10px; font-size: 9.5pt; }
+.demo-url { font-size: 8.5pt; color: #5a6b63; margin-top: 6px; word-break: break-all; }
+.sheet-foot { margin-top: 6px; border-top: 1px solid #d8e6df; padding-top: 5px; font-size: 8.5pt; color: #5a6b63; }
