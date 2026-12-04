@@ -581,6 +581,7 @@
         '<p class="pn">'+escapeHtml(it.prize.name)+"</p></div>";
     }).join("");
     tenBox.className="stage-ten show";
+    tenBox.scrollTop=0;
     tenBox.innerHTML='<div class="ten-head"><p class="ten-title">10連の結果</p><span class="rv-ribbon mini '+best.rarity.key+'">最高 '+best.rarity.label+"</span></div>"+
       '<div class="ten-grid">'+cells+"</div>";
     spawnParticles(best.rarity.key);
