@@ -93,18 +93,18 @@
   .speedlines{position:absolute;inset:0;z-index:0;background:repeating-linear-gradient(100deg, rgba(255,255,255,.16) 0 12px, rgba(255,255,255,0) 12px 30px);animation:linesMove .45s linear infinite;pointer-events:none}
   @keyframes linesMove{0%{background-position:0 0}100%{background-position:64px 0}}
   .sr-hl{position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 38% 45%, rgba(255,255,255,.16), rgba(255,255,255,0) 60%);pointer-events:none}
-  .rv-text{position:relative;z-index:1;max-width:60%}
+  .rv-text{position:relative;z-index:1;max-width:68%}
   .rv-ribbon{display:inline-block;font-weight:700;letter-spacing:.14em;line-height:1.2;padding:9px 38px 9px 18px;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 50%,100% 100%,0 100%);animation:ribbonIn .45s cubic-bezier(.16,1.3,.3,1) both}
   @keyframes ribbonIn{0%{transform:translateX(-72px);opacity:0}100%{transform:translateX(0);opacity:1}}
   .rv-ribbon.big{font-size:42px;background:#2A1D05;color:var(--gold);padding:12px 52px 12px 22px}
   .rv-ribbon.sr{background:var(--sr-hi);color:#2A1B4A;font-size:27px}
   .rv-ribbon.r{background:#DCEBF7;color:#17456E;font-size:23px}
-  .stage-result .prize{font-size:clamp(28px,5.2vw,44px);font-weight:700;line-height:1.35;margin:16px 0 4px;animation:nameUp .8s cubic-bezier(.075,.82,.165,1) both}
+  .stage-result .prize{font-size:clamp(26px,4.4vw,36px);font-weight:700;line-height:1.35;margin:16px 0 4px;animation:nameUp .8s cubic-bezier(.075,.82,.165,1) both}
   @keyframes nameUp{0%{transform:translateY(26px);opacity:0}100%{transform:translateY(0);opacity:1}}
   .stage-result .flav{font-size:15px;margin:0;animation:flavIn .6s ease-out both}
   @keyframes flavIn{0%{opacity:0}100%{opacity:1}}
   .stage-result .ten-count{font-size:14px;margin:12px 0 0}
-  .rv-chara{position:absolute;z-index:1;right:1.5%;bottom:0;height:118%;max-width:52%;object-fit:cover;object-position:50% 0;-webkit-mask-image:radial-gradient(ellipse 108% 94% at 62% 42%, #000000 60%, rgba(0,0,0,0) 88%);mask-image:radial-gradient(ellipse 108% 94% at 62% 42%, #000000 60%, rgba(0,0,0,0) 88%)}
+  .rv-chara{position:absolute;z-index:1;right:1.5%;bottom:0;height:100%;max-width:52%;object-fit:cover;object-position:50% 0;-webkit-mask-image:radial-gradient(ellipse 108% 94% at 62% 42%, #000000 60%, rgba(0,0,0,0) 88%);mask-image:radial-gradient(ellipse 108% 94% at 62% 42%, #000000 60%, rgba(0,0,0,0) 88%)}
   .rv-chara.ssr-anim{animation:charaReveal 1.5s cubic-bezier(.25,.6,.3,1) both}
   @keyframes charaReveal{0%{transform:scale(2.1) translateY(-4%);filter:brightness(0)}21%{transform:scale(1) translateY(0);filter:brightness(0)}70%{transform:scale(1) translateY(0);filter:brightness(0)}93%{transform:scale(1) translate(2%);filter:brightness(1)}100%{transform:scale(1) translate(2%);filter:brightness(1)}}
   .rv-chara.sr-anim{animation:charaSlide .55s cubic-bezier(.2,1.3,.4,1) both,brightenPulse 1s ease-in-out .15s both}
@@ -370,7 +370,7 @@
   var RM=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $=function(id){return document.getElementById(id)};
   var stage=$("stage"),resultBox=$("stageResult"),tenBox=$("stageTen"),hero=$("heroCapsule"),flash=$("flash"),closeBtn=$("btnCloseStage");
-  var CHARA="assets/media-generation-yura-cutin-0-bbaa7a96-e8c7-434c-9edb-95bde30670e3.webp";
+  var CHARA="assets/yura-cutout.png";
   function rarityOf(key){for(var i=0;i<RARITIES.length;i++)if(RARITIES[i].key===key)return RARITIES[i];return RARITIES[3];}
   function prizesOf(key){return PRIZES.filter(function(p){return p.key===key;});}
   function ratesValid(){var s=0;RARITIES.forEach(function(r){s+=r.rate;});return s===100;}
