@@ -35,8 +35,18 @@
   .machine::before,.machine::after{content:"";position:absolute;width:22px;height:22px;border:3px solid var(--gold);pointer-events:none}
   .machine::before{top:-7px;left:-7px;border-right:none;border-bottom:none}
   .machine::after{bottom:-7px;right:-7px;border-left:none;border-top:none}
-  .stage{position:relative;min-height:384px;border-radius:12px;overflow:hidden;background:var(--stage);display:flex;align-items:stretch;border:2px solid #3A2F10}
-  .stage-glow{position:absolute;inset:0;background:radial-gradient(ellipse 72% 56% at 42% 24%, rgba(240,185,11,.12), rgba(240,185,11,0) 62%);pointer-events:none}
+  .stage{position:relative;min-height:452px;border-radius:12px;overflow:hidden;background:var(--stage);display:flex;align-items:stretch;border:2px solid #3A2F10}
+  .stage-glow{position:absolute;inset:0;background:radial-gradient(ellipse 62% 55% at 30% 26%, rgba(240,185,11,.15), rgba(240,185,11,0) 62%);pointer-events:none}
+  .stage-beams{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .beam{position:absolute;top:-30px;height:130%;width:300px;background:linear-gradient(rgba(255,236,160,.14), rgba(255,236,160,.02) 55%, rgba(255,236,160,0) 82%);clip-path:polygon(44% 0,56% 0,96% 100%,4% 100%);filter:blur(6px);transform-origin:50% 0}
+  .beam.b1{left:0;transform:rotate(15deg);animation:beamSway 8s ease-in-out infinite alternate}
+  .beam.b2{left:270px;transform:rotate(-12deg);animation:beamSway2 9.5s ease-in-out -3s infinite alternate}
+  @keyframes beamSway{from{transform:rotate(12deg)}to{transform:rotate(17deg)}}
+  @keyframes beamSway2{from{transform:rotate(-15deg)}to{transform:rotate(-10deg)}}
+  .stage-floor{position:absolute;left:0;right:0;bottom:0;height:110px;pointer-events:none;background:radial-gradient(ellipse 44% 96% at 31% 108%, rgba(240,185,11,.22), rgba(240,185,11,0) 68%),radial-gradient(ellipse 30% 80% at 84% 108%, rgba(232,93,138,.12), rgba(232,93,138,0) 70%),linear-gradient(rgba(255,255,255,.045), rgba(255,255,255,0) 60%);border-top:1px solid rgba(240,185,11,.13)}
+  .sparkles{position:absolute;inset:0;pointer-events:none}
+  .spk{position:absolute;z-index:1;width:6px;height:6px;background:#FFE9A8;transform:rotate(45deg) scale(.55);opacity:0;pointer-events:none;animation:spkTw 3.8s ease-in-out infinite}
+  @keyframes spkTw{0%,100%{opacity:0;transform:rotate(45deg) scale(.55)}50%{opacity:.95;transform:rotate(45deg) scale(1)}}
   .stage-shade{position:absolute;inset:0;background:#04050C;opacity:0;z-index:3;pointer-events:none;transition:opacity .3s ease-out}
   .stage.seq .stage-shade{opacity:.55}
   .stage.seq.still .stage-shade{opacity:.74}
@@ -44,14 +54,15 @@
   .stage.seq .btn-skip{display:block}
   .btn-close-stage{position:absolute;right:12px;bottom:12px;z-index:8;display:none;background:#0D1122;color:var(--ink);border:1px solid #3A4166;border-radius:8px;font-size:13px;padding:6px 14px}
   .btn-close-stage.show{display:block}
-  .machine-unit{position:relative;z-index:2;flex:0 0 46%;display:flex;align-items:center;justify-content:center;padding:16px 0 8px}
-  .machine-unit svg{width:min(320px,92%);height:auto;display:block}
+  .machine-unit{position:relative;z-index:2;flex:0 0 52%;display:flex;align-items:center;justify-content:center;padding:16px 0 8px}
+  .machine-unit svg{width:min(400px,95%);height:auto;display:block}
   .stage.spinning .machine-unit{animation:unitShake .11s linear infinite}
   @keyframes unitShake{0%{transform:translate(0,0)}25%{transform:translate(1.6px,-1px)}50%{transform:translate(-1.6px,1px)}75%{transform:translate(1px,1.4px)}100%{transform:translate(0,0)}}
-  .mini{transform-box:fill-box;transform-origin:center}
+  .mini{transform-box:fill-box;transform-origin:center;animation:miniBob 3.8s ease-in-out infinite alternate}
+  @keyframes miniBob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
   .stage.spinning .mini{animation:miniTumble .38s ease-in-out infinite alternate}
   @keyframes miniTumble{0%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(3px,-9px) rotate(140deg)}100%{transform:translate(-3px,-3px) rotate(300deg)}}
-  .chara-idle{position:relative;z-index:2;margin-left:auto;flex:0 0 31%;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;transition:opacity .3s ease-out;border-left:3px solid var(--gold)}
+  .chara-idle{position:relative;z-index:2;margin-left:auto;flex:0 0 30%;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;transition:opacity .3s ease-out;border-left:3px solid var(--gold);background:radial-gradient(ellipse 95% 72% at 50% 36%, rgba(232,93,138,.13), rgba(232,93,138,0) 72%)}
   .stage.seq .chara-idle{opacity:.3}
   .chara-idle img{flex:1 1 auto;min-height:0;width:100%;object-fit:contain;object-position:50% 100%;display:block;margin:0 auto}
   .chara-name{margin:8px 0 0;align-self:stretch;text-align:center;background:#0A0D1C;border-top:2px solid var(--gold);color:var(--gold);font-size:13px;font-weight:700;padding:6px 4px;letter-spacing:.14em;white-space:nowrap}
@@ -65,6 +76,8 @@
   .cap-rays{position:absolute;left:50%;top:50%;width:280px;height:280px;margin:-140px 0 0 -140px;z-index:0;opacity:0;transition:opacity .3s ease-out;pointer-events:none}
   .hero-capsule.glow-ssr .cap-rays{opacity:1}
   .capsule{width:136px;height:136px;position:relative;overflow:hidden;z-index:1}
+  .capsule::before{content:"";position:absolute;z-index:2;top:7%;left:11%;width:46%;height:30%;background:radial-gradient(ellipse at center, rgba(255,255,255,.8), rgba(255,255,255,0) 70%);transform:rotate(-18deg);pointer-events:none}
+  .capsule::after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:2%;height:30%;background:radial-gradient(ellipse at center, rgba(0,0,0,.3), rgba(0,0,0,0) 70%);pointer-events:none}
   .cap-top{position:absolute;top:0;left:0;right:0;height:68px;background:linear-gradient(rgba(255,255,255,.5), rgba(255,255,255,0)),#E85D8A;transition:transform .3s ease-in,opacity .3s ease-in}
   .cap-bot{position:absolute;bottom:0;left:0;right:0;height:68px;background:linear-gradient(rgba(255,255,255,0), rgba(0,0,0,.16)),#F0B90B;transition:transform .3s ease-in,opacity .3s ease-in}
   .hero-capsule.tremble .capsule{animation:capTremble .18s linear infinite}
@@ -116,7 +129,7 @@
   .stage-ten{position:absolute;inset:0;z-index:5;display:none;flex-direction:column;padding:20px 22px;background:var(--stage);overflow:auto}
   .stage-ten.show{display:flex}
   .ten-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px}
-  .ten-title{font-size:20px;font-weight:700;margin:0}
+  .ten-title{font-size:22px;font-weight:700;margin:0;letter-spacing:.05em}
   .rv-ribbon.mini{font-size:16px;padding:5px 26px 5px 12px;animation:none}
   .rv-ribbon.mini.ssr{background:var(--gold);color:#2A1D05}
   .rv-ribbon.mini.sr{background:var(--sr-hi);color:#2A1B4A}
@@ -125,7 +138,7 @@
   .ten-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
   .ten-cell{border:3px solid var(--n);background:var(--panel);padding:10px 10px 12px;position:relative;overflow:hidden;animation:cellIn .45s cubic-bezier(.2,1.4,.36,1) both}
   @keyframes cellIn{0%{transform:scale(.55);opacity:0}100%{transform:scale(1);opacity:1}}
-  .ten-cell .rk{font-weight:700;font-size:15px;line-height:1.3;position:relative;z-index:1}
+  .ten-cell .rk{font-weight:700;font-size:17px;letter-spacing:.08em;line-height:1.3;position:relative;z-index:1}
   .ten-cell .pn{font-size:14px;line-height:1.55;margin-top:3px;position:relative;z-index:1}
   .ten-cell.c-ssr{border-color:var(--gold)}
   .ten-cell.c-sr{border-color:var(--sr)}
@@ -151,8 +164,8 @@
   .btn-ten{background:#2A2110;color:var(--gold);border:2px solid var(--gold);border-top-color:#FFE066;border-bottom:6px solid #6E5A14;border-radius:12px;font-size:21px;font-weight:700;letter-spacing:.08em;padding:13px 28px}
   .btn-ten:active{transform:translateY(4px);border-bottom-width:2px}
   button:disabled{opacity:.45;cursor:default}
-  .pity{margin:18px 0 0;font-size:15px;text-align:center}
-  .pity strong{font-size:26px;color:var(--gold);font-variant-numeric:tabular-nums}
+  .pity{margin:18px 0 0;font-size:15px;text-align:center;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+  .pity strong{font-size:34px;line-height:1.25;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:.04em;background:#14100A;border:2px solid #4A4030;border-bottom-width:4px;border-radius:8px;padding:2px 16px;min-width:82px}
   .pity-bar{height:12px;background:#14100A;border:1px solid #3B3222;border-radius:6px;overflow:hidden;margin:8px auto 0;max-width:520px}
   .pity-bar i{display:block;height:100%;background:var(--gold);width:0}
   .fair{margin:8px 0 0;font-size:13px;color:var(--sub);text-align:center}
@@ -162,24 +175,25 @@
   table.rates th{font-size:13px;color:var(--gold);font-weight:700;letter-spacing:.1em;border-top:none;border-bottom:2px solid var(--gold)}
   table.rates tbody tr:hover td{background:rgba(240,185,11,.05)}
   .chip{display:inline-block;width:16px;height:16px;margin-right:8px;vertical-align:-1px;border:2px solid rgba(0,0,0,.45)}
-  .rate-input{width:64px;font-size:16px;padding:5px 6px;background:#0E0D0A;color:var(--ink);border:2px solid #4A4030;border-radius:6px;font-family:inherit;text-align:right;font-variant-numeric:tabular-nums}
+  .rate-input{width:74px;font-size:19px;font-weight:700;padding:5px 6px;background:#0E0D0A;color:var(--gold);border:2px solid #4A4030;border-radius:6px;font-family:inherit;text-align:right;font-variant-numeric:tabular-nums;letter-spacing:.03em}
   .rate-input:focus,.prize-input:focus{outline:none;border-color:var(--gold)}
   .prize-input{width:250px;max-width:100%;font-size:15px;padding:5px 6px;background:#0E0D0A;color:var(--ink);border:2px solid #4A4030;border-radius:6px;font-family:inherit}
-  .prize-stock{font-size:13px;color:var(--sub);white-space:nowrap}
+  .prize-stock{font-size:13px;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
   .rate-note{font-size:13px;color:var(--sub);margin:10px 0 0}
   .rate-warn{font-size:14px;color:#FF8A7A;margin:10px 0 0;display:none;font-weight:700}
   .hist{list-style:none;margin:0;padding:0;font-size:15px}
   .hist li{padding:10px 14px;background:var(--panel);border:1px solid #2E2820;border-bottom:3px solid #241F16;border-radius:10px;margin-bottom:8px}
   .hist li strong{font-weight:700;letter-spacing:.06em}
-  .hist .no{color:var(--sub);margin-right:10px}
+  .hist .no{color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums;margin-right:10px}
   .hist-empty{color:var(--sub);margin:0}
   .admin-total{font-size:17px;margin:0 0 16px}
-  .admin-total strong{color:var(--gold);font-size:26px;font-variant-numeric:tabular-nums}
+  .admin-total strong{color:var(--gold);font-size:32px;font-variant-numeric:tabular-nums;letter-spacing:.03em}
   .bar-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #2E2820;font-size:15px}
   .bar-row .nm{width:88px;flex:none}
   .bar{flex:1;height:16px;background:#0E0D0A;border:1px solid #3B3222;position:relative}
+  .bar::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.16), rgba(255,255,255,0) 55%);pointer-events:none}
   .bar i{display:block;height:100%}
-  .bar-row .ct{width:190px;flex:none;text-align:right;font-size:14px;white-space:nowrap;color:var(--body)}
+  .bar-row .ct{width:190px;flex:none;text-align:right;font-size:14px;white-space:nowrap;color:var(--body);font-variant-numeric:tabular-nums}
   .admin-btns{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap}
   .btn-line{background:var(--panel2);color:var(--ink);border:2px solid #4A4030;border-bottom:4px solid #2E2820;border-radius:8px;font-size:15px;font-weight:700;padding:10px 18px}
   .btn-line:hover{border-color:var(--gold);color:var(--gold)}
@@ -196,20 +210,23 @@
   #btnTransparent{display:none}
   body.obs #btnTransparent{display:block;position:fixed;top:12px;right:172px;z-index:50;background:var(--panel2);color:var(--ink);border:1px solid var(--gold);border-radius:8px;font-size:14px;padding:8px 14px}
   body.obs .wrap{padding-bottom:20px}
-  body.obs .stage{min-height:430px}
+  body.obs .stage{min-height:500px}
   body.obs.transparent{background:transparent}
   body.obs.transparent .machine{background:transparent;border-color:transparent}
   body.obs.transparent .stage{background:transparent}
-  body.obs.transparent .stage-glow{display:none}
+  body.obs.transparent .stage-glow,body.obs.transparent .stage-beams,body.obs.transparent .stage-floor,body.obs.transparent .sparkles{display:none}
   body.obs.transparent .tk-hole{display:none}
   @media (prefers-reduced-motion:reduce){
-    .stage.spinning .machine-unit,.stage.spinning .mini,.hero-capsule.tremble .capsule,.hero-capsule.tremble2 .capsule,.hero-capsule.pulse .capsule,.hero-capsule.pulse-big .capsule,.stage.still .hero-capsule .capsule,.rv-ribbon,.stage-result .prize,.stage-result .flav,.rv-chara,.rays,.speedlines,.flash.go,.ten-cell{animation:none}
+    .stage.spinning .machine-unit,.mini,.beam,.spk,.hero-capsule.tremble .capsule,.hero-capsule.tremble2 .capsule,.hero-capsule.pulse .capsule,.hero-capsule.pulse-big .capsule,.stage.still .hero-capsule .capsule,.rv-ribbon,.stage-result .prize,.stage-result .flav,.rv-chara,.rays,.speedlines,.flash.go,.ten-cell{animation:none}
     .cap-top,.cap-bot,.hero-capsule.show,.stage-shade,.chara-idle,.cap-halo{transition:none}
   }
   @media (max-width:720px){
-    .stage{min-height:308px}
+    .stage{min-height:360px}
     .stage.ten-open{min-height:600px}
     .machine-unit{flex-basis:57%}
+    .machine-unit svg{width:min(300px,94%)}
+    .beam{width:190px}
+    .beam.b2{left:130px}
     .chara-idle{flex-basis:43%}
     .chara-idle img{max-height:224px}
     .hero-capsule{width:104px;height:104px;margin:-52px 0 0 -52px}
@@ -257,19 +274,68 @@
   <div class="machine" id="machineBox">
     <div class="stage" id="stage" aria-live="polite">
       <div class="stage-glow"></div>
+      <div class="stage-beams"><span class="beam b1"></span><span class="beam b2"></span></div>
+      <div class="stage-floor"></div>
+      <div class="sparkles"><span class="spk" style="left:12%;top:16%"></span><span class="spk" style="left:24%;top:64%;width:4px;height:4px;animation-delay:-1.2s"></span><span class="spk" style="left:38%;top:22%;animation-delay:-2.1s"></span><span class="spk" style="left:47%;top:52%;width:4px;height:4px;animation-delay:-.6s"></span><span class="spk" style="left:55%;top:14%;animation-delay:-3s"></span><span class="spk" style="left:61%;top:70%;width:4px;height:4px;animation-delay:-1.7s"></span><span class="spk" style="left:8%;top:44%;width:4px;height:4px;animation-delay:-2.6s"></span><span class="spk" style="left:33%;top:84%;animation-delay:-.9s"></span><span class="spk" style="left:52%;top:34%;width:4px;height:4px;animation-delay:-3.4s"></span><span class="spk" style="left:66%;top:26%;width:4px;height:4px;animation-delay:-1.4s"></span><span class="spk" style="left:18%;top:80%;width:4px;height:4px;animation-delay:-2.9s"></span><span class="spk" style="left:44%;top:8%;width:4px;height:4px;animation-delay:-.3s"></span></div>
       <div class="machine-unit">
         <svg id="machineSvg" viewBox="0 0 300 292" role="img" aria-label="ガチャマシン">
-          <defs><clipPath id="domeClip"><circle cx="150" cy="112" r="86"/></clipPath></defs>
-          <ellipse cx="150" cy="274" rx="106" ry="11" fill="#000000" opacity=".35"/>
-          <circle cx="150" cy="112" r="88" fill="#FFFFFF" opacity=".07"/>
+          <defs>
+            <clipPath id="domeClip"><circle cx="150" cy="112" r="86"/></clipPath>
+            <linearGradient id="glassGrad" x1="0" y1="0" x2="0.7" y2="1">
+              <stop offset="0" stop-color="#CDE2FF" stop-opacity=".20"/>
+              <stop offset=".45" stop-color="#A8C4F0" stop-opacity=".05"/>
+              <stop offset="1" stop-color="#0A0E1E" stop-opacity=".14"/>
+            </linearGradient>
+            <radialGradient id="glassShine" cx=".32" cy=".2" r=".6">
+              <stop offset="0" stop-color="#FFFFFF" stop-opacity=".30"/>
+              <stop offset=".55" stop-color="#FFFFFF" stop-opacity=".07"/>
+              <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="rimGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#6E5A14"/>
+              <stop offset=".28" stop-color="#F5D67A"/>
+              <stop offset=".5" stop-color="#FFF3B0"/>
+              <stop offset=".74" stop-color="#C9A227"/>
+              <stop offset="1" stop-color="#6E5A14"/>
+            </linearGradient>
+            <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#D43A2E"/>
+              <stop offset=".55" stop-color="#B91C1C"/>
+              <stop offset="1" stop-color="#8C1616"/>
+            </linearGradient>
+            <radialGradient id="knobGrad" cx=".38" cy=".3" r=".85">
+              <stop offset="0" stop-color="#FFE066"/>
+              <stop offset=".55" stop-color="#F0B90B"/>
+              <stop offset="1" stop-color="#B8860B"/>
+            </radialGradient>
+            <radialGradient id="capGloss" cx=".35" cy=".27" r=".78">
+              <stop offset="0" stop-color="#FFFFFF" stop-opacity=".65"/>
+              <stop offset=".38" stop-color="#FFFFFF" stop-opacity=".14"/>
+              <stop offset=".72" stop-color="#000000" stop-opacity="0"/>
+              <stop offset="1" stop-color="#000000" stop-opacity=".20"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="150" cy="276" rx="112" ry="11" fill="#000000" opacity=".42"/>
+          <circle cx="150" cy="112" r="88" fill="url(#glassGrad)"/>
           <g id="miniLayer" clip-path="url(#domeClip)"></g>
-          <circle cx="150" cy="112" r="88" fill="none" stroke="#9AA7C7" stroke-width="3" opacity=".85"/>
-          <ellipse cx="118" cy="64" rx="36" ry="15" fill="#FFFFFF" opacity=".26" transform="rotate(-18 118 64)"/>
-          <rect x="112" y="196" width="76" height="14" fill="#2A3050"/>
-          <path d="M84 210 h132 a6 6 0 0 1 6 6 v44 a10 10 0 0 1 -10 10 H88 a10 10 0 0 1 -10 -10 v-44 a6 6 0 0 1 6 -6 Z" fill="#B91C1C"/>
-          <rect x="98" y="224" width="86" height="26" rx="6" fill="#0D1122"/>
-          <rect x="106" y="232" width="70" height="10" rx="5" fill="#FFFFFF" opacity=".12"/>
-          <circle cx="202" cy="237" r="9" fill="#F0B90B" stroke="#0D1122" stroke-width="2"/>
+          <circle cx="150" cy="112" r="88" fill="url(#glassShine)"/>
+          <path d="M 92 66 A 76 76 0 0 1 134 38" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity=".45"/>
+          <ellipse cx="103" cy="50" rx="15" ry="6" fill="#FFFFFF" opacity=".55" transform="rotate(-24 103 50)"/>
+          <path d="M 215 158 A 80 80 0 0 1 180 186" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".12"/>
+          <circle cx="150" cy="112" r="88" fill="none" stroke="url(#rimGrad)" stroke-width="5"/>
+          <circle cx="150" cy="112" r="83.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity=".18"/>
+          <rect x="104" y="192" width="92" height="17" rx="4" fill="url(#rimGrad)"/>
+          <rect x="104" y="192" width="92" height="5" rx="2.5" fill="#FFFFFF" opacity=".35"/>
+          <ellipse cx="150" cy="213" rx="58" ry="5" fill="#FFFFFF" opacity=".08"/>
+          <path d="M84 210 h132 a6 6 0 0 1 6 6 v44 a10 10 0 0 1 -10 10 H88 a10 10 0 0 1 -10 -10 v-44 a6 6 0 0 1 6 -6 Z" fill="url(#bodyGrad)"/>
+          <rect x="86" y="213" width="128" height="7" fill="#FFFFFF" opacity=".10"/>
+          <rect x="98" y="224" width="86" height="26" rx="6" fill="#0A0D1C"/>
+          <rect x="98" y="224" width="86" height="9" rx="4" fill="#FFFFFF" opacity=".10"/>
+          <rect x="106" y="234" width="70" height="9" rx="4.5" fill="#FFFFFF" opacity=".13"/>
+          <circle cx="202" cy="237" r="10" fill="url(#knobGrad)" stroke="#7A5B06" stroke-width="2"/>
+          <circle cx="198.5" cy="233.5" r="3" fill="#FFFFFF" opacity=".75"/>
+          <circle cx="90" cy="262" r="2.5" fill="#7F1D1D"/>
+          <circle cx="210" cy="262" r="2.5" fill="#7F1D1D"/>
           <rect x="98" y="256" width="104" height="6" rx="3" fill="#7F1D1D"/>
         </svg>
       </div>
@@ -487,12 +553,23 @@
   }
   $("capRays").innerHTML=raysHtml("fast");
   var MINI_COLORS=[["#E85D8A","#F0B90B"],["#3B82C4","#FFFFFF"],["#7B5EA7","#FFFFFF"],["#2FA36B","#F0B90B"],["#E0483A","#FFFFFF"],["#F0B90B","#3B82C4"],["#FFFFFF","#E85D8A"],["#3B82C4","#F0B90B"],["#8A8A8A","#FFFFFF"],["#2FA36B","#FFFFFF"],["#E85D8A","#FFFFFF"],["#F0B90B","#E0483A"]];
-  var MINI_POS=[[92,58,15],[196,44,13],[228,96,16],[66,118,13],[150,36,12],[214,152,13],[88,168,14],[168,168,12],[120,92,11],[186,120,11],[104,140,10],[158,66,10]];
+  var MINI_POS=[[98,64,15],[192,52,12],[222,98,14],[74,120,12],[150,44,11],[208,148,13],[96,160,14],[168,164,12],[120,92,10],[186,120,14],[104,140,9],[158,66,16]];
+  var MINI_ROT=[-24,38,12,-52,70,-14,26,58,-38,8,-64,44];
   (function(){
-    var g=$("miniLayer"),ns="http://www.w3.org/2000/svg",out="";
+    var g=$("miniLayer"),out="";
     MINI_POS.forEach(function(m,i){
-      var c=MINI_COLORS[i];
-      out+='<g class="mini" style="animation-delay:'+(i*0.07)+'s"><circle cx="'+m[0]+'" cy="'+m[1]+'" r="'+m[2]+'" fill="'+c[1]+'"/><path d="M '+(m[0]-m[2])+' '+m[1]+' A '+m[2]+' '+m[2]+' 0 0 1 '+(m[0]+m[2])+' '+m[1]+' Z" fill="'+c[0]+'"/></g>';
+      var c=MINI_COLORS[i],x=m[0],y=m[1],r=m[2];
+      var sx=Math.round((x-r*0.34)*10)/10,sy=Math.round((y-r*0.38)*10)/10;
+      out+='<g class="mini" style="animation-delay:'+(i*0.07)+'s">'+
+        '<circle cx="'+(x+1.5)+'" cy="'+(y+2.5)+'" r="'+r+'" fill="#000000" opacity=".22"/>'+
+        '<g transform="rotate('+MINI_ROT[i]+' '+x+' '+y+')">'+
+        '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c[1]+'"/>'+
+        '<path d="M '+(x-r)+' '+y+' A '+r+' '+r+' 0 0 1 '+(x+r)+' '+y+' Z" fill="'+c[0]+'"/>'+
+        '<path d="M '+(x-r)+' '+y+' L '+(x+r)+' '+y+'" stroke="#000000" stroke-width="1" opacity=".18"/>'+
+        "</g>"+
+        '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="url(#capGloss)"/>'+
+        '<ellipse cx="'+sx+'" cy="'+sy+'" rx="'+Math.round(r*0.3*10)/10+'" ry="'+Math.round(r*0.16*10)/10+'" fill="#FFFFFF" opacity=".5" transform="rotate(-24 '+sx+' '+sy+')"/>'+
+        "</g>";
     });
     g.innerHTML=out;
   })();
@@ -504,7 +581,7 @@
   function spawnParticles(rarityKey){
     if(RM)return;
     fitCanvas();
-    var cx=cv.width*0.30,cy=cv.height*0.46;
+    var cx=cv.width*0.5,cy=cv.height*0.46;
     var conf={ssr:{n:150,cols:["#F0B90B","#FFE066","#FFFFFF"],sp:9},sr:{n:85,cols:["#B79CE8","#7B5EA7","#FFFFFF"],sp:7},r:{n:42,cols:["#7FB3E8","#3B82C4","#FFFFFF"],sp:5.5},n:{n:0,cols:[],sp:0}}[rarityKey];
     for(var i=0;i<conf.n;i++){
       var a=Math.random()*Math.PI*2,v=(0.3+Math.random()*0.7)*conf.sp;
