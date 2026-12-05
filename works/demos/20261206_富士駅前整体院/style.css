@@ -1,0 +1,147 @@
+:root {
+  --base: #FFFFFF;
+  --band: #EDF0EA;
+  --text: #2B3338;
+  --main: #1D3A5F;
+  --deep: #132A47;
+  --sand: #A08C5B;
+  --line: #D8DCD4;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+  color: var(--text);
+  background: var(--base);
+  font-size: 16px;
+  line-height: 1.9;
+  -webkit-text-size-adjust: 100%;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+.nw { white-space: nowrap; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
+/* header */
+.site-header { border-bottom: 1px solid var(--line); }
+.header-inner {
+  max-width: 1080px; margin: 0 auto; padding: 14px 24px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+}
+.site-name { font-size: 19px; font-weight: 700; color: var(--main); letter-spacing: 0.06em; }
+.header-tel { font-size: 17px; font-weight: 700; color: var(--main); text-decoration: none; letter-spacing: 0.04em; }
+
+/* hero */
+.hero-photo img { width: 100%; height: 62vh; min-height: 340px; object-fit: cover; }
+.hero-text { padding-top: 40px; padding-bottom: 48px; animation: hero-in 0.9s ease-out both; }
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero h1 { font-size: 54px; font-weight: 700; color: var(--main); letter-spacing: 0.06em; line-height: 1.3; }
+.hero-lead { font-size: 20px; font-weight: 700; margin-top: 16px; }
+.hero-sub { max-width: 640px; margin-top: 12px; }
+
+/* fact bar */
+.fact-bar { background: var(--deep); color: #FFFFFF; }
+.fact-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+.fact { padding: 32px 16px 36px; text-align: center; }
+.fact + .fact { border-left: 1px solid rgba(255, 255, 255, 0.25); }
+.fact-label { font-size: 13.5px; letter-spacing: 0.12em; color: #C9D4E2; }
+.fact-value { font-size: 20px; font-weight: 700; margin-top: 6px; }
+.fact-num { font-size: 40px; font-weight: 700; letter-spacing: 0.02em; }
+
+/* sections */
+.section { padding-top: 88px; padding-bottom: 88px; }
+.section.band { background: var(--band); }
+.section h2 {
+  font-size: 32px; font-weight: 700; color: var(--main); line-height: 1.5;
+  padding-bottom: 16px; border-bottom: 2px solid var(--main); margin-bottom: 40px;
+}
+.section-lead { max-width: 680px; margin-bottom: 32px; }
+
+/* symptoms */
+.symptom-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; }
+.symptom-list li { padding: 14px 8px; border-bottom: 1px solid var(--line); font-weight: 700; }
+
+/* treatment blocks */
+.block { display: grid; gap: 40px; align-items: center; margin-bottom: 64px; }
+.block:last-child { margin-bottom: 0; }
+.block-a { grid-template-columns: 1.25fr 1fr; }
+.block-b { grid-template-columns: 1fr 1.25fr; }
+.block h3 { font-size: 20px; font-weight: 700; color: var(--main); line-height: 1.6; margin-bottom: 16px; }
+.block-photo img { width: 100%; aspect-ratio: 860 / 380; object-fit: cover; }
+
+/* approach */
+.approach-list { border-top: 1px solid var(--line); }
+.approach-row {
+  display: grid; grid-template-columns: 260px 1fr; gap: 24px;
+  padding: 22px 0; border-bottom: 1px solid var(--line);
+}
+.approach-row dt { font-weight: 700; color: var(--main); }
+.scene-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+.scene-row img { width: 100%; aspect-ratio: 860 / 380; object-fit: cover; }
+
+/* staff */
+.staff-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.staff-row img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+
+/* price */
+.price-table, .info-table { width: 100%; border-collapse: collapse; }
+.price-table th, .price-table td, .info-table th, .info-table td {
+  border-bottom: 1px solid var(--line); padding: 20px 12px; text-align: left; vertical-align: top;
+}
+.price-table th { font-weight: 700; color: var(--main); width: 34%; }
+.price-cell { font-size: 20px; font-weight: 700; }
+.note { font-size: 13.5px; margin-top: 12px; }
+.price-text { max-width: 680px; margin-top: 24px; }
+
+/* flow */
+.flow-list { list-style: none; }
+.flow-list li { padding: 22px 0; border-bottom: 1px solid #CBD2C6; display: grid; grid-template-columns: 260px 1fr; gap: 24px; }
+.flow-list li:first-child { padding-top: 0; }
+.flow-title { font-weight: 700; color: var(--main); font-size: 17px; }
+
+/* access */
+.info-table th { font-weight: 700; color: var(--main); width: 160px; }
+.cta-row { display: flex; gap: 16px; margin-top: 40px; flex-wrap: wrap; }
+.cta {
+  display: inline-block; padding: 16px 40px; text-decoration: none; font-weight: 700; font-size: 17px;
+}
+.cta-tel { background: var(--main); color: #FFFFFF; }
+.cta-form { border: 2px solid var(--main); color: var(--main); }
+
+/* footer */
+.site-footer { background: var(--deep); color: #FFFFFF; }
+.footer-inner { padding-top: 48px; padding-bottom: 48px; }
+.footer-name { font-size: 20px; font-weight: 700; letter-spacing: 0.06em; margin-bottom: 12px; }
+.site-footer p { font-size: 14.5px; }
+
+@media (max-width: 768px) {
+  .wrap { padding-left: 20px; padding-right: 20px; }
+  .hero-photo img { height: 46vh; min-height: 240px; }
+  .hero h1 { font-size: 32px; }
+  .hero-lead { font-size: 17px; }
+  .fact-grid { grid-template-columns: 1fr 1fr; }
+  .fact { padding: 24px 8px 28px; }
+  .fact:nth-child(3) { border-left: none; }
+  .fact:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, 0.25); }
+  .fact-num { font-size: 30px; }
+  .section { padding-top: 56px; padding-bottom: 56px; }
+  .section h2 { font-size: 26px; margin-bottom: 32px; }
+  .symptom-list { grid-template-columns: 1fr; }
+  .block, .block-a, .block-b { grid-template-columns: 1fr; gap: 20px; margin-bottom: 48px; }
+  .block-b .block-text { order: 2; }
+  .approach-row { grid-template-columns: 1fr; gap: 6px; }
+  .scene-row, .staff-row { grid-template-columns: 1fr; }
+  .price-table th, .price-table td { display: block; width: auto; padding: 8px 4px; border-bottom: none; }
+  .price-table tr { display: block; border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .flow-list li { grid-template-columns: 1fr; gap: 6px; }
+  .info-table th { width: 104px; }
+  .cta { width: 100%; text-align: center; }
+}
