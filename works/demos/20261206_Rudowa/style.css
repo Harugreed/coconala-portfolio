@@ -1,0 +1,145 @@
+:root{
+  --bg:#F4F4EF;
+  --ink:#2E2E2B;
+  --sage:#767A6C;
+  --sage-dark:#565A4E;
+  --brown:#6B4A36;
+  --line:#D8D8CE;
+  --white:#FFFFFF;
+  --line-green:#06C755;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Noto Sans JP",sans-serif;
+  font-size:15px;
+  line-height:2;
+  letter-spacing:.04em;
+}
+img{display:block;max-width:100%;}
+a{color:inherit;}
+.nw{white-space:nowrap;}
+.en{font-family:"Jost",sans-serif;letter-spacing:.18em;}
+
+/* header */
+.site-header{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 28px;
+  background:rgba(244,244,239,.92);
+  border-bottom:1px solid var(--line);
+}
+.site-header .logo{font-family:"Jost",sans-serif;font-size:20px;font-weight:600;letter-spacing:.34em;text-decoration:none;}
+.site-header nav{display:flex;gap:26px;}
+.site-header nav a{text-decoration:none;font-size:12px;font-family:"Jost",sans-serif;letter-spacing:.2em;}
+.header-tel{font-family:"Jost",sans-serif;font-size:14px;letter-spacing:.08em;text-decoration:none;color:var(--brown);font-weight:600;}
+@media(max-width:700px){.site-header nav{display:none;}.site-header{padding:12px 16px;}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--ink);}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.88;}
+.hero-inner{position:relative;padding:0 4vw 6vh;color:var(--white);}
+.hero .since{font-family:"Jost",sans-serif;font-size:13px;letter-spacing:.3em;margin-bottom:10px;}
+.hero h1{
+  font-family:"Jost",sans-serif;font-weight:600;
+  font-size:clamp(64px,15.5vw,228px);
+  line-height:.95;letter-spacing:.06em;
+}
+.hero .tagline{margin-top:26px;font-size:clamp(15px,2.2vw,20px);line-height:2.1;font-weight:500;}
+.hero .tagline .en-line{display:block;font-family:"Jost",sans-serif;font-size:clamp(12px,1.5vw,15px);letter-spacing:.28em;margin-bottom:8px;}
+.hero-meta{
+  position:relative;display:flex;flex-wrap:wrap;gap:8px 34px;
+  padding:16px 4vw 20px;background:var(--ink);color:var(--white);
+  font-size:13px;border-top:1px solid rgba(255,255,255,.25);
+}
+.hero-meta .en{font-size:12px;}
+
+/* sections */
+section{padding:110px 4vw;}
+.sec-head{display:flex;align-items:baseline;gap:22px;margin-bottom:52px;}
+.sec-head .num{font-family:"Jost",sans-serif;font-size:14px;color:var(--sage);letter-spacing:.2em;}
+.sec-head h2{font-family:"Jost",sans-serif;font-size:clamp(30px,5vw,52px);font-weight:500;letter-spacing:.22em;line-height:1.2;}
+.sec-head .jp{font-size:13px;color:var(--sage-dark);}
+@media(max-width:700px){section{padding:72px 5vw;}.sec-head{margin-bottom:36px;}}
+
+/* hair gallery */
+.hair-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.hair-grid figure:nth-child(2){margin-top:44px;}
+.hair-grid figure:nth-child(3){margin-top:14px;}
+.hair-grid figure:nth-child(4){margin-top:58px;}
+.hair-grid figure:nth-child(6){margin-top:30px;}
+.hair-grid figure:nth-child(7){margin-top:52px;}
+.hair-grid figure:nth-child(8){margin-top:10px;}
+.hair-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;}
+.hair-note{margin-top:44px;max-width:640px;}
+@media(max-width:900px){.hair-grid{grid-template-columns:repeat(2,1fr);}.hair-grid figure{margin-top:0 !important;}}
+
+/* menu */
+#menu{background:var(--white);}
+.menu-layout{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:34px;align-items:start;}
+.menu-layout .side{position:sticky;top:96px;}
+.menu-layout .side img{width:100%;aspect-ratio:3/4;object-fit:cover;}
+.menu-layout .side.right{margin-top:70px;}
+.menu-cat{margin-bottom:40px;}
+.menu-cat h3{font-family:"Jost",sans-serif;font-size:17px;letter-spacing:.26em;font-weight:600;padding-bottom:10px;border-bottom:2px solid var(--ink);margin-bottom:6px;}
+.menu-cat h3 span{color:var(--sage);font-size:12px;margin-right:12px;}
+.menu-row{display:flex;justify-content:space-between;gap:16px;padding:13px 2px;border-bottom:1px solid var(--line);}
+.menu-row .name{font-weight:500;}
+.menu-row .name small{display:block;font-weight:400;font-size:12px;color:var(--sage-dark);line-height:1.7;}
+.menu-row .price{font-family:"Jost",sans-serif;font-size:17px;color:var(--brown);font-weight:600;white-space:nowrap;letter-spacing:.04em;}
+.menu-note{font-size:12px;color:var(--sage-dark);line-height:1.9;margin-top:8px;}
+@media(max-width:900px){.menu-layout{grid-template-columns:1fr;}.menu-layout .side{display:none;}}
+
+/* stylist */
+.stylist-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.stylist-grid img{width:100%;aspect-ratio:600/850;object-fit:cover;}
+.stylist-grid .who{padding-top:16px;}
+.stylist-grid .who .name{font-family:"Jost",sans-serif;font-size:24px;letter-spacing:.24em;font-weight:600;}
+.stylist-grid .who .role{font-size:12px;color:var(--sage-dark);margin-top:2px;}
+@media(max-width:700px){.stylist-grid{grid-template-columns:1fr;}}
+
+/* salon */
+#salon{background:var(--sage-dark);color:var(--white);}
+#salon .sec-head h2{color:var(--white);}
+#salon .sec-head .jp{color:#C9CCC0;}
+#salon .sec-head .num{color:#C9CCC0;}
+.salon-photos{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:18px;margin-bottom:54px;}
+.salon-photos img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;}
+.salon-photos img:first-child{aspect-ratio:auto;}
+.salon-lead{max-width:680px;margin-bottom:48px;font-size:16px;}
+.info-table{width:100%;border-collapse:collapse;font-size:14px;}
+.info-table th,.info-table td{border-top:1px solid rgba(255,255,255,.3);padding:16px 10px;text-align:left;vertical-align:top;}
+.info-table th{font-family:"Jost",sans-serif;letter-spacing:.18em;font-size:12px;font-weight:500;width:180px;color:#C9CCC0;}
+@media(max-width:700px){.salon-photos{grid-template-columns:1fr;}.info-table th{width:110px;}}
+
+/* hair care */
+.brands{display:flex;flex-direction:column;gap:6px;}
+.brands .brand{font-family:"Jost",sans-serif;font-size:clamp(26px,5.4vw,58px);font-weight:500;letter-spacing:.1em;line-height:1.35;border-bottom:1px solid var(--line);padding:14px 0;}
+.brands .brand small{font-family:"Noto Sans JP",sans-serif;font-size:13px;letter-spacing:.04em;color:var(--sage-dark);margin-left:18px;}
+.care-note{margin-top:30px;max-width:640px;}
+
+/* reserve / line */
+#reserve{background:var(--ink);color:var(--white);text-align:left;}
+#reserve h2{font-size:clamp(24px,4vw,38px);line-height:1.7;font-weight:700;margin-bottom:18px;}
+#reserve p{max-width:640px;color:#D9D9D2;}
+.reserve-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:38px;}
+.btn-line{
+  display:inline-block;background:var(--line-green);color:var(--white);text-decoration:none;
+  font-weight:700;font-size:16px;padding:18px 38px;border-radius:6px;
+}
+.btn-tel{
+  display:inline-block;background:transparent;color:var(--white);text-decoration:none;
+  font-weight:500;font-size:16px;padding:18px 38px;border:1px solid var(--white);border-radius:6px;
+  font-family:"Jost",sans-serif;letter-spacing:.1em;
+}
+.reserve-small{margin-top:20px;font-size:12px;color:#A9A9A2;}
+
+/* footer */
+footer{padding:80px 4vw 40px;background:var(--bg);}
+footer .addr{font-size:clamp(20px,3.6vw,34px);font-weight:700;line-height:1.8;}
+footer .addr .en{display:block;font-size:13px;font-weight:500;color:var(--sage-dark);margin-bottom:12px;}
+footer .foot-row{display:flex;flex-wrap:wrap;gap:10px 40px;margin-top:44px;padding-top:26px;border-top:1px solid var(--line);font-size:12px;color:var(--sage-dark);}
+#reserve .sec-head h2{color:var(--white);}
+#reserve .sec-head .jp{color:#C9CCC0;}
