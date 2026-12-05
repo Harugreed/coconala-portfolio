@@ -1,0 +1,181 @@
+:root{
+  --base:#f8f5ee;
+  --paper:#ede7d8;
+  --ink:#2f2822;
+  --brown:#74522e;
+  --olive:#68714c;
+  --line:#d8cfba;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic",sans-serif;
+  color:var(--ink);
+  background:var(--base);
+  font-size:16px;
+  line-height:1.9;
+}
+img{display:block;max-width:100%}
+a{color:var(--brown)}
+.n{white-space:nowrap}
+
+/* header */
+.site-header{border-bottom:2px solid var(--brown);background:var(--base)}
+.header-inner{
+  max-width:1080px;margin:0 auto;padding:14px 24px;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+}
+.site-name{
+  font-family:"Noto Serif JP","Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho",serif;
+  font-size:21px;font-weight:700;color:var(--brown);letter-spacing:.14em;line-height:1.4;
+}
+.site-name-sub{display:block;font-family:"Noto Sans JP",sans-serif;font-size:12px;font-weight:400;color:var(--ink);letter-spacing:.04em}
+.header-tel{font-size:19px;font-weight:700;text-decoration:none;letter-spacing:.03em}
+
+/* hero */
+.hero{max-width:1080px;margin:0 auto;padding:40px 24px 0;animation:hero-in .8s ease-out}
+@keyframes hero-in{from{opacity:0}to{opacity:1}}
+.hero-top{display:flex;gap:48px;align-items:flex-start}
+.hero-text{flex:1;padding-top:8px}
+.hero-text h1{
+  font-family:"Noto Serif JP","Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho",serif;
+  font-size:44px;line-height:1.35;color:var(--ink);letter-spacing:.05em;
+}
+.hero-lead{margin-top:20px;font-size:16.5px}
+.hero-ten{display:flex;align-items:center;gap:24px;margin-top:28px}
+.ten-num{
+  font-family:"Noto Serif JP","Hiragino Mincho ProN",serif;
+  font-size:150px;line-height:1;color:var(--brown);font-weight:700;
+}
+.ten-text{font-size:19px;font-weight:700;line-height:1.7}
+.hero-photo{flex:0 0 460px}
+.hero-photo img{width:100%;height:auto}
+.ledger{
+  margin-top:36px;border:2px solid var(--brown);background:#fff;
+  padding:20px 28px 14px;
+}
+.ledger-rows{display:block}
+.ledger-row{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding:8px 0;gap:24px}
+.ledger-row dt{font-size:14.5px;flex:0 0 auto}
+.ledger-row dd{font-size:21px;font-weight:700;color:var(--brown);line-height:1.4;text-align:right}
+.ledger-note{margin-top:12px;font-size:14px}
+
+/* sections */
+.section{max-width:1080px;margin:0 auto;padding:88px 24px}
+.section-paper{background:var(--paper);max-width:none}
+.section-paper > *{max-width:1032px;margin-left:auto;margin-right:auto}
+.chapter{display:flex;align-items:baseline;gap:16px;color:var(--olive);font-weight:700;letter-spacing:.08em;font-size:15px}
+.chapter-num{
+  font-family:"Noto Serif JP","Hiragino Mincho ProN",serif;
+  font-size:34px;line-height:1;color:var(--olive);
+}
+.section h2{
+  font-family:"Noto Serif JP","Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho",serif;
+  font-size:30px;color:var(--ink);letter-spacing:.04em;line-height:1.5;
+  margin-top:14px;border-bottom:2px solid var(--brown);padding-bottom:14px;
+}
+.lead{margin-top:24px;font-size:17px}
+.lead .n{margin-right:.5em}
+.body-text{margin-top:24px;font-size:16.5px}
+
+/* concept */
+.concept-photos{margin-top:40px;position:relative;min-height:340px}
+.concept-photo-a{width:52%}
+.concept-photo-a img{width:100%;height:auto}
+.concept-photo-b{width:44%;margin-left:auto;margin-top:-70px}
+.concept-photo-b img{width:100%;height:auto}
+
+/* flow */
+.flow-list{list-style:none;margin-top:16px}
+.flow-list li{display:flex;gap:28px;padding:26px 0;border-bottom:1px solid var(--line)}
+.flow-num{
+  font-family:"Noto Serif JP","Hiragino Mincho ProN",serif;
+  font-size:44px;line-height:1.2;color:var(--olive);font-weight:700;flex:0 0 56px;
+}
+.flow-body h3{font-size:19px;color:var(--brown);letter-spacing:.04em;margin-bottom:6px}
+.flow-body p{font-size:16px}
+
+/* menu */
+.menu-head{font-size:20px;color:var(--brown);letter-spacing:.05em;margin-top:44px}
+.menu-table{width:100%;border-collapse:collapse;margin-top:16px;background:#fff}
+.menu-table th{
+  text-align:left;font-weight:700;color:var(--ink);
+  border:1px solid var(--line);padding:15px 20px;font-size:16px;
+}
+.menu-table td{border:1px solid var(--line);padding:15px 20px;font-size:16px}
+.menu-table td.price{font-size:21px;font-weight:700;color:var(--brown);width:170px;white-space:nowrap}
+.menu-table td.time{width:150px;color:var(--ink);white-space:nowrap}
+.menu-note{margin-top:10px;font-size:13.5px}
+.menu-photo{margin-top:44px;width:52%}
+.menu-photo img{width:100%;height:auto}
+
+/* staff */
+.staff-wrap{display:flex;gap:40px;margin-top:40px;align-items:flex-start}
+.staff-photo{flex:0 0 300px}
+.staff-photo img{width:100%;height:auto}
+.staff-text{flex:1;padding-top:6px}
+.staff-name{font-size:20px;font-weight:700;color:var(--brown)}
+.staff-text p{margin-top:14px}
+.staff-quote{margin-top:20px;border-left:3px solid var(--olive);padding-left:20px}
+.staff-quote p{margin-top:0}
+
+/* access */
+.access-photos{margin-top:40px;display:flex;gap:20px;align-items:flex-start}
+.access-photos img{width:calc(50% - 10px);height:auto}
+.access-list{margin-top:16px}
+.access-row{display:flex;gap:32px;padding:18px 0;border-bottom:1px solid var(--line)}
+.access-row dt{flex:0 0 96px;font-weight:700;color:var(--brown)}
+.access-row dd{font-size:16.5px}
+
+/* contact */
+.contact-tel{margin-top:28px}
+.contact-tel a{font-size:34px;font-weight:700;color:var(--brown);text-decoration:none;letter-spacing:.04em}
+.contact-form{margin-top:14px;font-size:16.5px}
+.contact-line{margin-top:22px}
+.contact-line a{
+  display:inline-block;background:#06c755;color:#fff;text-decoration:none;
+  font-weight:700;font-size:17px;padding:14px 32px;
+}
+.contact-note{margin-top:12px;font-size:13.5px}
+
+/* footer */
+.site-footer{background:var(--brown);color:#fff;padding:48px 24px}
+.footer-name,.footer-info,.footer-note{max-width:1032px;margin-left:auto;margin-right:auto}
+.footer-name{
+  font-family:"Noto Serif JP","Hiragino Mincho ProN",serif;
+  font-size:19px;font-weight:700;letter-spacing:.14em;
+}
+.footer-info{margin-top:8px;font-size:13.5px}
+.footer-note{margin-top:14px;font-size:12.5px}
+
+@media (max-width:768px){
+  .header-tel{font-size:16px}
+  .hero{padding:24px 20px 0}
+  .hero-top{flex-direction:column;gap:24px}
+  .hero-text h1{font-size:31px}
+  .hero-ten{gap:18px;margin-top:20px}
+  .ten-num{font-size:96px}
+  .ten-text{font-size:16.5px}
+  .hero-photo{flex:none;width:100%}
+  .ledger{padding:16px 20px 10px;margin-top:24px}
+  .ledger-row dd{font-size:17px}
+  .section{padding:56px 20px}
+  .section h2{font-size:24px}
+  .concept-photos{min-height:0}
+  .concept-photo-a{width:78%}
+  .concept-photo-b{width:68%;margin-top:16px}
+  .flow-list li{gap:18px;padding:20px 0}
+  .flow-num{font-size:34px;flex-basis:40px}
+  .menu-table th{padding:12px 10px;font-size:14px;white-space:nowrap}
+  .menu-table td{padding:12px 10px;font-size:14px}
+  .menu-table td.price{font-size:16px;width:92px}
+  .menu-table td.time{width:88px;font-size:13px}
+  .menu-photo{width:78%}
+  .staff-wrap{flex-direction:column;gap:20px}
+  .staff-photo{flex:none;width:64%}
+  .access-photos{flex-direction:column}
+  .access-photos img{width:82%}
+  .access-row{gap:20px}
+  .access-row dt{flex-basis:76px}
+  .contact-tel a{font-size:27px}
+}
