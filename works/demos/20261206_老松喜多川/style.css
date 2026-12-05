@@ -1,0 +1,201 @@
+:root {
+  --bg-base: #FFFFFF;
+  --bg-sub: #F5F1E9;
+  --text-main: #2A1D10;
+  --text-muted: #6B5B47;
+  --brand-main: #3A2410;
+  --brand-dark: #241608;
+  --brand-accent: #AE9B4F;
+  --accent-light: #C9B877;
+  --line-green: #06C755;
+  --border-line: #E3DCCB;
+  --font-heading: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  --font-body: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.85;
+  letter-spacing: 0.04em;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  padding-bottom: 56px;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+.nw { white-space: nowrap; }
+
+.container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+/* ヘッダー */
+header {
+  border-bottom: 1px solid var(--border-line);
+  background: var(--bg-base);
+  position: sticky; top: 0; z-index: 100;
+}
+.header-inner {
+  max-width: 1080px; margin: 0 auto; padding: 12px 24px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+}
+.shop-logo { font-family: var(--font-heading); font-size: 22px; font-weight: 600; letter-spacing: 0.12em; line-height: 1.4; margin: 0; }
+.header-actions { display: flex; align-items: center; gap: 16px; }
+.header-tel { font-size: 15px; font-weight: 600; letter-spacing: 0.06em; }
+.header-cta {
+  background-color: var(--line-green); color: #FFFFFF;
+  padding: 10px 16px; font-size: 14px; font-weight: 600; border-radius: 4px;
+}
+
+/* ヒーロー */
+.hero { position: relative; }
+.hero-photo { width: 100%; aspect-ratio: 1920 / 900; object-fit: cover; }
+.hero-name {
+  position: absolute; top: 32px; right: 40px;
+  writing-mode: vertical-rl;
+  font-family: var(--font-heading); font-weight: 600;
+  font-size: clamp(40px, 6vw, 72px); letter-spacing: 0.18em;
+  color: #FFFFFF; text-shadow: 0 1px 12px rgba(20, 10, 0, 0.55);
+  line-height: 1.15;
+}
+.hero-facts {
+  position: absolute; left: 40px; bottom: 32px;
+  color: #FFFFFF; text-shadow: 0 1px 10px rgba(20, 10, 0, 0.6);
+  font-family: var(--font-heading); font-size: clamp(16px, 2.2vw, 22px);
+  line-height: 1.7; letter-spacing: 0.1em;
+}
+.fact-band { background: var(--brand-main); color: #FFFFFF; }
+.fact-band-inner {
+  display: flex; flex-wrap: wrap; gap: 8px 40px; padding-top: 16px; padding-bottom: 16px;
+  font-size: 15px;
+}
+.fact-band-inner p .nw { display: inline-block; }
+
+/* セクション共通 */
+.section { padding: 64px 0; }
+.section-sub { background: var(--bg-sub); }
+.plain-title {
+  font-family: var(--font-heading); font-size: 28px; font-weight: 600;
+  letter-spacing: 0.08em; margin-bottom: 32px;
+}
+h2 { font-family: var(--font-heading); font-size: clamp(24px, 3.4vw, 32px); font-weight: 600; line-height: 1.55; letter-spacing: 0.06em; margin-bottom: 24px; }
+h2 .nw { display: inline-block; }
+p + p { margin-top: 16px; }
+
+/* 2列（写真と本文） */
+.split { display: flex; gap: 48px; align-items: flex-start; }
+.split-photos { flex: 1 1 52%; }
+.split-text { flex: 1 1 48%; }
+.split-main { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.split-sub { width: 62%; aspect-ratio: 4 / 3; object-fit: cover; margin-top: 16px; margin-left: auto; }
+.split-sub-left { margin-left: 0; margin-right: auto; }
+
+/* 料理写真の帯 */
+.photo-band img { width: 100%; aspect-ratio: 1920 / 820; object-fit: cover; }
+
+/* コース（濃茶の地） */
+.course { background: var(--brand-dark); color: #F3EDE0; padding: 64px 0; }
+.course-inner { display: flex; gap: 48px; }
+.course-title {
+  writing-mode: vertical-rl; flex: 0 0 auto;
+  font-size: clamp(30px, 4vw, 44px); letter-spacing: 0.22em; margin-bottom: 0;
+  color: #FFFFFF; line-height: 1.2;
+}
+.course-body { flex: 1 1 auto; }
+.course-group { margin-bottom: 32px; }
+.course-group h3 {
+  font-family: var(--font-heading); font-size: 20px; font-weight: 600;
+  letter-spacing: 0.2em; color: var(--accent-light); margin-bottom: 8px;
+}
+.course-row {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 24px;
+  border-bottom: 1px solid #57432A; padding: 14px 0;
+}
+.course-name { font-size: 18px; }
+.course-price {
+  font-family: var(--font-heading); font-size: clamp(28px, 4vw, 40px); font-weight: 600;
+  color: var(--accent-light); white-space: nowrap; line-height: 1.2;
+}
+.course-note { font-size: 14px; color: #D8CDB4; }
+
+/* 料理の写真 */
+.dish-grid { display: flex; gap: 24px; align-items: flex-start; }
+.dish-large { flex: 1 1 58%; aspect-ratio: 16 / 10; object-fit: cover; }
+.dish-small-col { flex: 1 1 42%; display: flex; flex-direction: column; gap: 24px; }
+.dish-small-col img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.dish-wide { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; margin-top: 24px; }
+
+/* 席 */
+.seat-list { list-style: none; margin-top: 24px; }
+.seat-list li { border-top: 1px solid var(--border-line); padding: 12px 0; font-size: 16px; }
+.seat-list li .nw { display: inline-block; }
+
+/* 店主 */
+.chef { display: flex; gap: 48px; align-items: flex-start; }
+.chef-photo { flex: 0 0 38%; width: 38%; aspect-ratio: 3 / 2; object-fit: cover; }
+.chef-text { flex: 1 1 auto; }
+
+/* 情報表 */
+.info-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.info-table th, .info-table td { border-top: 1px solid var(--border-line); padding: 14px 8px; text-align: left; vertical-align: top; }
+.info-table th { width: 168px; font-weight: 600; white-space: nowrap; }
+.info-table tr:last-child th, .info-table tr:last-child td { border-bottom: 1px solid var(--border-line); }
+
+/* お問い合わせ */
+.contact-lead { margin-bottom: 24px; }
+.contact-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-tel, .btn-line {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 14px 24px; border-radius: 4px; font-weight: 600; text-align: center; flex: 1 1 280px;
+}
+.btn-tel { background: var(--brand-main); color: #FFFFFF; }
+.btn-line { background: var(--line-green); color: #FFFFFF; }
+.btn-line small { font-size: 12px; font-weight: 400; }
+.contact-note { margin-top: 24px; font-size: 14px; color: var(--text-muted); }
+.text-link { text-decoration: underline; }
+
+/* フッター */
+footer { background: var(--brand-main); color: #EDE6D6; padding: 40px 0 48px; font-size: 14px; }
+.footer-name { font-family: var(--font-heading); font-size: 20px; letter-spacing: 0.12em; color: #FFFFFF; margin-bottom: 8px; }
+.demo-notice { margin-top: 16px; font-size: 12px; color: #CBBFA3; }
+
+/* スマホ固定バー */
+.mobile-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 200;
+  display: flex; height: 56px;
+}
+.mobile-bar a { flex: 1; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 15px; color: #FFFFFF; }
+.m-tel { background: var(--brand-main); }
+.m-line { background: var(--line-green); }
+
+@media (min-width: 769px) {
+  body { padding-bottom: 0; }
+  .mobile-bar { display: none; }
+}
+
+@media (max-width: 768px) {
+  .header-tel { display: none; }
+  .hero-photo { aspect-ratio: 4 / 3; }
+  .hero-name { top: 16px; right: 16px; }
+  .hero-facts { left: 16px; bottom: 16px; }
+  .course-row { gap: 12px; }
+  .course-name { font-size: 15px; }
+  .course-price { font-size: 25px; }
+  .section { padding: 48px 0; }
+  .split, .chef { flex-direction: column; gap: 24px; }
+  .split-reverse { flex-direction: column-reverse; }
+  .chef-photo { flex: none; width: 100%; }
+  .course { padding: 48px 0; }
+  .course-inner { gap: 24px; }
+  .dish-grid { flex-direction: column; }
+  .dish-wide { width: 100%; }
+  .split-sub { width: 72%; }
+  .info-table th { width: 104px; white-space: normal; }
+  .fact-band-inner { gap: 4px 24px; }
+}
