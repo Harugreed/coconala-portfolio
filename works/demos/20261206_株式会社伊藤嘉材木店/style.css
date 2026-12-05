@@ -1,0 +1,177 @@
+:root{
+  --paper:#ffffff;
+  --ground:#edece9;
+  --ink:#33302b;
+  --dark:#2b2721;
+  --wood:#7a4a22;
+  --line:#d8d2c8;
+  --line-green:#06c755;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  color:var(--ink);background:var(--paper);
+  font-size:16px;line-height:1.95;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+.nw{white-space:nowrap}
+h1,h2{font-family:"Hiragino Mincho ProN","Yu Mincho","MS Mincho",serif;font-weight:600}
+h2{font-size:34px;line-height:1.5;letter-spacing:.02em;margin-bottom:32px}
+
+/* ヘッダー */
+.site-header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1120px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:32px}
+.site-name{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:18px;font-weight:600;letter-spacing:.04em}
+.header-nav{margin-left:auto;display:flex;gap:24px}
+.header-nav a{text-decoration:none;font-size:13.5px}
+.header-tel{font-weight:700;text-decoration:none;color:var(--wood);letter-spacing:.03em}
+
+/* ヒーロー */
+.hero{overflow:hidden}
+.hero-inner{max-width:1120px;margin:0 auto;padding:88px 24px 56px;display:flex;gap:48px;align-items:flex-start}
+.hero-main{flex:1 1 auto;animation:hero-in 1s ease-out both}
+.hero-title{font-size:54px;line-height:1.45;letter-spacing:.02em}
+.hero-lead{margin-top:32px;max-width:560px}
+.hero-facts{flex:0 0 300px;border-top:2px solid var(--ink);padding-top:8px;animation:hero-in 1s ease-out .15s both}
+.hero-facts div{display:flex;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.hero-facts dt{flex:0 0 52px;font-size:13.5px;color:var(--wood);font-weight:700}
+.hero-facts dd{font-size:13.5px;line-height:1.85}
+@keyframes hero-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero-band img{width:100%;height:300px;object-fit:cover;object-position:center 30%}
+
+/* 嘉 */
+.ka{padding:88px 0 0;overflow:hidden}
+.ka-inner{max-width:1120px;margin:0 auto;padding:0 24px;position:relative}
+.ka-text{max-width:600px;position:relative;z-index:2}
+.ka-text p{margin-bottom:24px}
+.ka-glyph{
+  font-family:"Hiragino Mincho ProN","Yu Mincho","MS Mincho",serif;
+  font-size:320px;line-height:1;color:var(--wood);
+  position:absolute;right:-70px;top:-96px;z-index:1;opacity:.92;
+}
+.ka-photo{max-width:1120px;margin:48px auto 0;padding:0 24px}
+.ka-photo img{width:62%;height:420px;object-fit:cover}
+
+/* 仕事 */
+.work{background:var(--dark);color:#f3efe9;margin-top:88px;padding:88px 0}
+.work h2{color:#fff}
+.work-inner{max-width:1120px;margin:0 auto;padding:0 24px}
+.work-photos{display:flex;gap:24px;align-items:flex-start;margin-bottom:48px}
+.work-photo-a{width:44%;height:380px;object-fit:cover}
+.work-photo-b{width:56%;height:300px;object-fit:cover;margin-top:80px}
+.work-text{max-width:760px}
+.work-text p{margin-bottom:24px}
+.work-list{list-style:none;margin:40px 0;border-top:1px solid #575046}
+.work-list li{padding:14px 4px;border-bottom:1px solid #575046;font-size:17px;letter-spacing:.03em}
+.work-grain{display:flex;gap:32px;align-items:center;margin-top:48px}
+.work-grain img{width:46%;height:220px;object-fit:cover}
+.work-grain p{flex:1}
+
+/* 施工実績 */
+.works{padding:88px 0}
+.works-inner{max-width:1120px;margin:0 auto;padding:0 24px}
+.works-lead{max-width:720px;margin-bottom:48px}
+.works-photos{display:flex;flex-wrap:wrap;gap:24px;margin-bottom:56px}
+.works-photos img{object-fit:cover;height:250px}
+.wp-a{width:46%}
+.wp-b{width:calc(54% - 24px);margin-top:40px}
+.wp-c{width:34%}
+.wp-d{width:calc(40% - 24px);margin-top:-16px}
+.wp-e{width:calc(26% - 24px)}
+.wp-f{width:52%;margin-left:auto}
+.works-table{width:100%;border-collapse:collapse}
+.works-table th,.works-table td{padding:14px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px}
+.works-table th{width:34%;font-weight:700}
+.works-table tr:first-child th,.works-table tr:first-child td{border-top:2px solid var(--ink)}
+
+/* 流れ */
+.flow{background:var(--ground);padding:88px 0}
+.flow-inner{max-width:880px;margin:0 auto;padding:0 24px}
+.flow-list{list-style:none}
+.flow-list li{display:flex;gap:32px;padding:28px 0;border-bottom:1px solid var(--line)}
+.flow-list li:first-child{border-top:2px solid var(--ink)}
+.flow-step{
+  font-family:"Hiragino Mincho ProN","Yu Mincho",serif;
+  font-size:30px;color:var(--wood);line-height:1.4;flex:0 0 44px;text-align:center;
+}
+.flow-list h3{font-size:20px;margin-bottom:8px;letter-spacing:.03em}
+
+/* 会社概要 */
+.company{padding:88px 0}
+.company-inner{max-width:1120px;margin:0 auto;padding:0 24px}
+.company-grid{display:flex;gap:48px;align-items:flex-start}
+.company-photo{flex:0 0 340px}
+.company-photo img{width:100%;height:380px;object-fit:cover;object-position:top}
+.company-note{margin-top:20px;font-size:13.5px;line-height:1.85}
+.company-data{flex:1}
+.company-table{width:100%;border-collapse:collapse}
+.company-table th,.company-table td{padding:13px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px}
+.company-table th{width:26%;font-weight:700}
+.company-table tr:first-child th,.company-table tr:first-child td{border-top:2px solid var(--ink)}
+.company-table.history{margin-top:40px}
+.company-table.history th{color:var(--wood)}
+
+/* 問い合わせ */
+.contact{background:var(--dark);color:#f3efe9;padding:88px 0}
+.contact-inner{max-width:880px;margin:0 auto;padding:0 24px;text-align:left}
+.contact h2{color:#fff}
+.contact-lead{font-size:18px;margin-bottom:32px}
+.contact-tel{font-size:44px;font-weight:700;letter-spacing:.04em;line-height:1.3}
+.contact-tel a{text-decoration:none;color:#fff}
+.contact-hours{margin-top:12px;font-size:13.5px}
+.contact-actions{display:flex;gap:16px;margin-top:32px;flex-wrap:wrap}
+.btn-tel,.btn-line{
+  display:inline-block;padding:16px 40px;text-decoration:none;font-weight:700;letter-spacing:.05em;
+}
+.btn-tel{background:#fff;color:var(--dark)}
+.btn-line{background:var(--line-green);color:#fff}
+.contact-line-note{margin-top:28px;font-size:13.5px;line-height:1.85;max-width:640px}
+
+/* フッター */
+.site-footer{background:var(--dark);color:#cfc9bd;border-top:1px solid #575046;padding:40px 24px 48px;text-align:center}
+.footer-name{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:17px;color:#fff;margin-bottom:8px}
+.footer-info{font-size:13px}
+.footer-note{font-size:12px;margin-top:16px}
+
+@media (max-width:1024px){
+  .hero-inner{flex-direction:column;gap:32px}
+  .hero-facts{flex:none;width:100%;max-width:560px}
+  .ka-glyph{font-size:230px;right:-40px;top:-60px}
+  .ka-photo img{width:78%}
+}
+@media (max-width:768px){
+  h2{font-size:26px;margin-bottom:24px}
+  .header-inner{gap:16px;padding:12px 20px}
+  .header-nav{display:none}
+  .header-tel{margin-left:auto;font-size:14px}
+  .hero-inner{flex-direction:column;padding:56px 20px 40px;gap:32px}
+  .hero-title{font-size:32px}
+  .hero-facts{flex:none;width:100%}
+  .hero-band img{height:170px}
+  .ka{padding:56px 0 0}
+  .ka-inner{padding:0 20px}
+  .ka-glyph{font-size:150px;right:-24px;top:-44px}
+  .ka-photo{padding:0 20px;margin-top:32px}
+  .ka-photo img{width:100%;height:280px}
+  .work{margin-top:56px;padding:56px 0}
+  .work-inner,.works-inner,.company-inner{padding:0 20px}
+  .work-photos{flex-direction:column}
+  .work-photo-a,.work-photo-b{width:100%;height:240px;margin-top:0}
+  .work-grain{flex-direction:column;align-items:flex-start}
+  .work-grain img{width:100%;height:180px}
+  .works,.company,.contact{padding:56px 0}
+  .works-photos img{width:100%!important;margin:0;height:220px}
+  .works-table th{width:40%}
+  .flow{padding:56px 0}
+  .flow-inner{padding:0 20px}
+  .flow-list li{gap:20px}
+  .company-grid{flex-direction:column}
+  .company-photo{flex:none;width:100%}
+  .company-photo img{height:300px}
+  .contact-inner{padding:0 20px}
+  .contact-tel{font-size:32px}
+  .btn-tel,.btn-line{padding:14px 28px}
+}
