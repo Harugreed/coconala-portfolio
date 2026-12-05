@@ -1,0 +1,89 @@
+:root{
+  --bg:#ffffff;
+  --bg-sub:#f4efe8;
+  --text:#2b241e;
+  --muted:#6b5d4f;
+  --main:#6b5647;
+  --dark:#3f342a;
+  --line:#ddd3c6;
+  --line-green:#06c755;
+  --font-h:"Hiragino Mincho ProN","Yu Mincho","MS Mincho",serif;
+  --font-b:"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-b);font-size:16px;line-height:1.85;letter-spacing:.03em;overflow-x:hidden;padding-bottom:64px}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+.nb{white-space:nowrap}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px}
+.shop-name{font-family:var(--font-h);font-size:18px;font-weight:600}
+.header-tel{font-size:14px;font-weight:600;color:var(--main);text-decoration:none;border:1px solid var(--main);padding:6px 12px;border-radius:4px}
+.hero{padding:0 0 48px}
+.hero-photo{width:100%;aspect-ratio:900/320;object-fit:cover}
+.hero h1{font-family:var(--font-h);font-size:40px;font-weight:600;line-height:1.4;margin:32px 0 16px}
+.hero-facts{font-size:17px;margin-bottom:24px}
+.hero-info{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hero-info div{padding:12px 8px}
+.hero-info dt{font-size:13px;color:var(--muted)}
+.hero-info dd{font-size:16px;font-weight:600}
+.band{background:var(--bg-sub);padding:32px 0}
+.band-inner{display:flex;gap:32px;align-items:center}
+.band-num{font-family:var(--font-h);font-size:44px;font-weight:600;color:var(--main);line-height:1.2;white-space:nowrap}
+.band-text{font-size:16px}
+.section{padding:64px 0}
+.section.alt{background:var(--bg-sub)}
+.section h2{font-family:var(--font-h);font-size:30px;font-weight:600;line-height:1.5;margin-bottom:24px}
+.lead{margin-bottom:24px}
+.rule-list{list-style:none;border-top:1px solid var(--line);margin-bottom:32px}
+.rule-list li{padding:12px 4px;border-bottom:1px solid var(--line);font-size:17px}
+.wide-photo{width:100%;aspect-ratio:900/320;object-fit:cover}
+.reason-list{list-style:none;border-top:1px solid var(--line)}
+.reason-list li{padding:14px 4px;border-bottom:1px solid var(--line);font-size:16px}
+.flow-list{list-style:none;margin-bottom:32px}
+.flow-list li{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.flow-num{font-family:var(--font-h);font-size:32px;font-weight:600;color:var(--main);line-height:1.2;min-width:36px}
+.flow-list h3{font-size:17px;font-weight:600;margin-bottom:4px}
+.flow-list p{color:var(--text)}
+.price{background:var(--dark);color:#f7f2ea}
+.price h2{color:#f7f2ea}
+.course-name{font-family:var(--font-h);font-size:22px;margin-bottom:16px}
+.price-row{display:flex;align-items:baseline;gap:12px;margin:24px 0 8px;flex-wrap:wrap}
+.price-label{font-size:16px}
+.price-num{font-family:var(--font-h);font-size:72px;font-weight:600;line-height:1}
+.price-unit{font-size:16px}
+.price-note{margin:16px 0 24px;color:#e8dfd2}
+.access-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px}
+.access-photos img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.info-table{border-top:1px solid var(--line)}
+.info-table div{display:flex;gap:24px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.info-table dt{min-width:88px;font-weight:600}
+.contact-tel{font-family:var(--font-h);font-size:36px;font-weight:600;margin:16px 0 8px}
+.contact-tel a{text-decoration:none;color:var(--main)}
+.contact-note{margin-bottom:24px}
+.line-box{display:inline-block;background:var(--line-green);color:#fff;font-weight:600;padding:14px 20px;border-radius:4px;font-size:15px}
+footer{padding:40px 0 56px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.footer-name{font-family:var(--font-h);font-size:17px;color:var(--text);margin-bottom:8px}
+.fixed-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;grid-template-columns:1fr 1fr}
+.fixed-bar a{text-align:center;padding:16px 8px;font-weight:600;font-size:15px;text-decoration:none;color:#fff}
+.bar-tel{background:var(--main)}
+.bar-line{background:var(--line-green)}
+@media (max-width:700px){
+  body{font-size:15px}
+  .shop-name{font-size:14px}
+  .header-tel{font-size:11px;padding:5px 6px;white-space:nowrap}
+  .header-inner{gap:8px}
+  .hero h1{font-size:30px}
+  .hero-info{grid-template-columns:1fr 1fr}
+  .band-inner{flex-direction:column;align-items:flex-start;gap:8px}
+  .band-num{font-size:36px}
+  .section{padding:48px 0}
+  .section h2{font-size:25px}
+  .price-num{font-size:56px}
+  .access-photos{grid-template-columns:1fr}
+  .info-table div{flex-direction:column;gap:2px}
+  .contact-tel{font-size:29px}
+  .fixed-bar{display:grid}
+}
