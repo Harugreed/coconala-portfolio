@@ -11,17 +11,30 @@
   <header>
     <div class="container header-inner">
       <div class="shop-logo">最上工務店株式会社</div>
+      <nav class="header-nav">
+        <a href="#works">施工事例</a>
+        <a href="#staff">スタッフ紹介</a>
+        <a href="#company">会社案内</a>
+        <a href="#contact">お問い合わせ</a>
+      </nav>
       <div class="header-right">
         <a href="tel:0467-77-0777" class="header-tel">0467-77-0777</a>
         <a href="#contact" class="header-cta">お問い合わせ</a>
       </div>
     </div>
   </header>
+  <nav class="sp-nav">
+    <a href="#works">施工事例</a>
+    <a href="#staff">スタッフ紹介</a>
+    <a href="#company">会社案内</a>
+    <a href="#contact">お問い合わせ</a>
+  </nav>
 
   <!-- ヒーロー：画面いっぱいの自社の写真＋自社のキャッチ（明朝・大） -->
   <section class="hero">
     <div class="hero-photo"><img src="mainimg01.jpg" alt="最上工務店が施工した木の住まいのリビング"></div>
-    <div class="hero-panel">
+    <div class="hero-shade"></div>
+    <div class="hero-copy">
       <p class="hero-catch"><span class="nw">あなたのよろこびは、</span><br><span class="nw">最上工務店の</span><span class="nw">よろこび。</span></p>
       <p class="hero-sub">1975年創業、神奈川県綾瀬市の工務店です</p>
     </div>
@@ -60,29 +73,23 @@
       <div class="container">
         <h2 class="section-title">私たちの家づくり</h2>
 
-        <div class="feature-row">
-          <img src="pic_chumon02_1.jpg" alt="寸法を測る大工" class="feature-photo">
+        <div class="feature-lead">
+          <img src="pic_chumon02_1.jpg" alt="寸法を測る大工" class="feature-lead-photo">
           <div class="feature-text">
-            <div class="feature-num">01</div>
-            <h3 class="feature-name">大工歴43年</h3>
+            <div class="feature-head"><span class="feature-num">01</span><h3 class="feature-name">大工歴43年</h3></div>
             <p class="body-text">最上工務店の家は職人の技術と強いこだわりから生まれます。43年の経験から得た知識と知恵をお客様に還元し、見える部分だけではなく細やかなところにまで妥協しない家づくりを行っています。</p>
           </div>
         </div>
 
-        <div class="feature-row reverse">
-          <img src="pic_chumon02_2.jpg" alt="施工中の現場" class="feature-photo">
-          <div class="feature-text">
-            <div class="feature-num">02</div>
-            <h3 class="feature-name">施工中でも見学可</h3>
-            <p class="body-text">家づくりの途中もご覧いただけます。現場の清掃や片付けを怠らず、きれいな現場から良い家づくりを心掛けています。疑問点が出てきたら残さずお答えしていきます。</p>
+        <div class="feature-pair">
+          <div class="feature-block">
+            <img src="pic_chumon02_2.jpg" alt="外断熱材と軸組が見える施工中の現場" class="feature-block-photo">
+            <div class="feature-head"><span class="feature-num">02</span><h3 class="feature-name">施工中でも見学可</h3></div>
+            <p class="body-text">家づくりの途中もご覧いただけます。現場の<span class="nw">清掃や片付けを怠らず</span>、きれいな現場から良い家づくりを心掛けています。疑問点が出てきたら残さずお答えしていきます。</p>
           </div>
-        </div>
-
-        <div class="feature-row">
-          <img src="pic_results02.jpg" alt="完成した住まいの外観" class="feature-photo">
-          <div class="feature-text">
-            <div class="feature-num">03</div>
-            <h3 class="feature-name">長期優良住宅</h3>
+          <div class="feature-block">
+            <img src="pic_chumon02_3.jpg" alt="木の腰壁と無垢の床のリビング" class="feature-block-photo">
+            <div class="feature-head"><span class="feature-num">03</span><h3 class="feature-name">長期優良住宅</h3></div>
             <p class="body-text">長期優良住宅は制度の認定が始まった15年前から手掛けてきました。外断熱工法と木造在来工法、ムク材と天然素材の内装で、長く安心して暮らせる住まいを作ります。</p>
           </div>
         </div>
@@ -98,33 +105,60 @@
           <div class="spec-item">
             <span class="spec-label">耐震等級</span>
             <span class="spec-num">3</span>
+            <p class="spec-desc">震度6強から7程度の地震の1.5倍の力でも<span class="nw">倒壊しない</span>、最高等級の強さです</p>
           </div>
           <div class="spec-item">
             <span class="spec-label">温熱等級</span>
             <span class="spec-num">4</span>
+            <p class="spec-desc">壁や窓の断熱性能を示す最高等級で、冷暖房の効きを高めます</p>
           </div>
           <div class="spec-item">
             <span class="spec-label">劣化等級</span>
             <span class="spec-num">3</span>
+            <p class="spec-desc">通常の維持管理のもとで75年から90年ほど大規模な改修がいらない、<span class="nw">最高等級の耐久性です</span></p>
           </div>
           <div class="spec-item">
             <span class="spec-label">維持管理等級</span>
             <span class="spec-num">3</span>
+            <p class="spec-desc">配管の清掃や補修が容易に行える、<span class="nw">最高等級の仕様です</span></p>
           </div>
         </div>
+        <p class="quality-note">施工中の現場の見学もできます。実際の家づくりをご覧になりたい方は、<a href="#contact" class="text-link">お問い合わせ</a>からお声がけください。</p>
       </div>
     </section>
 
     <!-- 施工事例 -->
     <section id="works">
       <div class="container">
-        <h2 class="section-title">施工事例</h2>
-        <p class="body-text works-lead">綾瀬市を中心に、<span class="nw">横浜市</span>・<span class="nw">藤沢市</span>・<span class="nw">逗子市</span>・<span class="nw">茅ヶ崎市</span>などで新築とリフォームを手掛けてきました。<span class="nw">店舗兼用住宅</span>や<span class="nw">二世帯住宅</span>の施工実績もあります。</p>
+        <div class="works-head">
+          <h2 class="section-title works-title">施工事例</h2>
+          <p class="body-text works-lead">綾瀬市を中心に、<span class="nw">横浜市</span>・<span class="nw">藤沢市</span>・<span class="nw">逗子市</span>・<span class="nw">茅ヶ崎市</span>などで新築とリフォームを手掛けてきました。<span class="nw">店舗兼用住宅</span>や<span class="nw">二世帯住宅</span>の施工実績もあります。</p>
+        </div>
         <div class="works-grid">
-          <img src="pic_top03_1.jpg" alt="施工事例の室内" class="works-photo works-wide">
-          <img src="pic_top03_2.jpg" alt="施工事例のリビング" class="works-photo">
-          <img src="pic_top03_5.jpg" alt="施工事例の外観" class="works-photo">
-          <img src="pic_top03_3.jpg" alt="梁のある室内とキッチン" class="works-photo works-strip">
+          <figure class="works-item works-wide">
+            <img src="works_s_ext.jpg" alt="綾瀬市S邸の外観" class="works-photo">
+            <figcaption><span class="works-name">綾瀬市 S邸 新築工事 5LDK</span><span class="works-desc">ベージュをイメージした外観。太陽光パネルとエコキュートのオール電化の住まいです</span></figcaption>
+          </figure>
+          <figure class="works-item">
+            <img src="works_s_ldk.jpg" alt="綾瀬市S邸のリビング" class="works-photo">
+            <figcaption><span class="works-name">綾瀬市 S邸</span><span class="works-desc">無垢床材と天然素材の内装のリビングです</span></figcaption>
+          </figure>
+          <figure class="works-item">
+            <img src="works_m_ext.jpg" alt="綾瀬市M邸の外観" class="works-photo">
+            <figcaption><span class="works-name">綾瀬市 M邸 新築工事 4LDK+S</span><span class="works-desc">延べ床面積119.24㎡（36.07坪）の住まいです</span></figcaption>
+          </figure>
+          <figure class="works-item">
+            <img src="works_m_ldk.jpg" alt="綾瀬市M邸のリビング" class="works-photo">
+            <figcaption><span class="works-name">綾瀬市 M邸</span><span class="works-desc">木の腰壁に囲まれたリビングです</span></figcaption>
+          </figure>
+          <figure class="works-item">
+            <img src="works_n_ldk.jpg" alt="茅ヶ崎市N邸のリビング" class="works-photo">
+            <figcaption><span class="works-name">茅ヶ崎市 N邸 新築工事 4LDK</span><span class="works-desc">無垢床材の床と木の腰壁のリビングです</span></figcaption>
+          </figure>
+          <figure class="works-item works-wide2">
+            <img src="works_n_kitchen.jpg" alt="茅ヶ崎市N邸のキッチン" class="works-photo">
+            <figcaption><span class="works-name">茅ヶ崎市 N邸</span><span class="works-desc">ステンレスの天板が広いキッチンです</span></figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -133,16 +167,18 @@
     <section id="staff" class="band-dark">
       <div class="container">
         <h2 class="section-title light">スタッフ紹介</h2>
-        <div class="staff-grid">
-          <div class="staff-block">
-            <img src="pic_staff01-1.jpg" alt="代表取締役 高橋茂成" class="staff-photo">
+        <div class="staff-main">
+          <img src="pic_staff01-1.jpg" alt="代表取締役 高橋茂成" class="staff-main-photo">
+          <div class="staff-main-text">
             <p class="staff-role">代表取締役</p>
             <h3 class="staff-name">高橋 茂成</h3>
             <p class="staff-quote">お客様の声をモットーに考えております。中学を卒業して父と同じ大工の道へ進み、夜間は<span class="nw">職業訓練校</span>に通いながら、父や諸先輩から伝統ある技術を受け継いできました。良い物を<span class="nw">造り上げ</span>、完成した時にはお施主様と<span class="nw">一緒になって</span>喜び、末永くお付き合いをして参ります。</p>
             <p class="staff-quals">二級建築士・二級技能士・二級建築施工管理技士・増改築相談員<br>令和4年 神奈川県卓越技能者表彰 受賞</p>
           </div>
-          <div class="staff-block">
-            <img src="pic_staff02.jpg" alt="取締役 高橋和子" class="staff-photo">
+        </div>
+        <div class="staff-sub">
+          <img src="pic_staff02.jpg" alt="取締役 高橋和子" class="staff-sub-photo">
+          <div class="staff-sub-text">
             <p class="staff-role">取締役</p>
             <h3 class="staff-name">高橋 和子</h3>
             <p class="staff-quote">弊社は家族ぐるみの経営です。大変小回りが良く、気楽にご相談下さい。お客様の夢を形にするお手伝いをいたします。</p>
@@ -156,7 +192,7 @@
       <div class="container reform-grid">
         <div class="reform-text">
           <h2 class="section-title">リフォーム</h2>
-          <p class="body-text">小さな修繕から大掛かりなリフォームまで対応しています。<br>住まいの営繕もお受けしています。</p>
+          <p class="body-text">小さな修繕から大掛かりなリフォーム、増築まで対応しています。<br>住まいの営繕もお受けしています。</p>
           <ul class="service-list">
             <li class="service-row">
               <span class="service-row-name">水廻りリフォーム</span>
@@ -168,13 +204,15 @@
             </li>
             <li class="service-row">
               <span class="service-row-name">外装リフォーム</span>
+              <span class="service-row-sub">外壁塗装・屋根修理・雨漏り修理</span>
             </li>
             <li class="service-row">
-              <span class="service-row-name">増築</span>
+              <span class="service-row-name">エクステリア</span>
+              <span class="service-row-sub">カーポート・ウッドデッキ・門扉の取付け</span>
             </li>
           </ul>
         </div>
-        <img src="pic_top03_4.jpg" alt="水廻りリフォームの施工例" class="reform-photo">
+        <img src="pic_reform01.jpg" alt="リフォームしたキッチン" class="reform-photo">
       </div>
     </section>
 
@@ -238,11 +276,11 @@
         <p class="contact-lead">新築・リフォームのご相談はお電話またはLINEでお受けしています。施工中の現場の見学もお気軽にお声がけください。</p>
         <div class="contact-grid">
           <a href="https://line.me/R/ti/p/@151csezw" class="btn-line">
-            <span>LINEで予約・空き状況を確認する</span>
+            <span class="btn-main"><span class="line-badge">LINE</span>LINEで予約・空き状況を確認する</span>
             <small>（導入イメージ）</small>
           </a>
           <a href="tel:0467-77-0777" class="btn-tel">
-            <span>電話で問い合わせる（0467-77-0777）</span>
+            <span>電話で問い合わせる<span class="nw">（0467-77-0777）</span></span>
             <small>定休日 水曜日</small>
           </a>
         </div>
@@ -252,14 +290,15 @@
 
   <footer>
     <div class="container">
-      <p>最上工務店株式会社｜〒252-1127 神奈川県綾瀬市早川城山5-14-7</p>
-      <p style="margin-top: 8px;">※本ページはホームページ改善のご提案用に作成した試作デモです。本番公開時に店舗様ご提供の写真・正式なLINE公式アカウントへ差し替えます</p>
+      <p class="footer-name">最上工務店株式会社</p>
+      <p>〒252-1127 神奈川県綾瀬市早川城山5-14-7｜電話 0467-77-0777｜定休日 水曜日</p>
+      <p class="footer-note">※本ページはホームページ改善のご提案用に作成した試作デモです。本番公開時に店舗様ご提供の写真・正式なLINE公式アカウントへ差し替えます</p>
     </div>
   </footer>
 
   <div class="mobile-fixed-bar">
     <a href="tel:0467-77-0777" class="m-tel">電話する</a>
-    <a href="#contact" class="m-line">LINEで予約・相談</a>
+    <a href="#contact" class="m-line"><span class="line-badge">LINE</span>LINEで予約・相談</a>
   </div>
 
 </body>
