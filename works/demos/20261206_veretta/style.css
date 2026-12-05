@@ -1,0 +1,153 @@
+:root{
+  --paper:#F7F2EA;
+  --ink:#3B2F26;
+  --ink-soft:#5C4F43;
+  --accent:#9A5B33;
+  --line:#D8CDBD;
+  --dark:#2A211A;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans JP",sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  font-size:15px;
+  line-height:2;
+  letter-spacing:.04em;
+}
+img{display:block;max-width:100%}
+a{color:inherit}
+.nowrap{white-space:nowrap}
+.serif{font-family:"Shippori Mincho",serif}
+
+/* ---------- header ---------- */
+.site-header{
+  position:absolute;top:0;left:0;right:0;z-index:10;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:22px 40px;color:#FFF9F0;
+}
+.site-header .logo{font-family:"Shippori Mincho",serif;font-size:24px;letter-spacing:.14em}
+.site-header nav{display:flex;gap:30px;font-size:12px;letter-spacing:.18em}
+.site-header nav a{text-decoration:none}
+.site-header .tel{font-size:13px;letter-spacing:.1em;text-decoration:none;border-bottom:1px solid #FFF9F0;padding-bottom:2px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden;background:var(--dark)}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .shade{position:absolute;inset:0;background:rgba(30,22,16,.38)}
+.hero-inner{position:relative;width:100%;padding:0 40px 56px;color:#FFF9F0}
+.hero .shop-en{
+  font-family:"Shippori Mincho",serif;
+  font-size:clamp(64px,13vw,168px);
+  line-height:1;letter-spacing:.06em;font-weight:600;
+}
+.hero .shop-sub{margin-top:22px;font-size:15px;letter-spacing:.22em}
+.hero .shop-meta{margin-top:10px;font-size:13px;letter-spacing:.14em;color:#EDE3D3}
+.hero .cta-row{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  display:inline-block;text-decoration:none;font-size:14px;letter-spacing:.12em;
+  padding:14px 34px;border:1px solid #FFF9F0;color:#FFF9F0;
+}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:#FFF9F0}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1080px;margin:0 auto;padding:0 40px}
+section{padding:104px 0 0}
+.chapter{display:flex;gap:44px}
+.chapter-no{
+  font-family:"Shippori Mincho",serif;font-size:72px;line-height:1;
+  color:var(--accent);min-width:96px;font-weight:600;
+}
+.chapter-body{flex:1;min-width:0}
+.chapter-label{font-family:"Shippori Mincho",serif;font-size:12px;letter-spacing:.34em;color:var(--ink-soft)}
+h2{font-family:"Shippori Mincho",serif;font-size:30px;font-weight:600;letter-spacing:.08em;margin:10px 0 28px;line-height:1.5}
+p.lead{max-width:640px;color:var(--ink-soft)}
+
+/* ---------- concept ---------- */
+.concept-photo{margin:44px 0 0 auto;width:min(620px,88%)}
+.concept-photo img{width:100%;height:auto}
+
+/* ---------- policy ---------- */
+.policy-list{border-top:1px solid var(--line)}
+.policy-item{
+  display:flex;gap:36px;padding:30px 4px;border-bottom:1px solid var(--line);align-items:baseline;
+}
+.policy-item .en{font-family:"Shippori Mincho",serif;font-size:19px;letter-spacing:.14em;min-width:150px}
+.policy-item p{color:var(--ink-soft)}
+
+/* ---------- restoration ---------- */
+.restore{display:flex;gap:48px;align-items:center;flex-wrap:wrap}
+.restore .big{
+  font-family:"Shippori Mincho",serif;font-size:110px;line-height:1;color:var(--ink);font-weight:600;
+}
+.restore .big small{font-size:34px}
+.restore-text{flex:1;min-width:280px;color:var(--ink-soft)}
+.restore-text strong{color:var(--ink);font-weight:700}
+
+/* ---------- menu ---------- */
+.menu-block{margin-bottom:52px}
+.menu-block h3{
+  font-family:"Shippori Mincho",serif;font-size:20px;letter-spacing:.16em;font-weight:600;
+  padding-bottom:12px;border-bottom:2px solid var(--ink);margin-bottom:6px;
+}
+.menu-row{
+  display:flex;justify-content:space-between;gap:24px;
+  padding:13px 4px;border-bottom:1px solid var(--line);
+}
+.menu-row .price{font-family:"Shippori Mincho",serif;letter-spacing:.06em;white-space:nowrap}
+.menu-note{font-size:12px;color:var(--ink-soft);margin-top:10px}
+
+/* ---------- style ---------- */
+.style-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:18px;align-items:start}
+.style-grid img{width:100%;height:auto}
+.style-grid .tall{grid-row:span 2;height:100%;object-fit:cover}
+.staff-photo{margin-top:18px}
+.staff-photo img{width:100%;height:auto}
+.products-row{display:flex;gap:36px;margin-top:56px;align-items:center;flex-wrap:wrap}
+.products-row img{width:220px;height:220px;object-fit:cover}
+.products-row p{flex:1;min-width:260px;color:var(--ink-soft)}
+
+/* ---------- salon info ---------- */
+.salon-table{width:100%;border-collapse:collapse}
+.salon-table th,.salon-table td{
+  text-align:left;padding:18px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-weight:400;
+}
+.salon-table th{font-family:"Shippori Mincho",serif;font-size:17px;letter-spacing:.08em;white-space:nowrap}
+.salon-table td{color:var(--ink-soft);font-size:14px}
+.salon-table td.telno{color:var(--ink);white-space:nowrap}
+
+/* ---------- line / reserve ---------- */
+.line-band{
+  margin-top:104px;background:var(--dark);color:#F3EAD9;
+  padding:72px 40px;
+}
+.line-band .inner{max-width:1080px;margin:0 auto;display:flex;gap:48px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.line-band h2{color:#FFF9F0;margin:8px 0 16px}
+.line-band p{color:#D9CBB4;max-width:560px}
+.line-band .chapter-label{color:#C9B896}
+.btn.light{border-color:#FFF9F0;color:#FFF9F0}
+
+/* ---------- footer ---------- */
+footer{padding:56px 40px 44px;text-align:center;color:var(--ink-soft);font-size:12px;letter-spacing:.14em}
+footer .flogo{font-family:"Shippori Mincho",serif;font-size:22px;color:var(--ink);letter-spacing:.14em;margin-bottom:12px}
+
+@media (max-width:834px){
+  .site-header{padding:18px 22px}
+  .site-header nav{display:none}
+  .hero-inner{padding:0 22px 44px}
+  .wrap{padding:0 22px}
+  section{padding-top:76px}
+  .chapter{gap:22px}
+  .chapter-no{font-size:46px;min-width:60px}
+  h2{font-size:25px}
+  .policy-item{flex-direction:column;gap:6px;padding:24px 2px}
+  .restore .big{font-size:84px}
+  .style-grid{grid-template-columns:1fr 1fr}
+  .salon-table th,.salon-table td{display:block;border-bottom:none;padding:4px 2px}
+  .salon-table tr{display:block;border-bottom:1px solid var(--line);padding:16px 0}
+  .line-band{padding:56px 22px}
+}
+
+.menu-row span:first-child{white-space:nowrap}
+.salon-table .nb{white-space:nowrap}
