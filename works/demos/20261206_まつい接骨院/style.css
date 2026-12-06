@@ -1,0 +1,142 @@
+:root{
+  --bg:#f5f9fb;
+  --paper:#ffffff;
+  --navy:#23344e;
+  --navy-deep:#142b45;
+  --cyan:#0b8fb4;
+  --cyan-bright:#2bb3d8;
+  --ink:#22303e;
+  --line:#d7e2e9;
+  --pale:#e9f2f7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",sans-serif;font-size:16px;line-height:1.9;letter-spacing:.02em}
+img{display:block;max-width:100%}
+.n{white-space:nowrap}
+a{color:inherit}
+h1,h2,h3,.site-name,.tb-num,.director-name,.access-tel{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif}
+
+.site-header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:10}
+.header-inner{max-width:1120px;margin:0 auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+.site-name{font-size:21px;font-weight:900;color:var(--navy)}
+.header-tel{font-size:17px;font-weight:700;text-decoration:none;color:var(--navy);border-bottom:2px solid var(--cyan)}
+
+.hero{max-width:1120px;margin:0 auto;padding:28px 24px 0}
+.hero-photo img{width:100%;height:520px;object-fit:cover;object-position:center 40%}
+.hero-body{padding:30px 0 10px}
+.hero-body h1{font-size:50px;font-weight:900;line-height:1.3;color:var(--navy)}
+.hero-place{margin-top:16px;font-size:16px;font-weight:700;color:var(--cyan)}
+.hero-text{margin-top:10px;font-size:17px}
+
+.timeband{background:var(--navy);color:#fff;margin-top:56px}
+.timeband-inner{max-width:1120px;margin:0 auto;padding:56px 24px 48px}
+.timeband-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.timeband-head h2{font-size:30px;font-weight:900}
+.timeband-big{display:flex;align-items:baseline;gap:14px}
+.tb-label{font-size:16px;font-weight:700;white-space:nowrap}
+.tb-num{font-size:110px;font-weight:900;line-height:1;color:var(--cyan-bright)}
+.axis{margin-top:36px}
+.axis-row{display:grid;grid-template-columns:52px 1fr 150px;gap:16px;align-items:center;margin-top:14px}
+.axis-name{font-weight:700;font-size:15px}
+.axis-track{position:relative;height:22px;background:rgba(255,255,255,.14)}
+.axis-bar{position:absolute;top:0;height:22px;background:var(--cyan-bright)}
+.bar-am{left:8.3%;width:20.8%}
+.bar-pm{left:45.8%;width:54.2%;background:#fff}
+.axis-time{font-weight:700;font-size:16px;text-align:right}
+.axis-scale{position:relative;height:20px;margin:6px 182px 0 68px;font-size:12px;color:rgba(255,255,255,.65)}
+.axis-scale span{position:absolute;transform:translateX(-50%)}
+.axis-scale span:nth-child(1){left:0}
+.axis-scale span:nth-child(2){left:25%}
+.axis-scale span:nth-child(3){left:50%}
+.axis-scale span:nth-child(4){left:75%}
+.axis-scale span:nth-child(5){left:100%}
+.timeband-note{margin-top:18px;font-size:15px;color:rgba(255,255,255,.92)}
+
+.section{max-width:1120px;margin:0 auto;padding:76px 24px 8px}
+.section h2{font-size:32px;font-weight:900;line-height:1.45;color:var(--navy);padding-bottom:16px;border-bottom:2px solid var(--navy);margin-bottom:32px}
+.section-inner{max-width:1072px;margin:0 auto}
+.section-pale{background:var(--pale);max-width:none;margin-top:76px;padding-bottom:64px}
+.section-pale h2{border-bottom-color:var(--cyan)}
+
+.unit{display:grid;gap:40px;align-items:start;margin-bottom:56px}
+.unit-wide{grid-template-columns:1.25fr 1fr}
+.unit-split{grid-template-columns:1fr 1.25fr}
+.unit-photo img{width:100%;height:320px;object-fit:cover}
+.unit-split .unit-photo img{height:280px}
+.unit-text h3{font-size:23px;font-weight:900;line-height:1.5;color:var(--navy);margin-bottom:14px}
+.unit-text p{margin-bottom:10px}
+
+.band-photo{max-width:1120px;margin:48px auto 0;padding:0 24px}
+.band-photo img{width:100%;height:380px;object-fit:cover;object-position:center 35%}
+
+.kids-wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:start}
+.kids-photos{display:grid;gap:20px}
+.kids-photos img{width:100%;height:250px;object-fit:cover}
+.kids-text p{margin-bottom:12px}
+.ruled-list{list-style:none;margin-top:18px}
+.ruled-list li{padding:13px 4px;border-bottom:1px solid var(--line);font-size:16.5px}
+.section-pale .ruled-list li{border-bottom-color:#c8d9e2}
+.note{font-size:14px;margin-top:12px}
+.accident{display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:center;margin-top:48px;background:var(--paper);padding:24px}
+.accident-photo img{width:100%;height:180px;object-fit:cover}
+.accident-text h3{font-size:21px;font-weight:900;color:var(--navy);margin-bottom:8px}
+
+.price-head{font-size:21px;font-weight:900;color:var(--navy);margin:30px 0 14px}
+.price-table{width:100%;border-collapse:collapse;background:var(--paper)}
+.price-table th,.price-table td{border-bottom:1px solid var(--line);padding:13px 16px;text-align:left;font-size:16px}
+.price-table th{font-weight:700;width:46%;color:var(--navy);word-break:keep-all}
+.price-table td{font-weight:700}
+.price-desc{margin-top:14px}
+
+.section-line{background:var(--navy-deep);max-width:none;margin-top:76px;padding-bottom:72px;color:#eaf3f8}
+.section-line h2{color:#fff;border-bottom-color:var(--cyan-bright)}
+.line-lead{font-size:17px;max-width:760px}
+.line-wrap{display:grid;grid-template-columns:340px 1fr;gap:48px;margin-top:40px;align-items:start}
+.phone{background:#0d1c2e;border:1px solid rgba(255,255,255,.25);border-radius:28px;padding:14px;max-width:340px}
+.phone-head{background:var(--navy);color:#fff;text-align:center;font-weight:700;font-size:15px;padding:10px 0;border-radius:14px 14px 0 0}
+.phone-chat{background:#8fa9bd;padding:16px 12px;display:grid;gap:10px}
+.bubble{background:#fff;color:var(--ink);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.7;max-width:88%}
+.richmenu{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#0d1c2e;padding-top:6px}
+.rm-tile{background:var(--navy);color:#fff;border-radius:10px;padding:14px 4px 10px;display:grid;justify-items:center;gap:6px;font-size:12px;font-weight:700;text-align:center}
+.rm-tile.rm-main{background:var(--cyan)}
+.line-text h3{font-size:22px;font-weight:900;color:#fff;margin-bottom:14px}
+.notice-list{list-style:none;margin-bottom:20px}
+.notice-list li{padding:13px 4px;border-bottom:1px solid rgba(255,255,255,.25);font-size:16.5px}
+.line-text p{margin-bottom:12px}
+
+.director-wrap{display:grid;grid-template-columns:380px 1fr;gap:40px;align-items:start}
+.director-photo img{width:100%;height:420px;object-fit:cover;object-position:center 25%}
+.director-name{font-size:24px;font-weight:900;color:var(--navy);margin-bottom:14px}
+.director-text p{margin-bottom:10px}
+
+.access-wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:start}
+.access-addr{font-size:19px;font-weight:700;color:var(--navy);margin-bottom:14px}
+.access-info p{margin-bottom:12px}
+.access-tel{display:inline-block;margin-top:10px;font-size:38px;font-weight:900;color:var(--navy);text-decoration:none;border-bottom:3px solid var(--cyan)}
+.hours-table{width:100%;border-collapse:collapse;background:var(--paper)}
+.hours-table th,.hours-table td{border-bottom:1px solid var(--line);padding:12px 6px;text-align:center;font-size:15px}
+.hours-table th:first-child{text-align:left;padding-left:14px;color:var(--navy)}
+.hours-table td{color:var(--cyan);font-weight:700}
+
+.site-footer{margin-top:76px;background:var(--navy);color:#fff;padding:36px 24px;text-align:center;font-size:15px}
+.site-footer p:first-child{font-weight:900;font-size:18px;margin-bottom:6px}
+
+@media (max-width:900px){
+  .unit-wide,.unit-split,.kids-wrap,.line-wrap,.director-wrap,.access-wrap{grid-template-columns:1fr}
+  .tb-num{font-size:62px}
+  .tb-label{font-size:13px}
+  .timeband-big{gap:8px}
+  .price-table th,.price-table td{padding:11px 10px;font-size:14.5px}
+  .hero-body h1{font-size:36px}
+  .hero-photo img{height:340px}
+  .unit-photo img,.unit-split .unit-photo img{height:250px}
+  .director-photo img{height:320px}
+  .accident{grid-template-columns:1fr}
+  .phone{margin:0 auto}
+  .axis-row{grid-template-columns:40px 1fr 118px;gap:10px}
+  .axis-time{font-size:14px}
+  .axis-scale{margin-right:128px;margin-left:50px}
+  .section{padding-top:56px}
+  .access-tel{font-size:30px}
+}
