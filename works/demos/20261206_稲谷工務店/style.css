@@ -1,0 +1,63 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:#33291f;background:#fff;line-height:1.9;font-size:16px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.nw{white-space:nowrap}
+img{max-width:100%;display:block}
+header{position:sticky;top:0;background:#fff;border-bottom:3px solid #d9a400;z-index:10}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px;gap:16px}
+.logo{font-weight:700;font-size:20px;letter-spacing:.08em}
+.header-nav{display:flex;gap:24px}
+.header-nav a{color:#33291f;text-decoration:none;font-size:14px}
+.header-tel{font-weight:700;color:#8a6b4f;text-decoration:none;font-size:18px}
+.hero{position:relative;background:#33291f}
+.hero-img{width:100%;height:560px;object-fit:cover;opacity:.92}
+.hero-copy{position:absolute;left:0;right:0;bottom:0;padding-bottom:40px;color:#fff}
+.hero-copy h1{font-size:44px;line-height:1.4;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.hero-sub{margin-top:16px;font-size:16px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.section{padding:80px 0}
+.section h2,.band h2{font-size:30px;line-height:1.5;margin-bottom:24px}
+.lead{max-width:760px}
+.rows{margin-top:40px;border-top:1px solid #ddd2c2}
+.row{display:flex;gap:32px;padding:24px 0;border-bottom:1px solid #ddd2c2}
+.row h3{flex:0 0 220px;font-size:19px;color:#8a6b4f}
+.band{background:#f7f3ec;padding:80px 0}
+.band-photos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.band-photos img{height:240px;width:100%;object-fit:cover}
+.band-text{margin-top:28px;max-width:760px}
+.line-section{background:#33291f;color:#f7f3ec;padding:80px 0}
+.line-grid{display:grid;grid-template-columns:1fr 340px;gap:48px;align-items:start}
+.line-section h2{font-size:30px;line-height:1.5;margin-bottom:24px}
+.line-examples{margin-top:32px;border-left:4px solid #d9a400;padding-left:20px}
+.line-examples p{margin-bottom:12px}
+.line-example-title{font-weight:700;color:#d9a400}
+.line-note{margin-top:24px;font-size:13px}
+.phone{background:#fff;color:#33291f;padding:20px}
+.phone-head{font-weight:700;text-align:center;padding-bottom:12px;border-bottom:1px solid #ddd2c2}
+.richmenu{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:16px}
+.richmenu a{background:#8a6b4f;color:#fff;text-decoration:none;text-align:center;padding:18px 4px;font-size:13px;line-height:1.5}
+.richmenu a:nth-child(2){background:#d9a400;color:#33291f}
+.phone-msg{margin-top:16px;background:#f7f3ec;padding:14px;font-size:14px}
+.company-table{width:100%;border-collapse:collapse}
+.company-table th,.company-table td{border-bottom:1px solid #ddd2c2;padding:14px 8px;text-align:left;vertical-align:top}
+.company-table th{width:180px;color:#8a6b4f;font-weight:700}
+.contact{background:#d9a400;padding:72px 0;text-align:center}
+.contact h2{font-size:30px;margin-bottom:16px}
+.contact-tel{font-size:36px;font-weight:700;margin:16px 0 4px}
+.contact-tel a{color:#33291f;text-decoration:none}
+.contact-form{color:#33291f;font-weight:700}
+footer{background:#33291f;color:#f7f3ec;padding:36px 0;font-size:14px}
+@media(max-width:768px){
+ .header-nav{display:none}
+ .hero-img{height:420px}
+ .hero-copy h1{font-size:32px}
+ .section,.band,.line-section{padding:52px 0}
+ .section h2,.band h2,.line-section h2,.contact h2{font-size:24px}
+ .row{flex-direction:column;gap:4px}
+ .row h3{flex:none}
+ .band-photos{grid-template-columns:1fr}
+ .band-photos img{height:220px}
+ .line-grid{grid-template-columns:1fr}
+ .company-table th{width:110px}
+ .contact-tel{font-size:28px}
+ .wrap{padding:0 20px}
+}
