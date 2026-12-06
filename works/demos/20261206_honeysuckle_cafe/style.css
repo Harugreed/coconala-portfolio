@@ -1,0 +1,243 @@
+:root{
+  --bg:#F7F2E7;
+  --bg-soft:#EFE6D2;
+  --ink:#2A1B12;
+  --main:#592D19;
+  --main-deep:#401D0B;
+  --accent:#3E4A53;
+  --line:#D8CBB4;
+  --white:#FFFDF8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,"Noto Sans JP",sans-serif;
+  font-size:16px;
+  line-height:2;
+  letter-spacing:.02em;
+}
+img{display:block;max-width:100%}
+figure{margin:0}
+.n{white-space:nowrap}
+h1,h2,h3{font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700}
+.latin{font-family:"Cormorant Garamond",serif}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:20;
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:1180px;margin:0 auto;padding:12px 24px;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+}
+.site-name{font-family:"Shippori Mincho",serif;font-size:17px;display:flex;gap:12px;align-items:baseline}
+.site-name .latin{font-size:22px;color:var(--main);letter-spacing:.06em}
+.header-tel{
+  color:var(--main);text-decoration:none;font-weight:700;letter-spacing:.08em;font-size:16px;
+  white-space:nowrap;
+}
+
+/* hero */
+.hero{position:relative;background:var(--main-deep);color:var(--white)}
+.hero-photo img{width:100%;height:min(78vh,720px);object-fit:cover;opacity:.92}
+.hero-title{
+  position:absolute;top:48px;right:40px;
+  writing-mode:vertical-rl;
+  font-size:44px;letter-spacing:.22em;line-height:1.5;
+  color:var(--white);
+  text-shadow:0 1px 10px rgba(0,0,0,.45);
+  animation:heroIn 1.4s ease-out both;
+}
+@keyframes heroIn{from{opacity:0}to{opacity:1}}
+.hero-body{
+  position:absolute;left:48px;bottom:120px;max-width:560px;
+  text-shadow:0 1px 8px rgba(0,0,0,.5);
+  animation:heroIn 1.4s ease-out both;
+}
+.hero-latin{font-family:"Cormorant Garamond",serif;font-size:21px;letter-spacing:.28em;margin-bottom:14px}
+.hero-lead{font-family:"Shippori Mincho",serif;font-size:24px;line-height:2;font-weight:700}
+.hero-place{margin-top:16px;font-size:15px}
+.hero-place .n{margin-right:18px}
+.hero-hours{
+  position:absolute;left:0;right:0;bottom:0;
+  background:var(--main);
+  display:flex;align-items:center;gap:36px;
+  padding:14px 48px;flex-wrap:wrap;
+}
+.hero-hours-row{display:flex;gap:12px;align-items:baseline}
+.hero-hours-row .n{font-family:"Shippori Mincho",serif}
+.hero-hours-time{font-size:19px;font-weight:700;letter-spacing:.06em}
+.hero-hours-note{font-size:13px;opacity:.85}
+.hero-hours-note .n{margin-right:14px}
+
+/* sections */
+.section{max-width:1180px;margin:0 auto;padding:110px 24px 30px}
+.section h2{
+  font-size:32px;letter-spacing:.14em;color:var(--main);
+  border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:44px;
+}
+.section-lead{font-size:17px;margin-bottom:56px}
+
+/* tea */
+.tea-list{list-style:none}
+.tea-item{
+  display:flex;gap:48px;align-items:flex-start;
+  padding:44px 0;border-bottom:1px solid var(--line);
+}
+.tea-item:first-child{padding-top:6px}
+.tea-num{
+  font-family:"Cormorant Garamond",serif;
+  font-size:104px;line-height:.9;color:var(--main);
+  min-width:150px;
+}
+.tea-text h3{font-size:25px;letter-spacing:.06em;margin-bottom:14px;color:var(--ink)}
+.tea-text p{max-width:640px}
+.tea-note{margin-top:26px;font-size:13px;color:var(--accent)}
+.tea-note .n{margin-right:14px}
+
+/* about */
+.about-main{display:flex;gap:56px;align-items:flex-start}
+.about-text{flex:1 1 46%}
+.about-text p{margin-bottom:28px}
+.about-photo-main{flex:1 1 54%}
+.about-photo-main img{width:100%;height:460px;object-fit:cover}
+.about-photo-sub{width:300px;margin:-70px 0 0 60px;position:relative}
+.about-photo-sub img{width:100%;height:400px;object-fit:cover;border:6px solid var(--bg)}
+
+/* menu */
+.menu-row{display:flex;gap:56px;align-items:flex-start;margin-bottom:96px}
+.menu-row.reverse{flex-direction:row-reverse}
+.menu-photo{flex:1 1 52%}
+.menu-photo img{width:100%;height:430px;object-fit:cover}
+.menu-photo.wide img{height:380px}
+.menu-text{flex:1 1 48%;padding-top:10px}
+.menu-text h3{
+  font-size:26px;letter-spacing:.12em;color:var(--main);margin-bottom:20px;
+}
+.menu-photo-sub{margin-top:30px;width:72%}
+.menu-photo-sub img{width:100%;height:230px;object-fit:cover}
+
+/* scenery */
+.scenery-wide img{width:100%;height:480px;object-fit:cover}
+.scenery-pair{display:flex;gap:24px;margin-top:24px}
+.scenery-pair figure{flex:1}
+.scenery-pair img{width:100%;height:300px;object-fit:cover}
+.scenery-text{margin-top:34px}
+
+/* LINE */
+.line{background:var(--main-deep);color:var(--white);max-width:none;margin-top:110px}
+.line-inner{max-width:1180px;margin:0 auto;padding:100px 24px;display:flex;gap:64px;align-items:flex-start}
+.line .line-text{flex:1 1 55%}
+.line h2{color:var(--white);border-bottom:1px solid rgba(247,242,231,.3);font-size:30px}
+.line-text>p{margin-bottom:30px}
+.line-points{list-style:none;margin-bottom:40px}
+.line-points li{
+  padding:14px 0 14px 22px;border-bottom:1px solid rgba(247,242,231,.18);
+  position:relative;
+}
+.line-points li::before{
+  content:"";position:absolute;left:0;top:28px;width:9px;height:9px;background:var(--bg-soft);
+}
+.line-sample{background:var(--main);padding:26px 28px}
+.line-sample-title{font-family:"Shippori Mincho",serif;letter-spacing:.12em;margin-bottom:10px;color:var(--bg-soft)}
+.line-phone{flex:0 0 320px}
+.phone-frame{
+  background:var(--white);color:var(--ink);
+  border:3px solid var(--ink);border-radius:14px;
+  overflow:hidden;
+}
+.phone-header{
+  background:var(--main);color:var(--white);text-align:center;
+  font-family:"Shippori Mincho",serif;padding:12px 8px;font-size:15px;letter-spacing:.06em;
+}
+.phone-header .n{margin:0 4px}
+.phone-chat{padding:20px 16px 6px;background:#E9E2D2;min-height:110px}
+.phone-bubble{
+  background:var(--white);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.8;
+  max-width:85%;
+}
+.richmenu{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#E9E2D2;padding:3px}
+.rich{
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  min-height:86px;padding:10px 4px;font-size:13.5px;font-weight:700;line-height:1.6;
+  text-decoration:none;color:var(--white);font-family:"Shippori Mincho",serif;letter-spacing:.04em;
+}
+.rich-a{background:var(--main)}
+.rich-b{background:var(--accent)}
+.rich-c{background:#77340C}
+.rich-d{background:#8F6C4C}
+.rich-e{background:var(--main-deep)}
+.rich-f{background:#5B6B74}
+.phone-note{text-align:center;font-size:12px;color:var(--accent);padding:10px;background:#E9E2D2}
+
+/* info */
+.info-list{border-top:1px solid var(--line)}
+.info-row{display:flex;gap:40px;padding:30px 0;border-bottom:1px solid var(--line)}
+.info-row dt{
+  flex:0 0 130px;font-family:"Shippori Mincho",serif;font-weight:700;
+  color:var(--main);letter-spacing:.1em;font-size:17px;
+}
+.info-row dd{flex:1}
+
+/* footer */
+.site-footer{
+  margin-top:120px;background:var(--main-deep);color:var(--white);
+  text-align:center;padding:64px 24px 48px;
+}
+.footer-name{font-family:"Shippori Mincho",serif;font-size:20px;display:flex;justify-content:center;gap:14px;align-items:baseline;flex-wrap:wrap}
+.footer-name .latin{font-size:27px;letter-spacing:.08em}
+.footer-address{margin-top:14px;font-size:14px}
+.footer-address .n{margin:0 10px}
+.footer-note{margin-top:26px;font-size:12px;opacity:.65}
+
+/* tablet */
+@media (max-width:900px){
+  .hero-title{font-size:34px;right:22px;top:30px}
+  .hero-body{left:24px;right:24px;bottom:150px}
+  .hero-lead{font-size:20px}
+  .hero-hours{gap:18px;padding:14px 24px}
+  .tea-item{gap:28px}
+  .tea-num{font-size:76px;min-width:104px}
+  .about-main{flex-direction:column}
+  .about-photo-sub{margin:26px 0 0 0;width:250px}
+  .menu-row,.menu-row.reverse{flex-direction:column;gap:28px}
+  .menu-photo-sub{width:100%}
+  .line-inner{flex-direction:column}
+  .line-phone{flex:none;width:320px;max-width:100%;margin:0 auto}
+}
+
+/* smartphone */
+@media (max-width:560px){
+  body{font-size:15px}
+  .header-inner{padding:10px 16px}
+  .site-name{font-size:12px;gap:8px}
+  .site-name .latin{font-size:15px}
+  .header-tel{font-size:13px}
+  .hero-photo img{height:64vh}
+  .hero-title{font-size:25px;letter-spacing:.16em;top:24px;right:16px}
+  .hero-body{bottom:168px;padding-right:96px}
+  .hero-latin{font-size:15px;letter-spacing:.18em}
+  .hero-lead{font-size:17.5px;line-height:1.95}
+  .hero-hours{gap:10px 20px;padding:12px 16px}
+  .hero-hours-time{font-size:16.5px}
+  .section{padding:76px 18px 10px}
+  .section h2{font-size:26px;margin-bottom:32px}
+  .tea-item{flex-direction:column;gap:6px;padding:34px 0}
+  .tea-num{font-size:64px}
+  .tea-text h3{font-size:21px}
+  .about-photo-main img{height:300px}
+  .about-photo-sub{width:200px}
+  .about-photo-sub img{height:270px}
+  .menu-photo img{height:280px}
+  .menu-photo-sub img{height:200px}
+  .scenery-wide img{height:280px}
+  .scenery-pair{flex-direction:column}
+  .scenery-pair img{height:220px}
+  .line-inner{padding:70px 18px}
+  .info-row{flex-direction:column;gap:8px;padding:24px 0}
+  .info-row dt{flex:none}
+}
