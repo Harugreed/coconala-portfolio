@@ -1,0 +1,86 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--base:#FFFFFF;--paper:#F2EFE7;--ink:#2E2C28;--green:#35704A;--olive:#454138;--line:#D8D2C4;--rm-pale:#E7EFE9}
+body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",YuGothic,"Noto Sans JP",sans-serif;color:var(--ink);background:var(--base);font-size:16px;line-height:1.9}
+img{display:block;max-width:100%}
+.n{white-space:nowrap}
+a{color:var(--green)}
+.site-header{border-bottom:1px solid var(--line)}
+.header-inner{max-width:1040px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.site-name{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:18px;font-weight:700}
+.header-tel{font-size:17px;font-weight:700;text-decoration:none}
+.hero-photo{max-width:1040px;margin:0 auto;padding:32px 24px 0}
+.hero-photo img{width:100%;height:auto}
+.hero-body{max-width:1040px;margin:0 auto;padding:48px 24px 56px}
+h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:36px;line-height:1.5;font-weight:700}
+.hero-facts{margin-top:24px;font-size:17px}
+.hero-hours{margin-top:32px;border-top:1px solid var(--line);max-width:520px}
+.hero-hour-row{display:flex;gap:24px;padding:8px 0;border-bottom:1px solid var(--line)}
+.hero-hour-row dt{width:96px;font-weight:700}
+.hero-tel{margin-top:32px;font-size:30px;font-weight:700}
+.hero-tel a{text-decoration:none}
+.symptoms{max-width:1040px;margin:0 auto;padding:0 24px 64px}
+.symptoms h2,.section h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:26px;line-height:1.5;margin-bottom:24px}
+.symptom-list{display:flex;flex-wrap:wrap;gap:8px 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin-bottom:24px;font-weight:700;color:var(--green)}
+.section{max-width:1040px;margin:0 auto;padding:64px 24px}
+.section-paper{background:var(--paper);max-width:none}
+.section-paper>*{max-width:1040px;margin-left:auto;margin-right:auto}
+.lead{font-size:17px;margin-bottom:40px}
+.flow-block{display:flex;gap:40px;align-items:flex-start;padding:32px 0;border-top:1px solid var(--line)}
+.flow-reverse{flex-direction:row-reverse}
+.flow-text{flex:1}
+.flow-text h3{font-size:19px;margin-bottom:16px}
+.flow-photo{flex:1}
+.flow-photo img{width:100%;height:260px;object-fit:cover}
+.price-table{width:100%;border-collapse:collapse;margin-bottom:24px;background:var(--base)}
+.price-table th,.price-table td{border:1px solid var(--line);padding:16px;text-align:left}
+.price-table th{width:40%}
+.price-big{font-size:28px;font-weight:700;color:var(--green)}
+.note-line{margin-top:16px;font-size:14px}
+.line-section{background:var(--olive);color:#FFFFFF;padding:80px 24px}
+.line-inner{max-width:1040px;margin:0 auto;display:flex;gap:56px;align-items:flex-start}
+.line-text{flex:1}
+.line-text h2{font-size:26px;line-height:1.5;margin-bottom:24px}
+.line-text p{margin-bottom:24px}
+.line-examples{list-style:none;border-top:1px solid #6E695C;margin-bottom:24px}
+.line-examples li{padding:16px 0;border-bottom:1px solid #6E695C}
+.line-examples .n{font-weight:700;font-size:17px}
+.phone{width:320px;flex-shrink:0;background:#FFFFFF;color:var(--ink);border-radius:12px;padding:20px 16px}
+.phone-head{font-weight:700;text-align:center;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
+.phone-msg{background:var(--rm-pale);padding:12px;margin-bottom:12px;font-size:14px;line-height:1.7}
+.richmenu{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:16px}
+.rm-tile{background:var(--green);color:#FFFFFF;text-align:center;padding:20px 8px;font-weight:700;font-size:15px}
+.rm-tile:nth-child(even){background:var(--olive)}
+.rm-main{font-size:17px}
+.phone-foot{margin-top:12px;font-size:13px;text-align:center;color:#6B675C}
+.staff-block{display:flex;gap:40px}
+.staff-text{flex:1;border-top:1px solid var(--line);padding-top:24px}
+.staff-text h3{font-size:19px;margin-bottom:16px}
+.staff-photo{margin-top:40px}
+.staff-photo img{width:100%;height:300px;object-fit:cover}
+.access-wrap{display:flex;gap:40px;align-items:flex-start}
+.info-table{flex:1;border-collapse:collapse;background:var(--base)}
+.info-table th,.info-table td{border:1px solid var(--line);padding:12px 16px;text-align:left}
+.info-table th{width:30%}
+.access-photo{flex:1}
+.access-photo img{width:100%;height:300px;object-fit:cover}
+.route-list{margin-top:32px;padding-left:24px;max-width:1040px}
+.route-list li{padding:8px 0}
+.contact-tel{font-size:30px;font-weight:700;margin:24px 0}
+.contact-tel a{text-decoration:none}
+.site-footer{background:var(--olive);color:#FFFFFF;padding:48px 24px;text-align:center}
+.footer-name{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:19px;font-weight:700;margin-bottom:16px}
+.footer-note{margin-top:16px;font-size:13px}
+@media (max-width:768px){
+  h1{font-size:27px}
+  .hero-photo{padding:20px 20px 0}
+  .hero-body{padding:32px 20px 40px}
+  .price-table th{white-space:nowrap;font-size:14px}
+  .price-table td{font-size:14px}
+  .section{padding:48px 20px}
+  .symptoms{padding:0 20px 48px}
+  .flow-block,.flow-reverse,.staff-block,.access-wrap,.line-inner{flex-direction:column}
+  .flow-photo img{height:200px}
+  .phone{width:100%;max-width:340px;margin:0 auto}
+  .hero-tel,.contact-tel{font-size:25px}
+  .line-section{padding:56px 20px}
+}
