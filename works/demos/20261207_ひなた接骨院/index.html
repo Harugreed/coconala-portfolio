@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>ひなた接骨院｜宮城県名取市の接骨院</title>
+<meta name="description" content="宮城県名取市上余田のひなた接骨院。肩の痛み・腰痛・捻挫・打撲・骨折・脱臼のご相談を承っています。各種保険・交通事故対応、駐車場4台、キッズルーム完備。">
+<style>
+:root{
+--bg-base:#FFFDF6;
+--bg-band:#FFF3C4;
+--bg-sub:#FFF9E3;
+--text-main:#2E3138;
+--text-muted:#5A5E66;
+--brand-main:#2F6B2E;
+--brand-deep:#24551F;
+--brand-accent:#D95F06;
+--brand-accent-text:#B34E05;
+--line-green:#06C755;
+--border-line:#E7DFC8;
+--font-body:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background-color:var(--bg-base);color:var(--text-main);font-family:var(--font-body);font-size:17px;line-height:1.9;letter-spacing:.02em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+.nowrap{white-space:nowrap}
+.container{width:100%;max-width:1080px;margin:0 auto;padding:0 24px}
+header{border-bottom:3px solid var(--brand-accent);padding:12px 0;background:var(--bg-base);position:sticky;top:0;z-index:100}
+.header-inner{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.header-logo img{height:40px;width:auto}
+.header-actions{display:flex;gap:8px;align-items:center}
+.btn-tel-head{display:inline-flex;align-items:center;gap:6px;background-color:var(--brand-main);color:#FFFFFF;padding:10px 16px;font-size:15px;font-weight:600;border-radius:4px;white-space:nowrap;}
+.btn-line-head{display:inline-flex;align-items:center;gap:6px;background-color:var(--line-green);color:#FFFFFF;padding:10px 16px;font-size:15px;font-weight:600;border-radius:4px;white-space:nowrap;}
+.hero{background-color:var(--bg-band);padding:32px 0 48px}
+.hero-grid{display:grid;grid-template-columns:1.05fr.95fr;gap:32px;align-items:start}
+.hero-photo{width:100%;height:100%;min-height:420px;object-fit:cover;border-radius:4px;}
+.hero-logo{background:#FFFFFF;border:1px solid var(--border-line);border-radius:4px;padding:16px 20px;margin-bottom:20px}
+.hero-logo img{max-height:120px;width:auto;margin:0 auto}
+.hero-name{font-size:34px;font-weight:600;line-height:1.4;margin-bottom:8px}
+.hero-place{font-size:16px;color:var(--text-muted);margin-bottom:16px}
+.hero-lead{font-size:17px;margin-bottom:20px}
+.hours-box{background:#FFFFFF;border:1px solid var(--border-line);border-radius:4px;padding:16px 20px;margin-bottom:16px}
+.hours-box h2{font-size:17px;font-weight:600;color:var(--brand-deep);margin-bottom:8px}
+.hours-table{width:100%;border-collapse:collapse;font-size:15px}
+.hours-table th,.hours-table td{padding:6px 4px;border-bottom:1px solid var(--border-line);text-align:center}
+.hours-table th{background-color:var(--brand-main);color:#FFFFFF;font-weight:600}
+.hours-table td.time{text-align:left;font-weight:600;white-space:nowrap}
+.hours-note{font-size:14px;color:var(--text-muted);margin-top:8px}
+.hero-tel{display:block;background-color:var(--brand-main);color:#FFFFFF;border-radius:4px;padding:14px 20px;text-align:center}
+.hero-tel small{display:block;font-size:13px;font-weight:400}
+.hero-tel strong{display:block;font-size:32px;font-weight:600;line-height:1.3;letter-spacing:.03em}
+section{padding:64px 0;border-top:1px solid var(--border-line)}
+section.band{background-color:var(--bg-sub)}
+.section-title{font-size:27px;font-weight:600;line-height:1.45;margin-bottom:24px;padding-left:14px;border-left:5px solid var(--brand-accent);color:var(--brand-deep)}
+.section-lead{margin-bottom:24px;max-width:760px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.split-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;}
+.item-list{list-style:none}
+.item-row{padding:18px 0;border-bottom:1px solid var(--border-line)}
+.item-row:first-child{padding-top:0}
+.item-name{font-size:19px;font-weight:600;color:var(--brand-deep);margin-bottom:6px}
+.item-desc{font-size:16px}
+.flow-list{list-style:none;counter-reset:flow}
+.flow-item{display:grid;grid-template-columns:56px 1fr;gap:20px;padding:24px 0;border-bottom:1px solid var(--border-line)}
+.flow-item:first-child{padding-top:0}
+.flow-num{width:48px;height:48px;border-radius:4px;background-color:var(--brand-main);color:#FFFFFF;font-size:22px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.flow-name{font-size:19px;font-weight:600;color:var(--brand-deep);margin-bottom:6px}
+.flow-desc{font-size:16px}
+.info-table{width:100%;border-collapse:collapse}
+.info-table th,.info-table td{padding:16px 0;border-bottom:1px solid var(--border-line);text-align:left;vertical-align:top;font-size:16px}
+.info-table th{width:30%;max-width:200px;font-weight:600;color:var(--brand-deep)}
+.photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+.photo-pair img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;}
+.photo-wide{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;}
+.director{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:start}
+.director img{width:200px;height:200px;object-fit:cover;border-radius:4px;}
+.director-name{font-size:19px;font-weight:600;color:var(--brand-deep);margin-bottom:12px}
+.director-quote{font-size:16px}
+.line-wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.rich-menu{border:2px solid var(--brand-main);border-radius:4px;overflow:hidden;background:#FFFFFF}
+.rich-menu-head{background-color:var(--brand-main);color:#FFFFFF;padding:12px 16px;font-size:15px;font-weight:600}
+.rich-menu-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.rich-menu-cell{padding:22px 8px;text-align:center;font-size:15px;font-weight:600;border-right:1px solid var(--border-line);border-bottom:1px solid var(--border-line)}
+.rich-menu-cell:nth-child(3n){border-right:none}
+.rich-menu-cell:nth-child(n+4){border-bottom:none}
+.line-example{background:#FFFFFF;border:1px solid var(--border-line);border-radius:4px;padding:16px 20px;margin-bottom:16px}
+.line-example p{font-size:15px}
+.line-note{font-size:14px;color:var(--text-muted);margin-top:12px}
+.contact-grid{display:grid;grid-template-columns:1fr;gap:12px;max-width:760px}
+.btn-line{display:flex;flex-direction:column;align-items:center;justify-content:center;background-color:var(--line-green);color:#FFFFFF;padding:16px 20px;border-radius:4px;font-weight:600;text-align:center;font-size:17px}
+.btn-line small{font-size:13px;font-weight:400}
+.btn-tel{display:flex;flex-direction:column;align-items:center;justify-content:center;background-color:var(--brand-main);color:#FFFFFF;padding:16px 20px;border-radius:4px;font-weight:600;text-align:center;font-size:17px}
+.btn-tel small{font-size:13px;font-weight:400}
+.btn-form{display:flex;flex-direction:column;align-items:center;justify-content:center;background-color:#FFFFFF;color:var(--brand-deep);border:2px solid var(--brand-main);padding:16px 20px;border-radius:4px;font-weight:600;text-align:center;font-size:17px}
+.btn-form small{font-size:13px;font-weight:400;color:var(--text-muted)}
+.mobile-fixed-bar{position:fixed;bottom:0;left:0;width:100%;background:var(--bg-base);border-top:1px solid var(--border-line);display:grid;grid-template-columns:1fr 1fr;z-index:200}
+.mobile-fixed-bar a{padding:14px 8px;text-align:center;font-size:15px;font-weight:600}
+.mobile-fixed-bar.m-tel{background:var(--brand-main);color:#FFFFFF}
+.mobile-fixed-bar.m-line{background:var(--line-green);color:#FFFFFF}
+footer{padding:40px 0 96px;background:var(--bg-band);font-size:14px;color:var(--text-main)}
+footer p{margin-bottom:8px}
+@media (min-width:768px){.mobile-fixed-bar{display:none}footer{padding-bottom:40px}}
+@media (max-width:900px){
+.hero-grid{grid-template-columns:1fr}
+.split{grid-template-columns:1fr}
+.line-wrap{grid-template-columns:1fr}
+.director{grid-template-columns:1fr}
+.director img{width:160px;height:160px}
+}
+@media (max-width:640px){
+body{font-size:16px}
+.hero-name{font-size:27px}
+.hero-tel strong{font-size:26px}
+.section-title{font-size:22px}
+.photo-pair{grid-template-columns:1fr}
+.header-logo img{height:30px}
+.btn-tel-head,.btn-line-head{padding:8px 10px;font-size:13px}
+.rich-menu-cell{font-size:13px;padding:16px 4px}
+.info-table th{width:34%}
+section{padding:48px 0}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="container header-inner">
+<a href="#top" class="header-logo"><img src="images/logo-header.png" alt="ひなた接骨院"></a>
+<div class="header-actions">
+<a href="tel:05014882948" class="btn-tel-head">電話する</a>
+<a href="#contact" class="btn-line-head">LINEで相談</a>
+</div>
+</div>
+</header>
+<main id="top">
+<div class="hero">
+<div class="container hero-grid">
+<img src="images/gaikan-front.jpg" alt="ひなた接骨院の外観" class="hero-photo">
+<div>
+<div class="hero-logo"><img src="images/logo-main.png" alt="ひなた接骨院のロゴ"></div>
+<h1 class="hero-name">ひなた接骨院</h1>
+<p class="hero-place">宮城県名取市上余田</p>
+<p class="hero-lead"><span class="nowrap">肩の痛み・腰痛・捻挫・打撲・</span><span class="nowrap">骨折・脱臼のご相談を<span class="nowrap">承っています</span>。</span></p>
+<div class="hours-box">
+<h2>診療時間</h2>
+<table class="hours-table">
+<tr><th>診療時間</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th><th>日</th></tr>
+<tr><td class="time">9:00〜13:00</td><td>○</td><td>○</td><td>○</td><td>○</td><td>○</td><td>○</td><td>×</td></tr>
+<tr><td class="time">15:00〜20:00</td><td>○</td><td>○</td><td>○</td><td>○</td><td>○</td><td>×</td><td>×</td></tr>
+</table>
+<p class="hours-note">休診日は日曜日・祝日です。</p>
+</div>
+<a href="tel:05014882948" class="hero-tel">
+<small>ご予約・ご相談はお電話で<span class="nowrap">承っています</span></small>
+<strong>050-1488-2948</strong>
+</a>
+</div>
+</div>
+</div>
+
+<section id="treatment">
+<div class="container">
+<h2 class="section-title">症状と施術内容</h2>
+<div class="split">
+<ul class="item-list">
+<li class="item-row">
+<p class="item-name">捻挫・打撲・挫傷</p>
+<p class="item-desc">日常生活やスポーツでの捻挫・打撲・挫傷は健康保険の<span class="nowrap">ご利用が可能です</span>。ケガの程度を見定めて、<span class="nowrap">身体能力や年齢を考慮して</span><span class="nowrap">施術しています</span>。</p>
+</li>
+<li class="item-row">
+<p class="item-name">骨折・脱臼</p>
+<p class="item-desc">骨折や脱臼の治療でも、状況に応じて<span class="nowrap">健康保険をご利用いただけます</span>。些細なことでもまずは<span class="nowrap">お電話でご相談ください</span>。</p>
+</li>
+<li class="item-row">
+<p class="item-name">骨盤矯正</p>
+<p class="item-desc">体のバランスを整える骨盤矯正を<span class="nowrap">行っています</span>。骨盤矯正は保険適用外のため<span class="nowrap">実費となります</span>。</p>
+</li>
+<li class="item-row">
+<p class="item-name">EMSによるトレーニング</p>
+<p class="item-desc">EMSでインナーマッスルを鍛える機械を<span class="nowrap">ご用意しております</span>。</p>
+</li>
+<li class="item-row">
+<p class="item-name">往診</p>
+<p class="item-desc">往診による施術も<span class="nowrap">取り扱っています</span>。</p>
+</li>
+</ul>
+<div>
+        <img src="images/shinryodai.jpg" loading="lazy" alt="施術台のある院内" class="split-photo">
+        <div class="hours-box" style="margin-top:24px">
+          <h2>取り扱い</h2>
+          <p style="font-size:16px">各種保険取り扱い・交通事故取り扱い・<span class="nowrap">往診による施術取り扱い</span></p>
+        </div>
+        </div>
+</div>
+</div>
+</section>
+
+<section id="first" class="band">
+<div class="container">
+<h2 class="section-title">初めての方へ</h2>
+<p class="section-lead">ご来院までの流れを<span class="nowrap">ご案内いたします</span>。</p>
+<ol class="flow-list">
+<li class="flow-item">
+<span class="flow-num">1</span>
+<div>
+<p class="flow-name"><span class="nowrap">お電話でご相談ください</span></p>
+<p class="flow-desc">ケガをされた際は、まず<span class="nowrap">お電話でご連絡ください</span>。ご来院が難しい場合でも、応急処置の方法をご案内できます。</p>
+</div>
+</li>
+<li class="flow-item">
+<span class="flow-num">2</span>
+<div>
+<p class="flow-name">ご来院ください</p>
+<p class="flow-desc">院前に普通車4台分の駐車スペースを<span class="nowrap">ご用意しております</span>。<span class="nowrap">キッズルームもございますので</span>、<span class="nowrap">お子様とご一緒にお越しください</span>。</p>
+</div>
+</li>
+<li class="flow-item">
+<span class="flow-num">3</span>
+<div>
+<p class="flow-name">施術を受けてください</p>
+<p class="flow-desc">ケガの程度を見定めて、<span class="nowrap">身体能力や年齢を考慮して</span><span class="nowrap">施術しています</span>。保険の適用については、<span class="nowrap">症状や状況に応じて</span><span class="nowrap">ご案内いたします</span>。</p>
+</div>
+</li>
+</ol>
+</div>
+</section>
+
+<section id="insurance">
+<div class="container">
+<h2 class="section-title">保険と料金の考え方</h2>
+<ul class="item-list">
+<li class="item-row">
+<p class="item-name">健康保険</p>
+<p class="item-desc">日常生活やスポーツでの捻挫・打撲・挫傷は健康保険の<span class="nowrap">ご利用が可能です</span>。慢性的な肩こりなどは健康保険の適用にならない<span class="nowrap">場合もございます</span>。</p>
+</li>
+<li class="item-row">
+<p class="item-name">交通事故・労災</p>
+<p class="item-desc">交通事故のケガには自賠責保険、<span class="nowrap">通勤中や勤務中のケガ</span>には労災保険が<span class="nowrap">適用となります</span>。手続きが必要な<span class="nowrap"><span class="nowrap">場合もございます</span>ので</span>、まずは<span class="nowrap">お電話でご相談ください</span>。</p>
+</li>
+<li class="item-row">
+<p class="item-name">実費の施術</p>
+<p class="item-desc">骨盤矯正などは保険適用外のため<span class="nowrap">実費となります</span>。</p>
+</li>
+<li class="item-row">
+<p class="item-name">料金のご確認</p>
+<p class="item-desc">施術の料金は症状や保険の適用によって<span class="nowrap">変わります</span>。金額については<span class="nowrap">お電話でご確認ください</span>。</p>
+</li>
+</ul>
+</div>
+</section>
+
+<section id="facility" class="band">
+<div class="container">
+<h2 class="section-title">院内と設備</h2>
+<div class="photo-pair">
+<img src="images/kidsroom.jpg" loading="lazy" alt="キッズルーム">
+<img src="images/machiai.jpg" loading="lazy" alt="受付と待合スペース">
+</div>
+<ul class="item-list">
+<li class="item-row">
+<p class="item-name">駐車場</p>
+<p class="item-desc">院前に普通車4台分の駐車スペースを<span class="nowrap">ご用意しております</span>。駐車スペースから<span class="nowrap">入口までは</span>すぐ近くです。</p>
+</li>
+<li class="item-row">
+<p class="item-name">キッズルーム</p>
+<p class="item-desc">院内の一角にお子様が遊べるスペースを<span class="nowrap">ご用意しております</span>。お子様とご一緒に<span class="nowrap">ご来院いただけます</span>。</p>
+</li>
+<li class="item-row">
+<p class="item-name">待合スペース</p>
+<p class="item-desc">待合スペースもございますので、施術待ちの方も付き添いの方も<span class="nowrap">ご利用ください</span>。</p>
+</li>
+</ul>
+</div>
+</section>
+
+<section id="director">
+<div class="container">
+<h2 class="section-title">院長あいさつ</h2>
+<div class="director">
+<img src="images/incho.png" loading="lazy" alt="院長 平間 真輝">
+<div>
+<p class="director-name">院長 平間 真輝</p>
+<p class="director-quote">「最近ご自身の体のメンテナンスしてますか？ 痛みや不調をそのまま放置してると<span class="nowrap">治るものも治り辛くなってしまいます</span>。<span class="nowrap">お茶飲み出来るスペース</span>やキッズスペースも<span class="nowrap">完備しております</span>ので、まずはご相談だけでも<span class="nowrap">足をお運びくださいませ</span>。」</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="line" class="band">
+<div class="container">
+<h2 class="section-title">LINE公式アカウントのご案内</h2>
+<p class="section-lead">LINE公式アカウントを導入すれば、休診のお知らせや空き状況を通院中の患者様へ一斉に連絡できます。ホームページを更新しなくてもスマートフォンからお知らせを送れます。</p>
+<div class="line-wrap">
+<div>
+<div class="rich-menu">
+<p class="rich-menu-head">リッチメニュー（導入イメージ）</p>
+<div class="rich-menu-grid">
+<span class="rich-menu-cell">ご予約・ご相談</span>
+<span class="rich-menu-cell">診療時間</span>
+<span class="rich-menu-cell">アクセス</span>
+<span class="rich-menu-cell">空き状況</span>
+<span class="rich-menu-cell">休診のお知らせ</span>
+<span class="rich-menu-cell">保険のご相談</span>
+</div>
+</div>
+<p class="line-note">※LINE公式アカウントは導入イメージです。<span class="nowrap">本番公開時</span>に正式なアカウントへ差し替えます。</p>
+</div>
+<div>
+<div class="line-example">
+<p>本日15時以降、施術のご案内が可能です。ご希望の方は<span class="nowrap">お電話またはLINEでご連絡ください</span>。</p>
+</div>
+<div class="line-example">
+<p>○月○日は祝日のため休診いたします。翌日は通常どおり診療いたします。</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="access">
+<div class="container">
+<h2 class="section-title">診療時間とアクセス</h2>
+<div class="split">
+<div>
+<table class="hours-table">
+<tr><th>診療時間</th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th><th>日</th></tr>
+<tr><td class="time">9:00〜13:00</td><td>○</td><td>○</td><td>○</td><td>○</td><td>○</td><td>○</td><td>×</td></tr>
+<tr><td class="time">15:00〜20:00</td><td>○</td><td>○</td><td>○</td><td>○</td><td>○</td><td>×</td><td>×</td></tr>
+</table>
+<p class="hours-note">休診日は日曜日・祝日です。</p>
+<table class="info-table">
+<tr><th>住所</th><td>〒981-1222 <span class="nowrap">宮城県名取市上余田</span><span class="nowrap">字千刈田1030-2</span></td></tr>
+<tr><th>交通</th><td>JR東日本 東北本線／仙台空港鉄道 <span class="nowrap">名取駅より徒歩17分</span><br>名取市乗合バス なとりん号 <span class="nowrap">まちなか循環線</span> <span class="nowrap">増田八丁目バス停より徒歩1分</span></td></tr>
+<tr><th>駐車場</th><td>院前に4台分を<span class="nowrap">ご用意しております</span>。</td></tr>
+<tr><th>電話／FAX</th><td>050-1488-2948</td></tr>
+</table>
+</div>
+<img src="images/gaikan-day.jpg" loading="lazy" alt="ひなた接骨院の外観" class="split-photo">
+</div>
+<div style="margin-top:24px">
+<img src="images/gaikan-night.jpg" loading="lazy" alt="夜のひなた接骨院" class="photo-wide">
+</div>
+</div>
+</section>
+
+<section id="contact" class="band">
+<div class="container">
+<h2 class="section-title">お問い合わせ・ご予約</h2>
+<p class="section-lead">診療のご予約とご相談はお電話で<span class="nowrap">承っています</span>。メールでのお問い合わせは<span class="nowrap">問い合わせフォームをご利用ください</span>。</p>
+<div class="contact-grid">
+<a href="tel:05014882948" class="btn-tel">
+<span>電話で問い合わせる（050-1488-2948）</span>
+<small>診療時間 9:00〜13:00・15:00〜20:00</small>
+</a>
+<a href="https://hinatasekkotsu.jp/contact/index.php" class="btn-form">
+<span>問い合わせフォームを開く</span>
+<small>診療のご予約は<span class="nowrap">お電話でご連絡ください</span></small>
+</a>
+<a href="#line" class="btn-line">
+<span>LINEで予約・空き状況を確認する</span>
+<small>導入イメージです。<span class="nowrap">本番公開時</span>に正式なアカウントへ差し替えます</small>
+</a>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="container">
+<p>ひなた接骨院｜〒981-1222 <span class="nowrap">宮城県名取市上余田</span><span class="nowrap">字千刈田1030-2</span>｜電話／FAX 050-1488-2948</p>
+<p>※本ページはホームページ改善のご提案用に作成した試作デモです。<span class="nowrap">本番公開時</span>に<span class="nowrap">店舗様ご提供の写真</span>・<span class="nowrap">正式なLINE公式アカウント</span>へ差し替えます</p>
+<p>本ページは7日後に自動で削除されます。</p>
+</div>
+</footer>
+<div class="mobile-fixed-bar">
+<a href="tel:05014882948" class="m-tel">電話する</a>
+<a href="#contact" class="m-line">LINEで相談</a>
+</div>
+</body>
+</html>
