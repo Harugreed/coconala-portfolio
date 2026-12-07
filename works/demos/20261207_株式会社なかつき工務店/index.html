@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="大阪府・奈良県のリフォーム、株式会社なかつき工務店。開運リフォーム・古民家リフォーム・介護リフォーム・塗り替えを行っています。">
+<title>株式会社なかつき工務店｜大阪府・奈良県のリフォーム</title>
+<style>
+:root{
+  --bg-base:#F2F5F8;
+  --bg-white:#FFFFFF;
+  --bg-sub:#E4E9F0;
+  --text-main:#23272B;
+  --text-muted:#5A636D;
+  --brand-main:#0A3476;
+  --brand-dark:#07234F;
+  --brand-accent:#8C1D18;
+  --line-green:#06C755;
+  --border-line:#CBD5E0;
+  --font-heading:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+  --font-body:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg-base);color:var(--text-main);font-family:var(--font-body);font-size:16px;line-height:1.85;letter-spacing:.03em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+.container{width:100%;max-width:1040px;margin:0 auto;padding:0 24px}
+header{background:var(--bg-white);border-bottom:2px solid var(--brand-main);position:sticky;top:0;z-index:100}
+.header-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0}
+.shop-logo{font-family:var(--font-heading);font-size:19px;font-weight:600;letter-spacing:.05em;color:var(--brand-dark)}
+.shop-logo small{display:block;font-family:var(--font-body);font-size:11px;font-weight:400;color:var(--text-muted);letter-spacing:.08em;margin-top:2px}
+.header-actions{display:flex;gap:10px;flex-shrink:0}
+.header-tel{display:inline-flex;flex-direction:column;align-items:center;border:1px solid var(--brand-main);color:var(--brand-main);padding:6px 14px;border-radius:4px;font-weight:600;font-size:14px;line-height:1.4}
+.header-tel small{font-size:10px;font-weight:400;color:var(--text-muted)}
+.header-line{display:inline-flex;align-items:center;background:var(--line-green);color:#fff;padding:8px 16px;border-radius:4px;font-weight:600;font-size:14px}
+.hero{padding:0}
+.hero-photo-wrap{width:100%;background:var(--bg-sub)}
+.hero-photo{width:100%;aspect-ratio:21/9;object-fit:cover}
+.hero-band{background:var(--brand-main);color:#fff;padding:28px 0 32px}
+.hero-band h1{font-family:var(--font-heading);font-size:clamp(24px,4.4vw,38px);font-weight:600;line-height:1.5;letter-spacing:.04em}
+.hero-band .works{margin-top:12px;font-size:16px;letter-spacing:.1em}
+.hero-band .works span{display:inline-block;border:1px solid rgba(255,255,255,.55);border-radius:4px;padding:2px 12px;margin:0 8px 6px 0;font-size:14px}
+.hero-lead{padding:32px 0 8px;font-size:16px}
+.hero-lead p{margin-bottom:12px;max-width:760px}
+section{padding:56px 0;border-top:1px solid var(--border-line)}
+.section-title{font-family:var(--font-heading);font-size:24px;font-weight:600;color:var(--brand-dark);margin-bottom:8px;line-height:1.5}
+.section-sub{font-size:14px;color:var(--text-muted);margin-bottom:32px}
+.work{padding:28px 0;border-bottom:1px solid var(--border-line)}
+.work:last-child{border-bottom:none}
+.work-grid{display:grid;grid-template-columns:1fr;gap:20px}
+.work h3{font-family:var(--font-heading);font-size:21px;font-weight:600;color:var(--brand-main);margin-bottom:10px}
+.work p{font-size:15px;margin-bottom:8px;max-width:640px}
+.work .note{font-size:13px;color:var(--text-muted)}
+.work-photo{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--bg-sub)}
+.grant-numbers{display:grid;grid-template-columns:1fr;gap:16px;margin:24px 0}
+.grant-num{background:var(--bg-white);border:1px solid var(--border-line);border-top:3px solid var(--brand-accent);padding:20px;border-radius:4px}
+.grant-num .big{font-family:var(--font-heading);font-size:30px;font-weight:600;color:var(--brand-accent);line-height:1.3}
+.grant-num .cap{font-size:13px;color:var(--text-muted);margin-top:6px;line-height:1.7}
+.grant-list{list-style:none;margin-top:8px}
+.grant-list li{padding:12px 0;border-bottom:1px solid var(--border-line);font-size:15px}
+.grant-list li:last-child{border-bottom:none}
+table.paint{width:100%;border-collapse:collapse;background:var(--bg-white);font-size:14px}
+table.paint th,table.paint td{padding:12px 10px;border-bottom:1px solid var(--border-line);text-align:left;vertical-align:top}
+table.paint th{background:var(--brand-main);color:#fff;font-weight:600;font-size:13px}
+table.paint td.name{font-weight:600;white-space:nowrap}
+.gallery{display:grid;grid-template-columns:1fr;gap:24px}
+.gallery figure{background:var(--bg-white);border:1px solid var(--border-line);border-radius:4px;overflow:hidden}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.gallery figcaption{padding:12px 16px;font-size:14px;font-weight:600;color:var(--brand-dark)}
+.line-wrap{background:var(--bg-white);border:1px solid var(--border-line);border-radius:4px;padding:24px}
+.line-menu{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0}
+.line-menu div{border:1px solid var(--border-line);border-radius:4px;padding:16px 10px;text-align:center;font-size:14px;font-weight:600;color:var(--brand-dark);background:var(--bg-base)}
+.line-menu div small{display:block;font-weight:400;font-size:11px;color:var(--text-muted);margin-top:4px}
+.chat{background:#E8F3EC;border-radius:4px;padding:16px;margin-top:16px}
+.chat .msg{background:#fff;border-radius:4px;padding:12px 14px;font-size:14px;line-height:1.7;margin-bottom:10px;max-width:520px}
+.chat .msg:last-child{margin-bottom:0}
+.chat .msg b{color:var(--brand-dark)}
+.line-note{font-size:13px;color:var(--text-muted);margin-top:14px}
+table.info{width:100%;border-collapse:collapse;font-size:15px}
+table.info th,table.info td{padding:14px 0;border-bottom:1px solid var(--border-line);text-align:left;vertical-align:top}
+table.info th{width:32%;max-width:180px;font-weight:600;color:var(--text-muted);padding-right:16px}
+.contact-btns{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}
+.btn-line{display:flex;flex-direction:column;align-items:center;background:var(--line-green);color:#fff;padding:16px 20px;border-radius:4px;font-weight:600;text-align:center}
+.btn-line small{font-size:12px;font-weight:400;margin-top:2px}
+.btn-tel{display:flex;flex-direction:column;align-items:center;background:var(--bg-white);border:1px solid var(--brand-main);color:var(--brand-main);padding:16px 20px;border-radius:4px;font-weight:600;text-align:center}
+.btn-tel small{font-size:12px;font-weight:400;color:var(--text-muted);margin-top:2px}
+.form-link{display:inline-block;margin-top:16px;font-size:14px;color:var(--brand-main);text-decoration:underline;text-underline-offset:3px}
+footer{background:var(--brand-dark);color:#D7DEE8;padding:40px 0 96px;font-size:13px;line-height:1.9}
+footer .fname{font-family:var(--font-heading);font-size:16px;color:#fff;font-weight:600;margin-bottom:8px}
+.mobile-fixed-bar{position:fixed;bottom:0;left:0;width:100%;background:#fff;border-top:1px solid var(--border-line);display:grid;grid-template-columns:1fr 1fr;z-index:200}
+.mobile-fixed-bar a{padding:14px 8px;text-align:center;font-size:14px;font-weight:600}
+.mobile-fixed-bar .m-tel{color:var(--brand-main)}
+.mobile-fixed-bar .m-line{background:var(--line-green);color:#fff}
+@media(min-width:768px){
+  .mobile-fixed-bar{display:none}
+  .work-grid{grid-template-columns:1.1fr .9fr;align-items:start}
+  .grant-numbers{grid-template-columns:repeat(3,1fr)}
+  .gallery{grid-template-columns:repeat(3,1fr)}
+  .line-menu{grid-template-columns:repeat(3,1fr)}
+  .contact-btns{grid-template-columns:1fr 1fr}
+  footer{padding-bottom:40px}
+}
+@media(max-width:560px){
+  .header-tel{display:none}
+  .shop-logo{font-size:16px;white-space:nowrap}
+  .shop-logo small{white-space:nowrap}
+  .header-line{padding:8px 12px;font-size:13px;white-space:nowrap}
+  .hero-band .works span{margin-right:6px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <div class="shop-logo">株式会社なかつき工務店<small>大阪府・奈良県のリフォーム</small></div>
+    <div class="header-actions">
+      <a href="tel:0667775844" class="header-tel">06-6777-5844<small>お電話でのご相談</small></a>
+      <a href="#contact" class="header-line">LINEで相談</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="hero-photo-wrap">
+      <img src="images/hero-kitchen.jpg" alt="施工したキッチン" class="hero-photo">
+    </div>
+    <div class="hero-band">
+      <div class="container">
+        <h1><span style="white-space:nowrap">大阪府・奈良県の</span><span style="white-space:nowrap">リフォーム</span></h1>
+        <div class="works"><span>開運リフォーム</span><span>古民家リフォーム</span><span>介護リフォーム</span><span>塗り替え</span></div>
+      </div>
+    </div>
+    <div class="container hero-lead">
+      <p><span style="white-space:nowrap">株式会社なかつき工務店は</span><span style="white-space:nowrap">大阪市平野区の</span><span style="white-space:nowrap">リフォーム会社です。</span><span style="white-space:nowrap">創業は平成17年で、</span><span style="white-space:nowrap">リフォーム事業全般を</span><span style="white-space:nowrap">行っています。</span></p>
+      <p><span style="white-space:nowrap">お客様の目的に合った</span><span style="white-space:nowrap">ご提案を行い、</span><span style="white-space:nowrap">施工後のアフターフォローも</span><span style="white-space:nowrap">行っています。</span><span style="white-space:nowrap">大阪府住宅リフォームマイスターの</span><span style="white-space:nowrap">登録企業です。</span></p>
+    </div>
+  </div>
+
+  <section id="works">
+    <div class="container">
+      <h2 class="section-title">リフォーム事業</h2>
+      <p class="section-sub">4つの事業を行っています。住まいの部位・困りごとからご覧ください。</p>
+
+      <div class="work">
+        <div class="work-grid">
+          <div>
+            <h3>開運リフォーム</h3>
+            <p><span style="white-space:nowrap">住む人に合わせた</span><span style="white-space:nowrap">リフォームを</span><span style="white-space:nowrap">ご提案しています。</span><span style="white-space:nowrap">太陽・風・水など</span><span style="white-space:nowrap">自然のエネルギーを利用し、</span><span style="white-space:nowrap">吉相の家造りに対応した</span><span style="white-space:nowrap">建築技術と経験を生かして</span><span style="white-space:nowrap">施工しています。</span></p>
+            <p class="note">監修：志紀長吉神社</p>
+          </div>
+          <img loading="lazy" src="images/fortune.jpg" alt="開運リフォームの施工例" class="work-photo">
+        </div>
+      </div>
+
+      <div class="work">
+        <div class="work-grid">
+          <div>
+            <h3>古民家リフォーム</h3>
+            <p><span style="white-space:nowrap">長年使われてきた</span><span style="white-space:nowrap">古民家の良いところは残し、</span><span style="white-space:nowrap">老朽化した部分を</span><span style="white-space:nowrap">新築同様に</span><span style="white-space:nowrap">リフォームしています。</span></p>
+            <p><span style="white-space:nowrap">柱や梁、建具は残しつつ、</span><span style="white-space:nowrap">採光・断熱性・耐震性・</span><span style="white-space:nowrap">バリアフリーを取り入れた</span><span style="white-space:nowrap">住空間をご提案しています。</span><span style="white-space:nowrap">間取りの変更にも</span><span style="white-space:nowrap">対応しています。</span></p>
+          </div>
+          <img loading="lazy" src="images/oldhouse.jpg" alt="古民家リフォームの施工例" class="work-photo">
+        </div>
+      </div>
+
+      <div class="work">
+        <div class="work-grid">
+          <div>
+            <h3>介護リフォーム</h3>
+            <p><span style="white-space:nowrap">お年寄りや身体の</span><span style="white-space:nowrap">不自由な方が</span><span style="white-space:nowrap">暮らしやすいよう</span><span style="white-space:nowrap">リフォームし、</span><span style="white-space:nowrap">ご家族の負担を</span><span style="white-space:nowrap">軽減しています。</span><span style="white-space:nowrap">介護リフォームの</span><span style="white-space:nowrap">第一の目的は、</span><span style="white-space:nowrap">ご依頼主様の自立支援です。</span></p>
+            <p><span style="white-space:nowrap">身長や体重、</span><span style="white-space:nowrap">家のなかの危険な場所を</span><span style="white-space:nowrap">確認し、</span><span style="white-space:nowrap">介護を受ける方の</span><span style="white-space:nowrap">立場に立った</span><span style="white-space:nowrap">ご提案・施工を</span><span style="white-space:nowrap">行っています。</span></p>
+          </div>
+          <img loading="lazy" src="images/bath.jpg" alt="介護リフォームに関わる浴室の施工例" class="work-photo">
+        </div>
+      </div>
+
+      <div class="work">
+        <div class="work-grid">
+          <div>
+            <h3>塗り替え</h3>
+            <p><span style="white-space:nowrap">外壁の塗り替えは、</span><span style="white-space:nowrap">お客様の財産を守る上で</span><span style="white-space:nowrap">大切な作業です。</span><span style="white-space:nowrap">新築の頃を思い出す</span><span style="white-space:nowrap">外観に仕上げます。</span></p>
+            <p><span style="white-space:nowrap">モルタル・サイディング・</span><span style="white-space:nowrap">ALC・RC・トタンなど、</span><span style="white-space:nowrap">外壁の種類に合わせて</span><span style="white-space:nowrap">施工しています。</span></p>
+          </div>
+          <img loading="lazy" src="images/repaint.jpg" alt="塗り替え施工後の外観" class="work-photo">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="grant">
+    <div class="container">
+      <h2 class="section-title">介護リフォームの助成金</h2>
+      <p class="section-sub">助成金制度の支給条件を満たす工事が対象です。</p>
+      <p><span style="white-space:nowrap">助成金の支給条件を満たす</span><span style="white-space:nowrap">バリアフリー・介護リフォームでは、</span><span style="white-space:nowrap">お客様の負担は1割です。</span><span style="white-space:nowrap">残りの9割は</span><span style="white-space:nowrap">介護保険でまかなわれます。</span></p>
+      <div class="grant-numbers">
+        <div class="grant-num"><div class="big">負担1割</div><div class="cap"><span style="white-space:nowrap">支給条件を満たす場合の</span><span style="white-space:nowrap">負担割合です</span></div></div>
+        <div class="grant-num"><div class="big">上限20万円</div><div class="cap"><span style="white-space:nowrap">助成額が支給される</span><span style="white-space:nowrap">工事費用の上限です</span></div></div>
+        <div class="grant-num"><div class="big">支給額18万円</div><div class="cap"><span style="white-space:nowrap">上限20万円の9割に</span><span style="white-space:nowrap">あたる支給額です</span></div></div>
+      </div>
+      <h3 style="font-family:var(--font-heading);font-size:18px;font-weight:600;color:var(--brand-dark);margin-bottom:4px">助成金支給対象となる工事</h3>
+      <ul class="grant-list">
+        <li>手すりの取付け工事（廊下・便所・浴室・玄関等）</li>
+        <li>段差の解消（バリアフリー）工事</li>
+        <li>滑り防止及び移動の円滑化を目的とした床材の変更工事</li>
+        <li>開き戸から引き戸等への扉の取り替え工事</li>
+        <li>和式便器から洋式便器等への取替え工事</li>
+        <li>住宅改修に付帯して必要となる住宅改修工事</li>
+      </ul>
+      <p style="font-size:13px;color:var(--text-muted);margin-top:12px">※適用除外の施工内容は工事ごとに異なります。支給条件・対象工事の種類はお問い合わせください。</p>
+    </div>
+  </section>
+
+  <section id="paint">
+    <div class="container">
+      <h2 class="section-title">塗り替えの塗料</h2>
+      <p class="section-sub">塗料の種類による耐久年数の目安と施工料金です。</p>
+      <table class="paint">
+        <tr><th>塗料の種類</th><th>耐久年数の目安</th><th>特徴</th><th>施工料金</th></tr>
+        <tr><td class="name">アクリル系</td><td>3〜5年</td><td>コストが安い</td><td>格安</td></tr>
+        <tr><td class="name">ウレタン系</td><td>7〜9年</td><td>低汚染型</td><td>安い</td></tr>
+        <tr><td class="name">シリコン系</td><td>8〜11年</td><td>つやが長持ち</td><td>普通</td></tr>
+        <tr><td class="name">フッ素系</td><td>11〜13年</td><td>耐久年数が長い</td><td>やや高い</td></tr>
+      </table>
+      <p style="font-size:13px;color:var(--text-muted);margin-top:12px">※耐久年数の目安は、風通し・日当たりも良い状態でのデータを参照しています。</p>
+    </div>
+  </section>
+
+  <section id="cases">
+    <div class="container">
+      <h2 class="section-title">施工実績</h2>
+      <p class="section-sub">過去に手掛けたリフォームの施工実例です。</p>
+      <div class="gallery">
+        <figure><img loading="lazy" src="images/hero-kitchen.jpg" alt="キッチンの施工例"><figcaption>キッチン</figcaption></figure>
+        <figure><img loading="lazy" src="images/kitchen-red.jpg" alt="キッチンの施工例"><figcaption>キッチン</figcaption></figure>
+        <figure><img loading="lazy" src="images/entrance-door.jpg" alt="玄関の施工例"><figcaption>玄関</figcaption></figure>
+        <figure><img loading="lazy" src="images/entrance-night.jpg" alt="玄関の施工例"><figcaption>玄関</figcaption></figure>
+        <figure><img loading="lazy" src="images/bath.jpg" alt="浴室の施工例"><figcaption>浴室</figcaption></figure>
+        <figure><img loading="lazy" src="images/washroom.jpg" alt="洗面所の施工例"><figcaption>洗面所</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="line">
+    <div class="container">
+      <h2 class="section-title">LINEでできること</h2>
+      <p class="section-sub">公式LINEを導入した場合の画面イメージです。</p>
+      <div class="line-wrap">
+        <p><span style="white-space:nowrap">リッチメニューから、</span><span style="white-space:nowrap">施工事例の確認・相談・</span><span style="white-space:nowrap">見学会の案内を</span><span style="white-space:nowrap">受け取ることができます。</span><span style="white-space:nowrap">見学会と定期点検の連絡も</span><span style="white-space:nowrap">LINEで届きます。</span></p>
+        <div class="line-menu">
+          <div>施工事例<small>写真で確認</small></div>
+          <div>リフォーム相談<small>トークで相談</small></div>
+          <div>見学会のご案内<small>日程の確認</small></div>
+          <div>定期点検<small>点検のご連絡</small></div>
+          <div>助成金の相談<small>対象工事の確認</small></div>
+          <div>会社概要<small>登録団体の確認</small></div>
+        </div>
+        <div class="chat">
+          <div class="msg"><b>完成見学会のご案内</b><br><span style="white-space:nowrap">今週末、</span><span style="white-space:nowrap">リフォーム完成見学会を</span><span style="white-space:nowrap">開催します。</span><span style="white-space:nowrap">参加のご予約は</span><span style="white-space:nowrap">このトークから</span><span style="white-space:nowrap">お申し込みください。</span></div>
+          <div class="msg"><b>定期点検のお知らせ</b><br><span style="white-space:nowrap">施工から1年が</span><span style="white-space:nowrap">経過しました。</span><span style="white-space:nowrap">点検の日程調整は</span><span style="white-space:nowrap">このトークで承ります。</span></div>
+        </div>
+        <p class="line-note">※LINEの画面は導入イメージです。本番公開時に正式なLINE公式アカウントへ差し替えます。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="company">
+    <div class="container">
+      <h2 class="section-title">会社概要</h2>
+      <table class="info">
+        <tr><th>会社名</th><td>株式会社なかつき工務店</td></tr>
+        <tr><th>代表者</th><td>代表取締役 中嶋 利治</td></tr>
+        <tr><th>所在地</th><td>大阪市平野区長吉六反</td></tr>
+        <tr><th>対応地域</th><td>大阪府・奈良県</td></tr>
+        <tr><th>事業内容</th><td>リフォーム事業全般</td></tr>
+        <tr><th>創業年</th><td>平成17年</td></tr>
+        <tr><th>資本金</th><td>500万円</td></tr>
+        <tr><th>電話番号</th><td>06-6777-5844</td></tr>
+        <tr><th>FAX番号</th><td>06-6777-5864</td></tr>
+        <tr><th>所属・登録団体</th><td>日本木造住宅耐震補強事業者共同組合「木耐協」加盟店／「JIOわが家の保険」届出事業者／「大阪府住宅リフォームマイスター」登録企業／日本建築士会の耐震診断士</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">お問い合わせ</h2>
+      <p><span style="white-space:nowrap">お問合せ・お見積もりの</span><span style="white-space:nowrap">ご依頼は、</span><span style="white-space:nowrap">お電話またはLINEで</span><span style="white-space:nowrap">お申し付けください。</span><span style="white-space:nowrap">メールが到着しましたら、</span><span style="white-space:nowrap">折り返しご連絡を</span><span style="white-space:nowrap">差し上げます。</span></p>
+      <div class="contact-btns">
+        <a href="https://line.me/R/ti/p/@151csezw" class="btn-line"><span>LINEで相談する</span><small>導入イメージ（本番公開時に正式アカウントへ差し替え）</small></a>
+        <a href="tel:0667775844" class="btn-tel"><span>電話で問い合わせる（06-6777-5844）</span><small>FAX 06-6777-5864</small></a>
+      </div>
+      <a href="https://www.nakatsuki380.com/contact/index.php" class="form-link">お問い合わせフォームはこちら</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p class="fname">株式会社なかつき工務店</p>
+    <p>大阪市平野区長吉六反／電話 06-6777-5844／FAX 06-6777-5864</p>
+    <p style="margin-top:12px">※本ページはホームページ改善のご提案用に作成した試作デモです。本番公開時に店舗様ご提供の写真・正式なLINE公式アカウントへ差し替えます</p>
+    <p>本ページは7日後に自動で削除されます。</p>
+  </div>
+</footer>
+
+<div class="mobile-fixed-bar">
+  <a href="tel:0667775844" class="m-tel">電話する</a>
+  <a href="#contact" class="m-line">LINEで相談</a>
+</div>
+
+</body>
+</html>
