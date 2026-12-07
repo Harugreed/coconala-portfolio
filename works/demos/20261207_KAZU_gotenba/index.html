@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta name="description" content="整体院 和-KAZU- 御殿場。御殿場駅から車で5分、完全予約制。初回は約90分でカウンセリング・検査に30分以上のお時間をいただきます。営業時間9:00〜21:00、定休日は不定休です。">
+<title>整体院 和-KAZU- 御殿場｜御殿場市の整体院</title>
+<style>
+:root{
+  --bg-base:#FFFFFF;
+  --bg-warm:#FFF9F2;
+  --bg-sub:#F7EFE6;
+  --text-main:#2B2118;
+  --text-muted:#5C4A3A;
+  --brand-main:#B53A05;
+  --brand-deep:#3F342A;
+  --brand-amber:#E39102;
+  --line-green:#047A36;
+  --border-line:#E8DDD2;
+  --font-body:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg-base);color:var(--text-main);font-family:var(--font-body);font-size:17px;line-height:1.85;letter-spacing:.02em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+.nw{white-space:nowrap}
+.container{width:100%;max-width:960px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:100;background:var(--bg-base);border-bottom:1px solid var(--border-line)}
+.header-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0}
+.shop-name{font-size:19px;font-weight:600;letter-spacing:.04em;line-height:1.4}
+.shop-name small{display:block;font-size:12px;font-weight:400;color:var(--text-muted);letter-spacing:.08em}
+.header-actions{display:flex;align-items:center;gap:12px}
+.header-tel{font-size:15px;font-weight:600;white-space:nowrap}
+.header-tel small{display:block;font-size:11px;font-weight:400;color:var(--text-muted);text-align:right}
+.header-cta{display:inline-block;background:var(--line-green);color:#FFFFFF;padding:10px 16px;font-size:15px;font-weight:600;border-radius:4px;white-space:nowrap}
+.hero{padding:24px 0 40px}
+.hero-photo{width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:24px;background:var(--bg-sub)}
+.hero h1{font-size:clamp(28px,5vw,40px);font-weight:600;line-height:1.45;margin-bottom:12px}
+.hero-lead{font-size:19px;line-height:1.8;margin-bottom:20px}
+.hero-lead .nw{margin-right:.4em}
+.fact-band{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--brand-main);border-bottom:1px solid var(--border-line)}
+.fact-band div{padding:12px 8px;text-align:left}
+.fact-band dt{font-size:13px;color:var(--text-muted);margin-bottom:2px}
+.fact-band dd{font-size:17px;font-weight:600;line-height:1.5}
+section{padding:56px 0;border-top:1px solid var(--border-line)}
+section.warm{background:var(--bg-warm)}
+.section-title{font-size:clamp(24px,4vw,28px);font-weight:600;line-height:1.5;margin-bottom:20px;padding-left:12px;border-left:4px solid var(--brand-main)}
+.lead{margin-bottom:20px;max-width:44em}
+.symptom-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.symptom-list li{padding:10px 0;border-bottom:1px solid var(--border-line);font-weight:600}
+.note{font-size:15px;color:var(--text-muted);margin-top:16px}
+.flow-list{list-style:none}
+.flow-list li{display:grid;grid-template-columns:56px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--border-line)}
+.flow-num{font-size:28px;font-weight:600;color:var(--brand-main);line-height:1.3}
+.flow-body h3{font-size:19px;font-weight:600;margin-bottom:4px}
+.flow-body p{max-width:40em}
+.flow-photo{width:100%;aspect-ratio:45/16;object-fit:cover;margin:24px 0 4px;background:var(--bg-sub)}
+.price-band{background:var(--brand-deep);color:#FFFFFF;border-top:none}
+.price-band .section-title{border-left-color:var(--brand-amber);color:#FFFFFF}
+.price-course{font-size:20px;font-weight:600;margin-bottom:8px}
+.price-main{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.price-num{font-size:clamp(64px,14vw,96px);font-weight:600;line-height:1;color:#FFFFFF;letter-spacing:.01em}
+.price-unit{font-size:24px;font-weight:600}
+.price-usual{font-size:17px;color:#F3E7D8}
+.price-band p{max-width:42em}
+.price-band .note{color:#E9DCCB}
+.staff-grid{display:grid;grid-template-columns:280px 1fr;gap:32px;align-items:start}
+.staff-photo{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 18%;background:var(--bg-sub)}
+.staff-role{font-size:14px;color:var(--brand-main);font-weight:600;margin-bottom:4px}
+.staff-name{font-size:26px;font-weight:600;margin-bottom:12px}
+.staff-facts{list-style:none}
+.staff-facts li{padding:8px 0;border-bottom:1px solid var(--border-line)}
+.info-table{width:100%;border-collapse:collapse;margin-bottom:32px}
+.info-table th,.info-table td{padding:14px 0;border-bottom:1px solid var(--border-line);text-align:left;vertical-align:top;font-size:16px}
+.info-table th{width:28%;max-width:160px;font-weight:600;color:var(--text-muted)}
+.arrival{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.arrival figure{margin:0}
+.arrival img{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--bg-sub)}
+.arrival figcaption{font-size:15px;line-height:1.7;padding-top:10px}
+.arrival figcaption strong{display:block;font-size:16px;margin-bottom:2px}
+.line-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.rich-menu{border:1px solid var(--border-line);background:var(--bg-base)}
+.rich-menu-head{background:var(--brand-deep);color:#FFFFFF;padding:12px 16px;font-size:15px;font-weight:600}
+.rich-menu-tiles{display:grid;grid-template-columns:repeat(3,1fr)}
+.rich-menu-tiles div{padding:18px 4px;text-align:center;font-size:15px;font-weight:600;border-right:1px solid var(--border-line);border-bottom:1px solid var(--border-line);line-height:1.6}
+.rich-menu-tiles div:nth-child(3n){border-right:none}
+.rich-menu-tiles div:nth-child(n+4){border-bottom:none}
+.rich-menu-tiles span{display:block;font-size:12px;font-weight:400;color:var(--text-muted)}
+.delivery-list{list-style:none}
+.delivery-list li{padding:14px 0;border-bottom:1px solid var(--border-line)}
+.delivery-list strong{display:block;margin-bottom:4px}
+.delivery-list p{font-size:16px}
+.contact-buttons{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 20px;border-radius:4px;font-weight:600;text-align:center;font-size:17px;line-height:1.5}
+.btn small{font-size:13px;font-weight:400}
+.btn-line{background:var(--line-green);color:#FFFFFF}
+.btn-tel{background:var(--bg-base);color:var(--text-main);border:1px solid var(--text-main)}
+.btn-tel small{color:var(--text-muted)}
+.btn-form{background:var(--brand-main);color:#FFFFFF}
+footer{background:var(--bg-sub);padding:40px 0 96px;font-size:14px;color:var(--text-muted);line-height:1.8}
+footer .shop{font-size:16px;font-weight:600;color:var(--text-main);margin-bottom:8px}
+footer p{margin-bottom:8px}
+.mobile-fixed-bar{position:fixed;bottom:0;left:0;width:100%;display:grid;grid-template-columns:1fr 1fr;z-index:200;border-top:1px solid var(--border-line);background:var(--bg-base)}
+.mobile-fixed-bar a{padding:14px 8px;text-align:center;font-size:15px;font-weight:600}
+.mobile-fixed-bar .m-tel{background:var(--bg-base);color:var(--text-main)}
+.mobile-fixed-bar .m-line{background:var(--line-green);color:#FFFFFF}
+@media (min-width:768px){.mobile-fixed-bar{display:none}footer{padding-bottom:40px}}
+@media (max-width:767px){
+  body{font-size:16px}
+  .header-tel{display:none}
+  .fact-band{grid-template-columns:1fr 1fr}
+  .symptom-list{grid-template-columns:1fr}
+  .staff-grid{grid-template-columns:1fr}
+  .staff-photo{max-width:320px}
+  .arrival{grid-template-columns:1fr}
+  .line-grid{grid-template-columns:1fr}
+  .flow-list li{grid-template-columns:44px 1fr;gap:12px}
+  .flow-num{font-size:24px}
+  section{padding:44px 0}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="container header-inner">
+    <div class="shop-name"><span class="nw">整体院</span> <span class="nw">和-KAZU-</span> <span class="nw">御殿場</span><small>御殿場市の整体院・完全予約制</small></div>
+    <div class="header-actions">
+      <a class="header-tel" href="tel:07011440465">070-1144-0465<small>受付 9:00〜21:00</small></a>
+      <a class="header-cta" href="https://lin.ee/AK0ozpQ">LINEで相談</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="container hero">
+    <img class="hero-photo" src="images/hero.jpg" alt="整体院 和-KAZU- 御殿場の院内で検査をする様子">
+    <h1><span class="nw">整体院</span> <span class="nw">和-KAZU-</span> <span class="nw">御殿場</span></h1>
+    <p class="hero-lead"><span class="nw">御殿場駅から車で5分</span><span class="nw">完全予約制の整体院です</span><br><span class="nw">初回は約90分</span><span class="nw">カウンセリング・検査に30分以上</span><span class="nw">お時間をいただきます</span></p>
+    <dl class="fact-band">
+      <div><dt>営業時間</dt><dd>9:00〜21:00</dd></div>
+      <div><dt>定休日</dt><dd>不定休</dd></div>
+      <div><dt>駐車場</dt><dd>1台（2番）</dd></div>
+      <div><dt>電話</dt><dd>070-1144-0465</dd></div>
+    </dl>
+  </div>
+
+  <section id="symptoms">
+    <div class="container">
+      <h2 class="section-title"><span class="nw">対応する症状</span></h2>
+      <p class="lead"><span class="nw">当院では初回に</span><span class="nw">問診・カウンセリング・検査を行い、</span><span class="nw">痛みの原因を</span><span class="nw">確認してから</span><span class="nw">施術方針を説明しています。</span><span class="nw">施術は筋肉・筋膜へ</span><span class="nw">アプローチする</span><span class="nw">ソフトな整体です。</span><span class="nw">担当は国家資格を</span><span class="nw">持つ施術家です。</span></p>
+      <ul class="symptom-list">
+        <li>ぎっくり腰</li>
+        <li>坐骨神経痛</li>
+        <li>ヘルニア</li>
+        <li>脊柱管狭窄症</li>
+        <li>腰椎分離・すべり症</li>
+        <li>梨状筋症候群</li>
+        <li>側弯症</li>
+        <li>肩こり・首こり</li>
+        <li>頭痛・めまい</li>
+        <li>四十肩・五十肩</li>
+        <li>股関節痛</li>
+        <li>膝痛</li>
+      </ul>
+      <p class="note">その他の症状は予約時にご相談ください。</p>
+    </div>
+  </section>
+
+  <section id="flow" class="warm">
+    <div class="container">
+      <h2 class="section-title"><span class="nw">初めての方へ</span> <span class="nw">施術の流れ</span></h2>
+      <p class="lead"><span class="nw">初回は</span><span class="nw">カウンセリング・検査を含め</span><span class="nw">約90分です。</span><span class="nw">当日の流れは</span><span class="nw">次の7段階です。</span></p>
+      <ol class="flow-list">
+        <li><div class="flow-num">1</div><div class="flow-body"><h3>問診票の記入</h3><p><span class="nw">痛い場所・過去の症状・</span><span class="nw">痛みが出る動作を</span><span class="nw">記入していただきます。</span></p></div></li>
+        <li><div class="flow-num">2</div><div class="flow-body"><h3>カウンセリング</h3><p><span class="nw">現在の症状・お悩み・不安を</span><span class="nw">お伺いします。</span></p></div></li>
+        <li><div class="flow-num">3</div><div class="flow-body"><h3>検査</h3><p><span class="nw">姿勢・左右のバランス・</span><span class="nw">筋肉の動き・関節の可動域を</span><span class="nw">確認します。</span></p></div></li>
+      </ol>
+      <img loading="lazy" class="flow-photo" src="images/counseling.jpg" alt="カウンセリングで症状を聞く様子">
+      <ol class="flow-list" start="4">
+        <li><div class="flow-num">4</div><div class="flow-body"><h3>施術方針の説明</h3><p><span class="nw">身体の状態・痛みの原因・</span><span class="nw">施術の進め方を</span><span class="nw">説明します。</span><span class="nw">内容にご納得いただいてから</span><span class="nw">施術を開始します。</span></p></div></li>
+        <li><div class="flow-num">5</div><div class="flow-body"><h3>施術</h3><p><span class="nw">筋肉・筋膜へ</span><span class="nw">アプローチする</span><span class="nw">ソフトな整体を</span><span class="nw">行います。</span><span class="nw">骨を鳴らす施術は</span><span class="nw">行いません。</span></p></div></li>
+      </ol>
+      <img loading="lazy" class="flow-photo" src="images/treatment.jpg" alt="ベッドで施術をする様子">
+      <ol class="flow-list" start="6">
+        <li><div class="flow-num">6</div><div class="flow-body"><h3>再検査と施術計画の説明</h3><p><span class="nw">施術後に痛み・動き・姿勢を</span><span class="nw">再確認します。</span><span class="nw">来院の頻度・料金・</span><span class="nw">セルフケアの方法を</span><span class="nw">説明します。</span></p></div></li>
+        <li><div class="flow-num">7</div><div class="flow-body"><h3>セルフケアの指導・お会計</h3><p><span class="nw">ストレッチ・体操・</span><span class="nw">日常生活の注意点を</span><span class="nw">お伝えします。</span></p></div></li>
+      </ol>
+      <img loading="lazy" class="flow-photo" src="images/aftercare.jpg" alt="ストレッチの指導をする様子">
+    </div>
+  </section>
+
+  <section id="price" class="price-band">
+    <div class="container">
+      <h2 class="section-title"><span class="nw">料金</span></h2>
+      <p class="price-course">根本改善コース</p>
+      <div class="price-main"><span class="price-num">1,980</span><span class="price-unit">円（税込）</span><span class="price-usual"><span class="nw">初回料金です。</span><span class="nw">通常1回は</span><span class="nw">11,000円（税込）です。</span></span></div>
+      <p><span class="nw">初回は約90分です。</span><span class="nw">カウンセリング・検査に30分以上</span><span class="nw">お時間をいただきます。</span><span class="nw">来院回数・料金の詳細は</span><span class="nw">再検査の後に</span><span class="nw">説明します。</span></p>
+      <p class="note"><span class="nw">料金は既存ホームページの</span><span class="nw">表記です。</span><span class="nw">最新情報は予約時に</span><span class="nw">ご確認ください。</span></p>
+    </div>
+  </section>
+
+  <section id="staff">
+    <div class="container">
+      <h2 class="section-title"><span class="nw">担当者</span></h2>
+      <div class="staff-grid">
+        <img loading="lazy" class="staff-photo" src="images/staff.jpg" alt="院長 長田英司">
+        <div>
+          <p class="staff-role">院長</p>
+          <p class="staff-name">長田 英司</p>
+          <ul class="staff-facts">
+            <li><span class="nw">柔道整復師（国家資格）・</span><span class="nw">KTRテクニックインストラクター</span></li>
+            <li><span class="nw">伊藤超短波株式会社に</span><span class="nw">18年勤務し、</span><span class="nw">盛岡市の整骨院に</span><span class="nw">6年勤務しました。</span></li>
+            <li><span class="nw">得意な施術は</span><span class="nw">骨盤周りのストレッチ・</span><span class="nw">超音波とハイボルテージの併用・</span><span class="nw">超短波温熱療法です。</span></li>
+          </ul>
+          <p class="note"><span class="nw">代表の迫田和也は</span><span class="nw">柔道整復師（国家資格）で、</span><span class="nw">施術歴は20年です。</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="access" class="warm">
+    <div class="container">
+      <h2 class="section-title"><span class="nw">院情報・アクセス</span></h2>
+      <table class="info-table">
+        <tr><th>店名</th><td>整体院 和-KAZU- 御殿場</td></tr>
+        <tr><th>住所</th><td><span class="nw">〒412-0026</span> <span class="nw">静岡県御殿場市</span><span class="nw">東田中1250</span> <span class="nw">グリーンガーデン205号室</span></td></tr>
+        <tr><th>交通</th><td>「御殿場」駅より車で5分</td></tr>
+        <tr><th>駐車場</th><td>有（1台）。マンション内の2番をご利用ください。</td></tr>
+        <tr><th>営業時間</th><td>9:00〜21:00</td></tr>
+        <tr><th>定休日</th><td>不定休</td></tr>
+        <tr><th>電話</th><td><span class="nw">070-1144-0465</span><span class="nw">（受付 9:00〜21:00）</span></td></tr>
+      </table>
+      <p class="lead"><span class="nw">当院はマンションの</span><span class="nw">2階にあります。</span><span class="nw">到着の順番は</span><span class="nw">次のとおりです。</span></p>
+      <div class="arrival">
+        <figure>
+          <img loading="lazy" src="images/building.jpg" alt="赤い屋根の黄色い建物と院のあるマンション">
+          <figcaption><strong>1. 建物の目印</strong><span class="nw">赤い屋根の黄色い建物を</span><span class="nw">目印にお進みください。</span><span class="nw">その奥のマンションが</span><span class="nw">当院です。</span></figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="images/parking.jpg" alt="マンション内の駐車場">
+          <figcaption><strong>2. 駐車場</strong><span class="nw">お車でお越しの場合は</span><span class="nw">2番に停めてください。</span></figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="images/entrance.jpg" alt="マンションの入口">
+          <figcaption><strong>3. 入口</strong><span class="nw">マンションの下をくぐり、</span><span class="nw">入口へお進みください。</span></figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="images/intercom.jpg" alt="オートロックの操作盤">
+          <figcaption><strong>4. オートロック</strong><span class="nw">205を押して</span><span class="nw">お呼び出しください。</span><span class="nw">エレベーターで2階へ上がり、</span><span class="nw">ホールを出て</span><span class="nw">一番奥の205号室へ</span><span class="nw">お越しください。</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="line">
+    <div class="container">
+      <h2 class="section-title"><span class="nw">LINEでの予約・お知らせ</span></h2>
+      <p class="lead"><span class="nw">LINEでは予約・相談を</span><span class="nw">受け付けています。</span><span class="nw">友だち追加後は、</span><span class="nw">空き状況・休診日のお知らせ・</span><span class="nw">セルフケアの案内を</span><span class="nw">受け取る連絡網として</span><span class="nw">ご利用いただけます。</span></p>
+      <div class="line-grid">
+        <div class="rich-menu" aria-label="LINEリッチメニューの導入イメージ">
+          <div class="rich-menu-head">整体院 和-KAZU- 御殿場</div>
+          <div class="rich-menu-tiles">
+            <div>予約する<span>LINEで相談</span></div>
+            <div>料金・流れ<span>初回約90分</span></div>
+            <div>空き状況<span>お知らせ</span></div>
+            <div><span class="nw">休診・時間</span><span>9:00〜21:00</span></div>
+            <div>アクセス<span>駐車場2番</span></div>
+            <div>セルフケア<span>ストレッチ案内</span></div>
+          </div>
+        </div>
+        <div>
+          <ul class="delivery-list">
+            <li><strong>空き状況のお知らせ（配信例）</strong><p><span class="nw">本日の空き状況を</span><span class="nw">お知らせします。</span><span class="nw">ご希望の時間は</span><span class="nw">LINEでご相談ください。</span></p></li>
+            <li><strong>休診のお知らせ（配信例）</strong><p><span class="nw">休診日が決まりましたら、</span><span class="nw">こちらでお知らせします。</span></p></li>
+            <li><strong>セルフケアの案内（配信例）</strong><p><span class="nw">ご自宅でできる</span><span class="nw">ストレッチの案内を</span><span class="nw">お送りします。</span></p></li>
+          </ul>
+          <p class="note"><span class="nw">リッチメニューは</span><span class="nw">導入イメージです。</span><span class="nw">本番公開時に</span><span class="nw">正式なLINE公式アカウントへ差し替えます。</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="warm">
+    <div class="container">
+      <h2 class="section-title"><span class="nw">ご予約・お問い合わせ</span></h2>
+      <p class="lead"><span class="nw">当日のご予約は</span><span class="nw">お電話でご連絡ください。</span><span class="nw">メールフォームでの</span><span class="nw">当日予約は</span><span class="nw">受け付けていません。</span></p>
+      <div class="contact-buttons">
+        <a class="btn btn-tel" href="tel:07011440465"><span>電話で予約する（070-1144-0465）</span><small>受付 9:00〜21:00</small></a>
+        <a class="btn btn-line" href="https://lin.ee/AK0ozpQ"><span>LINEで予約・相談する</span><small>空き状況・休診のお知らせも受け取れます</small></a>
+        <a class="btn btn-form" href="https://gotenba.kazu-seitai.com/contact"><span>予約フォームで申し込む</span><small>希望日を第2希望まで選べます</small></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p class="shop">整体院 和-KAZU- 御殿場</p>
+    <p><span class="nw">〒412-0026</span> <span class="nw">静岡県御殿場市</span><span class="nw">東田中1250</span> <span class="nw">グリーンガーデン205号室</span>／<span class="nw">「御殿場」駅より車で5分</span>／<span class="nw">070-1144-0465</span></p>
+    <p><span class="nw">※本ページは</span><span class="nw">ホームページ改善の</span><span class="nw">ご提案用に</span><span class="nw">作成した試作デモです。</span><span class="nw">本番公開時に</span><span class="nw">店舗様ご提供の写真・</span><span class="nw">正式なLINE公式アカウントへ差し替えます</span></p>
+    <p>本ページは7日後に自動で削除されます。</p>
+  </div>
+</footer>
+
+<div class="mobile-fixed-bar">
+  <a class="m-tel" href="tel:07011440465">電話する</a>
+  <a class="m-line" href="https://lin.ee/AK0ozpQ">LINEで予約・相談</a>
+</div>
+</body>
+</html>
