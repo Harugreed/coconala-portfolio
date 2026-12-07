@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="株式会社藤井工務店は大阪市を中心に近畿一円で工場・倉庫・ビルなどの改装工事やリフォームに対応しています。">
+<title>株式会社藤井工務店｜大阪市でリフォーム・改装工事</title>
+<style>
+:root{
+  --bg-base:#FFFFFF;
+  --bg-sub:#F4F4F2;
+  --ink:#211D19;
+  --text-main:#1C1A17;
+  --text-muted:#5A564F;
+  --brand-accent:#8A6A48;
+  --line-green:#06C755;
+  --border-line:#E3E1DC;
+  --font-heading:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+  --font-body:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg-base);color:var(--text-main);font-family:var(--font-body);font-size:16px;line-height:1.85;letter-spacing:.04em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+.nw{white-space:nowrap}
+.container{width:100%;max-width:1080px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:100;background:var(--bg-base);border-bottom:1px solid var(--border-line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.shop-logo{font-family:var(--font-heading);font-size:19px;font-weight:600;letter-spacing:.06em}
+.shop-logo small{display:block;font-family:var(--font-body);font-size:11px;font-weight:400;color:var(--text-muted);letter-spacing:.12em}
+nav.main-nav{display:flex;gap:24px;font-size:14px}
+nav.main-nav a{padding:4px 0;border-bottom:2px solid transparent}
+nav.main-nav a:hover{border-bottom-color:var(--brand-accent)}
+.header-cta{display:inline-flex;align-items:center;background:var(--ink);color:#FFFFFF;padding:10px 18px;font-size:14px;font-weight:600;border-radius:4px;white-space:nowrap}
+@media(max-width:767px){nav.main-nav{display:none}}
+.hero{position:relative}
+.hero-photo{width:100%;height:min(72vh,560px);object-fit:cover}
+.hero-band{background:var(--ink);color:#FFFFFF;padding:32px 0 36px}
+.hero-band h1{font-family:var(--font-heading);font-size:clamp(28px,5vw,44px);font-weight:600;line-height:1.4;letter-spacing:.05em;margin-bottom:12px}
+.hero-lead{font-size:16px;line-height:1.8;max-width:720px}
+.hero-facts{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:20px;padding-top:20px;border-top:1px solid #4A443C;font-size:14px}
+.hero-facts span b{font-weight:600;color:#D8C9AE;margin-right:8px}
+section{padding:64px 0}
+section + section{border-top:1px solid var(--border-line)}
+.section-title{font-family:var(--font-heading);font-size:26px;font-weight:600;line-height:1.45;margin-bottom:16px}
+.section-title::after{content:"";display:block;width:48px;height:3px;background:var(--brand-accent);margin-top:12px}
+.section-lead{max-width:760px;margin-bottom:40px}
+.service-row{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:32px 0;border-top:1px solid var(--border-line)}
+.service-row:first-of-type{border-top:none;padding-top:0}
+.service-row.reverse .service-photo{order:2}
+.service-photo{width:100%;aspect-ratio:3/2;object-fit:cover}
+.service-name{font-family:var(--font-heading);font-size:21px;font-weight:600;line-height:1.5;margin-bottom:12px}
+.service-text{font-size:15px}
+@media(max-width:767px){.service-row{grid-template-columns:1fr;gap:20px}.service-row.reverse .service-photo{order:0}}
+.reasons{background:var(--ink);color:#F2EFE9;border-top:none}
+.reasons .section-title{color:#FFFFFF}
+.reason-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:8px}
+.reason-num{font-family:var(--font-heading);font-size:44px;font-weight:600;color:#D8C9AE;line-height:1;margin-bottom:16px}
+.reason-name{font-family:var(--font-heading);font-size:19px;font-weight:600;line-height:1.55;margin-bottom:12px}
+.reason-text{font-size:14px;line-height:1.85;color:#E4DFD4}
+@media(max-width:767px){.reason-grid{grid-template-columns:1fr;gap:32px}}
+.works-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:40px}
+.works-item img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.works-name{font-family:var(--font-heading);font-size:17px;font-weight:600;margin-top:12px;line-height:1.5}
+.works-detail{font-size:14px;color:var(--text-muted);line-height:1.8}
+@media(max-width:767px){.works-grid{grid-template-columns:1fr}}
+.works-list{list-style:none;border-top:1px solid var(--border-line)}
+.works-list li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--border-line);font-size:15px}
+.works-list .area{color:var(--text-muted);white-space:nowrap}
+.message-row{display:grid;grid-template-columns:5fr 7fr;gap:40px;align-items:start}
+.message-photo{width:100%;aspect-ratio:3/2;object-fit:cover}
+.message-name{font-family:var(--font-heading);font-size:18px;font-weight:600;margin-bottom:16px;line-height:1.6}
+.message-text p{margin-bottom:16px;font-size:15px}
+@media(max-width:767px){.message-row{grid-template-columns:1fr;gap:24px}}
+.line-section{background:var(--bg-sub)}
+.line-row{display:grid;grid-template-columns:5fr 7fr;gap:40px;align-items:start}
+.phone{max-width:320px;margin:0 auto;background:#FFFFFF;border:1px solid var(--border-line);border-radius:4px;overflow:hidden}
+.phone-head{background:var(--ink);color:#FFFFFF;padding:12px 16px;font-size:13px;font-weight:600}
+.richmenu{display:grid;grid-template-columns:repeat(3,1fr)}
+.richmenu div{padding:18px 6px;text-align:center;font-size:12px;line-height:1.5;border-right:1px solid var(--border-line);border-bottom:1px solid var(--border-line)}
+.richmenu div:nth-child(3n){border-right:none}
+.richmenu div:nth-child(n+4){border-bottom:none}
+.richmenu b{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
+.line-examples h3{font-family:var(--font-heading);font-size:18px;font-weight:600;margin-bottom:16px}
+.bubble{background:#FFFFFF;border:1px solid var(--border-line);border-left:4px solid var(--line-green);padding:16px 20px;margin-bottom:16px}
+.bubble-name{font-size:13px;font-weight:600;color:#0B7A3E;margin-bottom:6px}
+.bubble p{font-size:14px;line-height:1.8}
+.line-note{font-size:13px;color:var(--text-muted)}
+@media(max-width:767px){.line-row{grid-template-columns:1fr;gap:24px}}
+.info-table{width:100%;border-collapse:collapse}
+.info-table th,.info-table td{padding:14px 0;border-bottom:1px solid var(--border-line);text-align:left;vertical-align:top;font-size:15px}
+.info-table th{width:28%;max-width:180px;font-weight:600;color:var(--text-muted)}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px 12px;border-radius:4px;font-weight:600;text-align:center;font-size:15px;line-height:1.5}
+.btn small{font-size:12px;font-weight:400;margin-top:4px}
+.btn-tel{background:var(--ink);color:#FFFFFF}
+.btn-tel small{color:#D8C9AE}
+.btn-line{background:var(--line-green);color:#FFFFFF}
+.btn-line small{color:#E6F7EC}
+.btn-form{background:#FFFFFF;color:var(--text-main);border:1px solid var(--ink)}
+.btn-form small{color:var(--text-muted)}
+@media(max-width:767px){.contact-grid{grid-template-columns:1fr}.info-table th{width:36%}}
+footer{background:var(--bg-sub);padding:40px 0 96px;font-size:13px;color:var(--text-muted)}
+footer .foot-name{font-family:var(--font-heading);font-size:16px;font-weight:600;color:var(--text-main);margin-bottom:8px}
+footer p{margin-bottom:8px;line-height:1.8}
+.mobile-fixed-bar{position:fixed;bottom:0;left:0;width:100%;display:grid;grid-template-columns:1fr 1fr;z-index:200;border-top:1px solid var(--border-line)}
+.mobile-fixed-bar a{padding:14px 8px;text-align:center;font-size:14px;font-weight:600}
+.m-tel{background:#FFFFFF;color:var(--text-main)}
+.m-line{background:var(--line-green);color:#FFFFFF}
+@media(min-width:768px){.mobile-fixed-bar{display:none}footer{padding-bottom:40px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="container header-inner">
+    <div class="shop-logo">株式会社藤井工務店<small>大阪市でリフォーム・改装工事</small></div>
+    <nav class="main-nav">
+      <a href="#service">業務内容</a>
+      <a href="#works">施工事例</a>
+      <a href="#company">会社案内</a>
+    </nav>
+    <a href="tel:0649800661" class="header-cta">電話 06-4980-0661</a>
+  </div>
+</header>
+
+<div class="hero">
+  <img src="hero-ldk.jpg" alt="株式会社藤井工務店の施工事例" class="hero-photo">
+  <div class="hero-band">
+    <div class="container">
+      <h1><span class="nw">株式会社</span><span class="nw">藤井工務店</span></h1>
+      <p class="hero-lead"><span class="nw">工場・倉庫・ビルなどの改装工事や、</span><span class="nw">店舗・マンションのリフォームまで</span><span class="nw">幅広く対応しています。</span></p>
+      <div class="hero-facts">
+        <span><b>所在地</b>大阪市城東区鴫野東</span>
+        <span><b>営業時間</b>8:00〜19:00</span>
+        <span><b>定休日</b>年中無休</span>
+        <span><b>対応エリア</b>大阪市を中心に近畿一円</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+<section id="service">
+  <div class="container">
+    <h2 class="section-title">業務内容</h2>
+    <p class="section-lead">工場や事務所・賃貸物件の改装工事を中心に行っております。一般住宅や店舗のリフォームや<span class="nw">リノベーション</span>・外壁工事など、幅広く対応可能です。外装から内装まで一貫して承ることもできます。</p>
+
+    <div class="service-row">
+      <img loading="lazy" src="work-factory.jpg" alt="工場・倉庫・ビルなどの改装工事" class="service-photo">
+      <div>
+        <h3 class="service-name"><span class="nw">工場・倉庫・ビルなどの</span><span class="nw">改装工事</span></h3>
+        <p class="service-text">工場をはじめとする施設やビル・倉庫などの<span class="nw">メンテナンス</span>・改装工事を承っております。外壁の塗装のほか、屋根工事では折板や<span class="nw">波型スレート</span>・<span class="nw">ガルバリウム鋼板</span>など様々なタイプの屋根の補修も可能です。全面改装のほか部分的な補修も承ります。</p>
+      </div>
+    </div>
+
+    <div class="service-row reverse">
+      <img loading="lazy" src="work-vacant.jpg" alt="空き家・賃貸物件の補強修繕" class="service-photo">
+      <div>
+        <h3 class="service-name"><span class="nw">空き家・賃貸物件の</span><span class="nw">補強修繕</span></h3>
+        <p class="service-text">空き家の補強修繕工事では、素材の特性を活用しながら現代の生活に不自由のない住まいへの再生をご提案いたします。賃貸物件の補強修繕では、入居検討者の方に良い印象を持ってもらえるよう、ポイントを抑えた修繕工事を実施いたします。</p>
+      </div>
+    </div>
+
+    <div class="service-row">
+      <img loading="lazy" src="work-reform.jpg" alt="リフォーム・リノベーション" class="service-photo">
+      <div>
+        <h3 class="service-name">リフォーム・<span class="nw">リノベーション</span></h3>
+        <p class="service-text">水回りは使用頻度の高い箇所です。最新の設備に入れ替えるだけでも機能性は格段とアップします。「キッチンを広くしたい」「トイレ掃除を楽にしたい」などのご要望に、リフォーム・<span class="nw">リノベーション</span>でお応えいたします。</p>
+      </div>
+    </div>
+
+    <div class="service-row reverse">
+      <img loading="lazy" src="work-shop.jpg" alt="店舗リフォーム" class="service-photo">
+      <div>
+        <h3 class="service-name">店舗リフォーム</h3>
+        <p class="service-text">店舗リフォームでは、お客様と従業員の皆さまの動線づくりが重要です。店内のデザインや照明の構成など雰囲気を重視しながら、従業員の皆さまの働きやすさも考慮したお店作りを行います。イメージやご予算など、ご要望を叶える店舗リフォームをご提案いたします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reasons">
+  <div class="container">
+    <h2 class="section-title">選ばれる理由</h2>
+    <div class="reason-grid">
+      <div>
+        <div class="reason-num">一</div>
+        <h3 class="reason-name"><span class="nw">美しい仕上がりと</span><span class="nw">高品質な施工</span></h3>
+        <p class="reason-text">工場や事務所・店舗などの<span class="nw">リフォーム</span>・改修工事を幅広く対応してきました。様々な現場を経験してきたからできる美しい仕上がり・品質の高い施工でお客様の理想を形にいたします。ヒアリングも大事にしておりますので、気になることはお気軽にご相談ください。</p>
+      </div>
+      <div>
+        <div class="reason-num">二</div>
+        <h3 class="reason-name">内面からのリフォーム</h3>
+        <p class="reason-text">表面ばかりが美しい<span class="nw">リフォーム</span>ではなく、内面からの<span class="nw">リフォーム</span>を意識した施工をお届けいたします。クロスの張り替えは下地処理が甘いとすぐに<span class="nw">シワになったり</span>剥がれてしまいます。当社では下地処理から行い、快適に過ごせる空間に<span class="nw">仕上げています</span>。</p>
+      </div>
+      <div>
+        <div class="reason-num">三</div>
+        <h3 class="reason-name">大工直営の自社施工</h3>
+        <p class="reason-text">株式会社藤井工務店は大工直営の自社施工店です。ご依頼いただきましたら、打ち合わせから工事・<span class="nw">アフターフォロー</span>まで全て自社で対応いたします。当社では「施工完了からが本当のお付き合い」と考えております。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="works">
+  <div class="container">
+    <h2 class="section-title">施工事例</h2>
+    <p class="section-lead">こちらでは当社が承った施工事例をご紹介しています。「コストを削減したい」「今あるものを利用しながらできますか」などのお悩みやご要望はお気軽にご相談ください。</p>
+    <div class="works-grid">
+      <div class="works-item">
+        <img loading="lazy" src="work-factory.jpg" alt="城東区 マンション改修工事">
+        <h3 class="works-name">城東区 マンション改修工事</h3>
+        <p class="works-detail">約30㎡のマンション共用部分<br>廊下の床を変更しています<br>外壁部分の大理石を貼り替え<br>雨漏りの修繕を行っています<br>1Rの床も木目調に仕上げています</p>
+      </div>
+      <div class="works-item">
+        <img loading="lazy" src="work-lights.jpg" alt="東淀川区 ラウンジ改修工事">
+        <h3 class="works-name">東淀川区 ラウンジ改修工事</h3>
+        <p class="works-detail">店舗・ラウンジの内装改修工事です</p>
+      </div>
+      <div class="works-item">
+        <img loading="lazy" src="work-shop.jpg" alt="店舗リフォーム">
+        <h3 class="works-name">店舗リフォーム</h3>
+        <p class="works-detail">動線と雰囲気を考えた店舗の内装工事です</p>
+      </div>
+      <div class="works-item">
+        <img loading="lazy" src="work-roof.jpg" alt="城東区 屋根工事">
+        <h3 class="works-name">城東区 屋根工事</h3>
+        <p class="works-detail">屋根の補修と改修工事です</p>
+      </div>
+    </div>
+    <ul class="works-list">
+      <li><span>マンション改修工事</span><span class="area">城東区</span></li>
+      <li><span>ラウンジ改修工事</span><span class="area">東淀川区</span></li>
+      <li><span>ビル内装工事</span><span class="area">淀川区</span></li>
+      <li><span>工場改修工事</span><span class="area">生野区</span></li>
+      <li><span>マンション</span><span class="area">守口市</span></li>
+      <li><span>外壁塗装</span><span class="area">京都府精華町</span></li>
+      <li><span>改修工事</span><span class="area">東大阪市瓜生堂</span></li>
+      <li><span>屋根工事</span><span class="area">城東区</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="message">
+  <div class="container">
+    <h2 class="section-title">代表メッセージ</h2>
+    <div class="message-row">
+      <img loading="lazy" src="work-reform.jpg" alt="株式会社藤井工務店の施工事例" class="message-photo">
+      <div class="message-text">
+        <p class="message-name">代表取締役　藤井 隆司</p>
+        <p>株式会社藤井工務店、代表取締役の<span class="nw">藤井 隆司です</span>。当社は工場・倉庫・ビルなどの改装工事や、空き家や賃貸物件のリフォームなど、様々な建物の幅広い工事のご依頼を承っております。</p>
+        <p>お客様のご要望を第一に、豊富な経験や<span class="nw">ノウハウ</span>から最適なご提案をし、より満足のいく工事をお届けいたします。どんな小さなご依頼でも喜んでお伺いし、誠心誠意対応いたします。</p>
+        <p>住まい・店舗を問わず建物に関することなら、何でも株式会社藤井工務店にお任せください。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="line-section" id="line">
+  <div class="container">
+    <h2 class="section-title">LINEのご案内</h2>
+    <p class="section-lead">LINE公式アカウントでは、見学会のご案内や点検・<span class="nw">メンテナンス</span>の連絡をお届けできます。施工事例の確認や工事のご相談も、<span class="nw">スマホ</span>からそのまま送れます。</p>
+    <div class="line-row">
+      <div>
+        <div class="phone">
+          <div class="phone-head">株式会社藤井工務店</div>
+          <div class="richmenu">
+            <div><b>施工事例</b>事例を見る</div>
+            <div><b>業務内容</b>工事の種類</div>
+            <div><b>見学会</b>ご案内</div>
+            <div><b>点検のご相談</b>メンテナンス</div>
+            <div><b>会社案内</b>概要・資格</div>
+            <div><b>お問い合わせ</b>相談する</div>
+          </div>
+        </div>
+        <p class="line-note" style="text-align:center;margin-top:12px">リッチメニューの表示イメージです</p>
+      </div>
+      <div class="line-examples">
+        <h3>配信例（イメージ）</h3>
+        <div class="bubble">
+          <p class="bubble-name">見学会のご案内</p>
+          <p>施工事例の見学会を開催いたします。日程と場所はLINEでお知らせいたしますので、ご希望の方はお気軽にご返信ください。</p>
+        </div>
+        <div class="bubble">
+          <p class="bubble-name">点検のご連絡</p>
+          <p>施工から1年が経過いたしました。点検・<span class="nw">メンテナンス</span>のご希望がございましたら、LINEからご連絡ください。</p>
+        </div>
+        <p class="line-note">工事の進み具合や点検時期の連絡も、LINEでそのまま届けられます。ホームページを更新しなくても、お客様へ直接お知らせできます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="company">
+  <div class="container">
+    <h2 class="section-title">会社概要</h2>
+    <table class="info-table">
+      <tr><th>会社名</th><td>株式会社藤井工務店</td></tr>
+      <tr><th>代表取締役</th><td>藤井 隆司</td></tr>
+      <tr><th>住所</th><td>〒536-0013　大阪府大阪市城東区<span class="nw">鴫野東3丁目17番4号</span></td></tr>
+      <tr><th>電話番号</th><td>06-4980-0661</td></tr>
+      <tr><th>FAX番号</th><td>06-7182-8503</td></tr>
+      <tr><th>営業時間</th><td>8:00〜19:00</td></tr>
+      <tr><th>定休日</th><td>年中無休</td></tr>
+      <tr><th>所有資格</th><td>大阪府建設業許可 第150804号・二級建築士・<span class="nw">住宅省エネルギー施工技術者</span></td></tr>
+      <tr><th>対応エリア</th><td>大阪市を中心に近畿一円にお伺い</td></tr>
+      <tr><th><span class="nw">取り扱いメーカー</span></th><td>全メーカー対応</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">お問い合わせ</h2>
+    <p class="section-lead">工場・倉庫・ビルなどの改装工事や、<span class="nw">店舗・マンションのリフォームまで</span><span class="nw">幅広く対応しています。</span>お気軽にお問い合わせください。</p>
+    <div class="contact-grid">
+      <a href="tel:0649800661" class="btn btn-tel"><span>電話で問い合わせる</span><small>06-4980-0661（8:00〜19:00・年中無休）</small></a>
+      <a href="https://lin.ee/l8vGbZ0" class="btn btn-line"><span>LINEで相談する</span><small>施工事例の確認や工事のご相談に</small></a>
+      <a href="https://www.fujii-koumuten.com/contact/" class="btn btn-form"><span>メールフォーム</span><small>フォームから送れます</small></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <p class="foot-name">株式会社藤井工務店</p>
+    <p>〒536-0013　大阪府大阪市城東区<span class="nw">鴫野東3丁目17番4号</span>　電話 06-4980-0661</p>
+    <p>※本ページはホームページ改善のご提案用に作成した試作デモです。本番公開時に店舗様ご提供の写真・正式なLINE公式アカウントへ差し替えます</p>
+    <p>本ページは7日後に自動で削除されます。</p>
+  </div>
+</footer>
+
+<div class="mobile-fixed-bar">
+  <a href="tel:0649800661" class="m-tel">電話する</a>
+  <a href="https://lin.ee/l8vGbZ0" class="m-line">LINEで相談する</a>
+</div>
+</body>
+</html>
