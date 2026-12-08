@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="静岡県湖西市の株式会社朝倉工務店。大正14年創業、注文住宅・リフォーム・工場建築・公共工事・土木工事に対応しています。">
+  <title>株式会社朝倉工務店｜静岡県湖西市の注文住宅・リフォーム・工場建築・公共工事</title>
+  <style>
+    :root {
+      --bg-base: #FFFFFF;
+      --bg-sub: #F2F3F5;
+      --text-main: #1C1C1C;
+      --text-muted: #595959;
+      --brand-main: #2F3C4E;
+      --brand-accent: #C8102E;
+      --line-green: #06C755;
+      --border-line: #D8DBDF;
+      --font-heading: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+      --font-body: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "Meiryo", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.85;
+      letter-spacing: 0.04em;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    .nb { white-space: nowrap; }
+    header {
+      border-bottom: 1px solid var(--border-line);
+      padding: 12px 0;
+      background: var(--bg-base);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .shop-logo img { height: 36px; width: auto; }
+    .header-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background-color: var(--brand-main); color: #FFFFFF;
+      padding: 10px 16px; font-size: 14px; font-weight: 600; border-radius: 4px;
+      white-space: nowrap;
+    }
+    .sign-band { width: 100%; }
+    .sign-band img { width: 100%; height: auto; }
+    .hero { padding: 40px 0 48px; }
+    .hero-photo { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 32px; background-color: var(--bg-sub); }
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 600; line-height: 1.45; margin-bottom: 16px; text-align: left;
+    }
+    .hero-lead { font-size: 16px; margin-bottom: 16px; max-width: 720px; }
+    .hero-facts { font-size: 15px; color: var(--text-muted); }
+    .years-band { background-color: var(--brand-main); color: #FFFFFF; padding: 48px 0; }
+    .years-inner { display: flex; align-items: baseline; gap: 32px; flex-wrap: wrap; }
+    .years-num {
+      font-family: var(--font-heading); font-weight: 600; line-height: 1;
+      font-size: clamp(64px, 14vw, 120px); letter-spacing: 0.02em;
+    }
+    .years-num .unit { font-size: 0.38em; margin-left: 8px; }
+    .years-text { font-size: 15px; line-height: 1.9; }
+    .years-text .accent-line { display: block; width: 48px; height: 3px; background-color: var(--brand-accent); margin-bottom: 16px; }
+    section { padding: 56px 0; border-top: 1px solid var(--border-line); }
+    .section-label { font-size: 12px; letter-spacing: 0.18em; color: var(--text-muted); margin-bottom: 8px; }
+    .section-title {
+      font-family: var(--font-heading); font-size: 26px; font-weight: 600;
+      margin-bottom: 24px; line-height: 1.5;
+    }
+    .section-lead { max-width: 720px; margin-bottom: 32px; }
+    .strength { padding: 28px 0; border-bottom: 1px solid var(--border-line); }
+    .strength:last-child { border-bottom: none; }
+    .strength-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
+    .strength-num { font-family: var(--font-heading); font-size: 28px; font-weight: 600; color: var(--brand-main); line-height: 1; }
+    .strength-en { font-size: 12px; letter-spacing: 0.14em; color: var(--text-muted); }
+    .strength-name { font-family: var(--font-heading); font-size: 20px; font-weight: 600; }
+    .strength p { max-width: 720px; }
+    .biz-block { margin-bottom: 56px; }
+    .biz-block:last-child { margin-bottom: 0; }
+    .biz-photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 24px; background-color: var(--bg-sub); }
+    .biz-name { font-family: var(--font-heading); font-size: 22px; font-weight: 600; margin-bottom: 12px; line-height: 1.5; }
+    .biz-block p { max-width: 720px; margin-bottom: 12px; }
+    .biz-list { list-style: none; max-width: 720px; }
+    .biz-list li { padding: 10px 0; border-bottom: 1px solid var(--border-line); font-size: 15px; }
+    .biz-list li .sub { display: block; font-size: 14px; color: var(--text-muted); margin-top: 2px; }
+    .works-photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 24px; background-color: var(--bg-sub); }
+    .works-list { list-style: none; }
+    .works-list li {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+      padding: 12px 0; border-bottom: 1px solid var(--border-line); font-size: 15px;
+    }
+    .works-list .cat { font-size: 13px; color: var(--text-muted); white-space: nowrap; }
+    .line-section { background-color: var(--bg-sub); border-top: none; }
+    .line-lead { max-width: 720px; margin-bottom: 24px; }
+    .line-points { list-style: none; max-width: 720px; margin-bottom: 24px; }
+    .line-points li { padding: 12px 0; border-bottom: 1px solid var(--border-line); font-size: 15px; }
+    .line-points .pt-name { font-weight: 600; }
+    .line-note { font-size: 13px; color: var(--text-muted); max-width: 720px; }
+    .info-table { width: 100%; border-collapse: collapse; }
+    .info-table th, .info-table td {
+      padding: 16px 0; border-bottom: 1px solid var(--border-line);
+      text-align: left; vertical-align: top; font-size: 15px;
+    }
+    .info-table th { width: 30%; max-width: 160px; font-weight: 600; color: var(--text-muted); }
+    .btn-line {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background-color: var(--line-green); color: #FFFFFF;
+      padding: 14px 20px; border-radius: 4px; font-weight: 600; text-align: center;
+    }
+    .btn-line small { font-size: 12px; font-weight: 400; }
+    .btn-tel {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background-color: var(--bg-base); color: var(--text-main);
+      border: 1px solid var(--text-main);
+      padding: 14px 20px; border-radius: 4px; font-weight: 600; text-align: center;
+    }
+    .btn-tel small { font-size: 12px; font-weight: 400; color: var(--text-muted); }
+    .btn-mail {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background-color: var(--brand-main); color: #FFFFFF;
+      padding: 14px 20px; border-radius: 4px; font-weight: 600; text-align: center;
+    }
+    .btn-mail small { font-size: 12px; font-weight: 400; }
+    .contact-grid { display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 560px; }
+    .mobile-fixed-bar {
+      position: fixed; bottom: 0; left: 0; width: 100%;
+      background: var(--bg-base); border-top: 1px solid var(--border-line);
+      display: grid; grid-template-columns: 1fr 1fr; z-index: 200;
+    }
+    @media (min-width: 768px) { .mobile-fixed-bar { display: none; } }
+    .mobile-fixed-bar a { padding: 14px 8px; text-align: center; font-size: 14px; font-weight: 600; }
+    .mobile-fixed-bar .m-tel { background: var(--bg-base); color: var(--text-main); }
+    .mobile-fixed-bar .m-line { background: var(--line-green); color: #FFFFFF; }
+    footer { padding: 40px 0 96px; background: var(--bg-sub); font-size: 13px; color: var(--text-muted); }
+    footer .demo-notice { margin-top: 16px; line-height: 1.8; }
+    @media (max-width: 767px) {
+      .years-inner { gap: 16px; }
+      .shop-logo img { height: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div class="shop-logo"><img src="logo.png" alt="株式会社朝倉工務店"></div>
+      <a href="#contact" class="header-cta">お問い合わせ</a>
+    </div>
+  </header>
+
+  <div class="sign-band">
+    <img src="sign.jpg" alt="株式会社朝倉工務店の看板">
+  </div>
+
+  <main class="container">
+    <div class="hero">
+      <img src="house.jpg" alt="注文住宅の外観" class="hero-photo">
+      <h1 class="hero-title"><span class="nb">湖西の地で</span><span class="nb">100年。</span></h1>
+      <p class="hero-lead">大正14年に創業した私たちは、静岡県湖西市を拠点に注文住宅・リフォーム・工場建築・公共工事など、地域に根ざした建築を続けてきました。お客様のご希望やライフスタイルの方向性に合わせて、最適な設計士や、電気・水道・塗装などの協力業者とも連携し、「窓口ひとつで完結する安心体制」で対応しています。</p>
+      <p class="hero-facts">静岡県湖西市鷲津 ／ 営業時間 8:00〜17:30（土日定休）</p>
+    </div>
+  </main>
+
+  <div class="years-band">
+    <div class="container years-inner">
+      <div class="years-num">100<span class="unit">年</span></div>
+      <div class="years-text">
+        <span class="accent-line"></span>
+        大正14年創業、100年の歩みを礎に。<br>
+        注文住宅・リフォーム・工場建築・公共工事・土木工事まで、<br>
+        窓口ひとつで対応しています。
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section id="about">
+      <p class="section-label">ABOUT US</p>
+      <h2 class="section-title"><span class="nb">信頼を造る。</span></h2>
+      <p class="section-lead">住宅・工場・公共工事など、規模を問わず積み重ねてきた信頼が、私たちの一番の財産です。完成の先にある「安心して暮らせる毎日」まで見据えて、建築を続けています。</p>
+
+      <div class="strength">
+        <div class="strength-head">
+          <span class="strength-num">01</span>
+          <span class="strength-en">Design &amp; Dialogue</span>
+        </div>
+        <p class="strength-name"><span class="nb">設計士とつくる、</span><span class="nb">理想をカタチに</span></p>
+        <p>設計士ごとに得意分野や感性が異なります。お客様の想いや暮らしのスタイルに合わせて最適な設計士との出会いをつなぎ、誠実な施工でカタチにします。人とのつながりから生まれる家づくりを大切にしています。</p>
+      </div>
+
+      <div class="strength">
+        <div class="strength-head">
+          <span class="strength-num">02</span>
+          <span class="strength-en">Comprehensive Support</span>
+        </div>
+        <p class="strength-name"><span class="nb">建築も土木も</span><span class="nb">窓口ひとつで</span></p>
+        <p>注文住宅や工場建築、公共工事はもちろん、駐車場舗装・配管・解体などの土木工事にも対応します。長年築いた協力業者との信頼ネットワークにより、電気・水道・塗装など多岐にわたる工事をワンストップで対応できます。</p>
+      </div>
+
+      <div class="strength">
+        <div class="strength-head">
+          <span class="strength-num">03</span>
+          <span class="strength-en">Local Trust &amp; Responsibility</span>
+        </div>
+        <p class="strength-name"><span class="nb">地域に根差し、</span><span class="nb">信頼も築く</span></p>
+        <p>地域の皆さまからのご依頼の一つ一つに誠実に向き合うのが、変わらない姿勢です。住宅・工場・公共工事など、規模を問わず積み重ねてきた信頼こそ、私たちの一番の財産です。</p>
+      </div>
+    </section>
+
+    <section id="business">
+      <p class="section-label">BUSINESS</p>
+      <h2 class="section-title"><span class="nb">事業内容</span></h2>
+
+      <div class="biz-block">
+        <img src="house_detail.jpg" loading="lazy" alt="注文住宅の外観の細部" class="biz-photo">
+        <p class="biz-name"><span class="nb">注文住宅</span></p>
+        <p>家づくりは、決まった型のない完全オーダーメイドです。お客様の想いに合わせて最適な設計士をコーディネートし、ご要望・ご予算・敷地条件をヒアリングしながら、理想の住まいを共にカタチにしていきます。「建てること」よりも「暮らすこと」を大切に、家族のこれからを見据えた住まいをご提案します。</p>
+        <ul class="biz-list">
+          <li>対話から始まる家づくり<span class="sub">家族構成や生活動線、好きな空間の雰囲気まで、じっくりお話を伺いながら理想を明確にしていきます</span></li>
+          <li>最適な設計士との連携<span class="sub">設計の自由度と現場の実現力、その両方を備えた体制でプランをご提案します</span></li>
+          <li>地震に強い構造設計<span class="sub">地盤調査・基礎設計・構造計算をすべて管理し、構造上の弱点をつくらないプランをご提案します</span></li>
+        </ul>
+      </div>
+
+      <div class="biz-block">
+        <img src="case.jpg" loading="lazy" alt="施工事例の建物外観" class="biz-photo">
+        <p class="biz-name"><span class="nb">リフォーム・</span><span class="nb">リノベーション</span></p>
+        <p>見た目をきれいに整えるだけではなく、建物の構造や耐久性をしっかり確認し、安全性や快適性を保ちながら暮らしやすさを高めるご提案を行います。小さな修繕から大規模な間取り変更、中古住宅の再生まで幅広く対応しています。</p>
+        <ul class="biz-list">
+          <li>キッチン・浴室・洗面・トイレの改修<span class="sub">家事動線や収納配置を見直し、設備交換やバリアフリー改修まで対応します</span></li>
+          <li>外壁・屋根・断熱改修<span class="sub">塗装や防水、サイディングの張り替え、断熱材や遮熱塗料を用いた施工を行います</span></li>
+          <li>中古住宅購入とリノベーション<span class="sub">購入前に構造・耐震・配管・劣化状況を確認し、物件購入費と改修費を合わせた資金計画をご提案します</span></li>
+        </ul>
+      </div>
+
+      <div class="biz-block">
+        <img src="facility.jpg" loading="lazy" alt="事業用建築の外観" class="biz-photo">
+        <p class="biz-name"><span class="nb">事業用・公共建築</span></p>
+        <p>湖西エリアを中心に、工場・倉庫・医療施設・介護施設・公共施設など、地域の産業と暮らしを支える多様な建築を手がけています。設計から施工、改修、土木工事まで一貫して対応し、安全・品質・納期を徹底管理しています。</p>
+        <ul class="biz-list">
+          <li>工場・倉庫施設<span class="sub">耐久性・動線・作業効率を重視した設計を行い、稼働を止めない改修計画にも対応します</span></li>
+          <li>医療・福祉施設<span class="sub">病院・クリニック・介護施設など、清潔性と動線効率が求められる空間にご提案します</span></li>
+          <li>店舗・商業施設／オフィス・事務所<span class="sub">動線や照明、素材選びまで含めた設計を行い、既存建物を活かしたリニューアルにも対応します</span></li>
+          <li>公共施設・学校・教育施設<span class="sub">集会所・庁舎・消防施設、校舎・体育館・園舎などの新築・改修に対応します</span></li>
+        </ul>
+      </div>
+
+      <div class="biz-block">
+        <img src="site.jpg" loading="lazy" alt="土木工事の現場" class="biz-photo">
+        <p class="biz-name"><span class="nb">土木工事も</span><span class="nb">一貫対応</span></p>
+        <p>建物を建てる前の造成・舗装・排水・配管・基礎工事など、敷地の環境づくりから一貫して自社で手がけています。外構整備や駐車場、通路の舗装なども含めた総合的なご提案が可能です。</p>
+      </div>
+    </section>
+
+    <section id="works">
+      <p class="section-label">WORKS</p>
+      <h2 class="section-title"><span class="nb">施工実績</span></h2>
+      <img src="factory.jpg" loading="lazy" alt="工場建築の外観" class="works-photo">
+      <ul class="works-list">
+        <li><span>Y様 畳張替え</span><span class="cat">リフォーム</span></li>
+        <li><span>F様 プレス基礎完成</span><span class="cat">事業用</span></li>
+        <li><span>B様 無人販売所</span><span class="cat">事業用</span></li>
+        <li><span>特別養護老人ホームK様</span><span class="cat">福祉施設</span></li>
+        <li><span>豊橋市 A商会様</span><span class="cat">事業用</span></li>
+        <li><span>湖西市 あずま屋</span><span class="cat">事業用</span></li>
+        <li><span>HD様 駐車場整備工事</span><span class="cat">土木工事</span></li>
+        <li><span>太陽光パネル工事</span><span class="cat">事業用</span></li>
+        <li><span>清水区K工場</span><span class="cat">工場建築</span></li>
+      </ul>
+      <p style="margin-top: 16px; font-size: 14px; color: var(--text-muted);">施工実績の詳細は、公式サイトの施工実績ページでご確認ください。</p>
+    </section>
+  </main>
+
+  <section class="line-section" id="line">
+    <div class="container">
+      <p class="section-label">LINE</p>
+      <h2 class="section-title"><span class="nb">LINEでつながる、</span><span class="nb">建てたあとの連絡網</span></h2>
+      <p class="line-lead">家は建てて終わりではありません。見学会のお知らせや、定期点検のご連絡、台風や地震のあとの確認まで、LINE公式アカウントからまとめてお届けできる仕組みをご用意しています。お客様はトーク画面からそのままご相談いただけます。</p>
+      <ul class="line-points">
+        <li><span class="pt-name">見学会・相談会のご案内</span>　完成見学会や家づくり相談会の日程を、LINEでいち早くお知らせします</li>
+        <li><span class="pt-name">点検・メンテナンスのご連絡</span>　定期点検の時期や、住まいの手入れに関するお知らせを配信します</li>
+        <li><span class="pt-name">修繕・リフォームのご相談</span>　気になる箇所の写真をトークで送るだけで、ご相談を受け付けます</li>
+        <li><span class="pt-name">施工中の進捗共有</span>　工事の進み具合を写真付きでお届けし、現場の様子をご確認いただけます</li>
+      </ul>
+      <p class="line-note">※LINE公式アカウントは導入イメージです。本番公開時に正式なLINE公式アカウントへ差し替えます。</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="info">
+      <p class="section-label">COMPANY</p>
+      <h2 class="section-title"><span class="nb">会社情報</span></h2>
+      <table class="info-table">
+        <tr>
+          <th>会社名</th>
+          <td>株式会社朝倉工務店</td>
+        </tr>
+        <tr>
+          <th>住所</th>
+          <td>〒431-0431 静岡県湖西市鷲津1005-1</td>
+        </tr>
+        <tr>
+          <th>電話</th>
+          <td>053-576-1501</td>
+        </tr>
+        <tr>
+          <th>営業時間</th>
+          <td>8:00〜17:30（土日定休）</td>
+        </tr>
+        <tr>
+          <th>創業</th>
+          <td>大正14年</td>
+        </tr>
+        <tr>
+          <th>対応内容</th>
+          <td><span class="nb">注文住宅・リフォーム・</span><span class="nb">リノベーション・工場建築・</span><span class="nb">公共工事・土木工事</span></td>
+        </tr>
+      </table>
+    </section>
+
+    <section id="contact">
+      <p class="section-label">CONTACT</p>
+      <h2 class="section-title"><span class="nb">お問い合わせ</span></h2>
+      <p style="margin-bottom: 24px; max-width: 720px;">注文住宅・リフォーム・事業用建築のご相談は、LINE・お電話・メールフォームから受け付けています。ご希望やご予算、敷地条件をお聞かせください。</p>
+      <div class="contact-grid">
+        <a href="#line" class="btn-line">
+          <span>LINEで相談する</span>
+          <small>見学会案内・点検連絡の受け取りはこちら</small>
+        </a>
+        <a href="tel:0535761501" class="btn-tel">
+          <span>電話で問い合わせる（053-576-1501）</span>
+          <small>受付時間 8:00〜17:30（土日定休）</small>
+        </a>
+        <a href="https://asakura-k.co.jp/contact" class="btn-mail">
+          <span>メールフォームで問い合わせる</span>
+          <small>公式サイトのお問い合わせフォームへ移動します</small>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>株式会社朝倉工務店｜〒431-0431 静岡県湖西市鷲津1005-1｜TEL 053-576-1501</p>
+      <p class="demo-notice">※本ページはホームページ改善のご提案用に作成した試作デモです。本番公開時に店舗様ご提供の写真・正式なLINE公式アカウントへ差し替えます<br>※本デモページは7日後に自動で削除されます。</p>
+    </div>
+  </footer>
+
+  <div class="mobile-fixed-bar">
+    <a href="tel:0535761501" class="m-tel">電話する</a>
+    <a href="#contact" class="m-line">LINEで相談</a>
+  </div>
+
+</body>
+</html>
