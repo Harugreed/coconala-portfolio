@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>しーらかんすCafe｜沼津港・深海スイーツのお店</title>
+<meta name="description" content="沼津みなと新鮮館内のしーらかんすCafe。シーラカンスとメンダコをモチーフにしたソフトクリーム・パンケーキ・深海もなかのお店です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&family=Noto+Serif+JP:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-base:#FFFFFF;
+  --bg-sub:#F2F6F8;
+  --bg-deep:#0E1E2C;
+  --text-main:#1C1C1C;
+  --text-muted:#595959;
+  --brand-main:#16324A;
+  --brand-accent:#1B7FA8;
+  --line-green:#06C755;
+  --border-line:#DCE5EA;
+  --font-heading:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+  --font-body:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg-base);color:var(--text-main);font-family:var(--font-body);font-size:16px;line-height:1.85;letter-spacing:.04em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+.container{width:100%;max-width:1040px;margin:0 auto;padding:0 24px}
+.nw{white-space:nowrap}
+header{border-bottom:1px solid var(--border-line);background:var(--bg-base);position:sticky;top:0;z-index:100}
+.header-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0}
+.shop-logo{font-family:var(--font-heading);font-size:20px;font-weight:600;letter-spacing:.06em;color:var(--brand-main)}
+.header-nav{display:flex;align-items:center;gap:24px;font-size:14px}
+.header-nav a.nav-link{color:var(--text-main)}
+.header-cta{display:inline-flex;align-items:center;background:var(--brand-main);color:#fff;padding:10px 16px;font-size:14px;font-weight:600;border-radius:4px}
+.hero{position:relative}
+.hero-photo{width:100%;height:min(72vh,640px);object-fit:cover;object-position:center 62%}
+.hero-panel{position:absolute;left:24px;bottom:24px;background:var(--bg-base);padding:24px 28px;max-width:min(520px,calc(100% - 48px))}
+.hero-name{font-family:var(--font-heading);font-size:clamp(28px,4.5vw,42px);font-weight:600;line-height:1.4;color:var(--brand-main)}
+.hero-lead{font-family:var(--font-heading);font-size:clamp(16px,2.2vw,20px);font-weight:600;line-height:1.6;margin-top:8px}
+.facts{border-bottom:1px solid var(--border-line)}
+.facts-inner{display:flex;flex-wrap:wrap;gap:8px 32px;padding:16px 0;font-size:15px}
+.facts b{color:var(--brand-main);font-weight:600}
+section{padding:96px 0}
+section.ruled{border-top:1px solid var(--border-line)}
+.section-title{font-family:var(--font-heading);font-size:24px;font-weight:600;color:var(--brand-main);line-height:1.5;margin-bottom:32px}
+.section-title .sub{display:block;font-family:var(--font-body);font-size:14px;font-weight:400;color:var(--text-muted);margin-top:8px;line-height:1.7}
+.intro-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
+.intro-text{font-size:16px}
+.intro-text p+p{margin-top:16px}
+.intro-text .ln{display:block}
+@media(max-width:767px){.intro-text .ln{display:inline}}
+.signature{list-style:none}
+.signature li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--border-line)}
+.signature li:first-child{border-top:1px solid var(--border-line)}
+.signature .s-name{font-family:var(--font-heading);font-size:17px;font-weight:600;color:var(--brand-main)}
+.signature .s-price{font-weight:600;white-space:nowrap}
+.signature-title{font-family:var(--font-heading);font-size:18px;font-weight:600;color:var(--brand-main);margin-bottom:8px}
+.specimen{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:64px 0;border-top:1px solid var(--border-line)}
+.specimen:first-of-type{border-top:none;padding-top:8px}
+.specimen .ph img{width:100%;object-fit:cover}
+.specimen .ph-tall img{aspect-ratio:3/4}
+.specimen .ph-wide img{aspect-ratio:16/10}
+.specimen .ph-cutout{background:var(--bg-sub);padding:40px 24px}
+.specimen .ph-cutout img{width:auto;height:380px;margin:0 auto}
+.spec-name{font-family:var(--font-heading);font-size:clamp(30px,4.5vw,44px);font-weight:600;line-height:1.4;color:var(--brand-main)}
+.spec-price{font-family:var(--font-heading);font-size:clamp(28px,3.5vw,36px);font-weight:600;color:var(--brand-main);margin:16px 0 24px}
+.spec-price small{font-size:15px;font-family:var(--font-body);color:var(--text-muted)}
+.spec-lines{font-size:15px}
+.spec-lines .ln{display:block}
+.spec-lines .ln+.ln{margin-top:6px}
+.spec-note{display:block;margin-top:12px;font-size:14px;color:var(--text-muted)}
+.flavors{margin-top:16px;font-size:15px}
+.flavors .ln{display:block}
+.materials{list-style:none}
+.materials li{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--border-line)}
+.materials li:first-child{border-top:1px solid var(--border-line)}
+.materials .m-name{font-family:var(--font-heading);font-size:18px;font-weight:600;color:var(--brand-main);line-height:1.6}
+.materials .m-desc{font-size:15px}
+.materials .m-desc .ln{display:block}
+.omiyage-block{padding:56px 0;border-top:1px solid var(--border-line)}
+.omiyage-block:first-of-type{border-top:none;padding-top:8px}
+.omiyage-head{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+.omiyage-name{font-family:var(--font-heading);font-size:clamp(26px,3.6vw,34px);font-weight:600;color:var(--brand-main);line-height:1.4}
+.omiyage-tag{font-size:14px;color:var(--brand-accent);font-weight:600}
+.omiyage-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:start}
+.omiyage-photos{display:grid;gap:16px}
+.omiyage-photos img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.omiyage-photos .ph-small{width:72%}
+.price-list{list-style:none;margin-top:20px}
+.price-list li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--border-line)}
+.price-list .p-name{font-weight:600;font-size:15px}
+.price-list .p-note{display:block;font-weight:400;font-size:13px;color:var(--text-muted);margin-top:2px}
+.price-list .p-price{font-weight:600;white-space:nowrap;color:var(--brand-main)}
+.shop-photo{width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:40px}
+.info-table{width:100%;border-collapse:collapse}
+.info-table th,.info-table td{padding:16px 0;border-bottom:1px solid var(--border-line);text-align:left;vertical-align:top;font-size:15px}
+.info-table th{width:28%;max-width:180px;font-weight:600;color:var(--brand-main)}
+.info-table td .ln{display:block}
+.line-section{background:var(--bg-deep);color:#fff}
+.line-section .section-title{color:#fff}
+.line-section .section-title .sub{color:#C9D6DF}
+.line-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.line-grid h3{font-family:var(--font-heading);font-size:19px;font-weight:600;margin-bottom:12px;line-height:1.6}
+.line-grid p{font-size:15px;color:#E6EDF2}
+.line-grid .ln{display:block}
+.btn-line{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--line-green);color:#fff;padding:16px 20px;border-radius:4px;font-weight:600;text-align:center}
+.btn-line small{font-size:12px;font-weight:400}
+.btn-tel{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg-base);color:var(--text-main);border:1px solid var(--text-main);padding:16px 20px;border-radius:4px;font-weight:600;text-align:center}
+.btn-tel small{font-size:12px;font-weight:400;color:var(--text-muted)}
+.contact-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:start}
+.contact-btns{display:grid;grid-template-columns:1fr;gap:12px}
+.contact-side h3{font-family:var(--font-heading);font-size:18px;font-weight:600;color:var(--brand-main);margin-bottom:12px}
+.contact-side p{font-size:15px}
+.contact-side p+p{margin-top:12px}
+.sns-links{margin-top:32px;font-size:15px}
+.sns-links a{color:var(--brand-accent);font-weight:600;margin-right:20px}
+.shop-link{margin-top:24px;font-size:15px}
+.shop-link a{color:var(--brand-accent);font-weight:600}
+footer{padding:40px 0 96px;background:var(--bg-sub);font-size:13px;color:var(--text-muted)}
+footer p+p{margin-top:8px}
+.mobile-fixed-bar{position:fixed;bottom:0;left:0;width:100%;background:var(--bg-base);border-top:1px solid var(--border-line);display:grid;grid-template-columns:1fr 1fr;z-index:200}
+.mobile-fixed-bar a{padding:14px 8px;text-align:center;font-size:14px;font-weight:600}
+.mobile-fixed-bar .m-tel{background:var(--bg-base);color:var(--text-main)}
+.mobile-fixed-bar .m-line{background:var(--line-green);color:#fff}
+@media(min-width:768px){.mobile-fixed-bar{display:none}footer{padding-bottom:40px}}
+@media(max-width:1023px){
+  .specimen{gap:32px}
+  .omiyage-grid{gap:28px}
+}
+@media(max-width:767px){
+  section{padding:64px 0}
+  .header-nav a.nav-link{display:none}
+  .hero-photo{height:52vh}
+  .hero-panel{left:16px;bottom:16px;padding:18px 20px}
+  .specimen{grid-template-columns:1fr;gap:24px;padding:48px 0}
+  .specimen .ph-cutout img{height:320px}
+  .materials li{grid-template-columns:1fr;gap:6px}
+  .omiyage-grid{grid-template-columns:1fr}
+  .omiyage-photos .ph-small{width:78%}
+  .line-grid{grid-template-columns:1fr;gap:32px}
+  .intro-grid{grid-template-columns:1fr;gap:32px}
+  .contact-grid{grid-template-columns:1fr;gap:32px}
+  .price-list li{flex-wrap:wrap}
+  .price-list .p-name{min-width:0}
+  .signature li{flex-wrap:wrap}
+  .info-table th{width:34%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container header-inner">
+    <div class="shop-logo">しーらかんすCafe</div>
+    <nav class="header-nav">
+      <a class="nav-link" href="#menu">食べ歩きメニュー</a>
+      <a class="nav-link" href="#omiyage">おみやげ商品</a>
+      <a class="nav-link" href="#access">アクセス</a>
+      <a href="#contact" class="header-cta">LINEで相談する</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <img src="img/hero.jpg" alt="沼津港のテラスに並ぶしーらかんすCafeのソフトクリームとパフェ" class="hero-photo">
+  <div class="hero-panel">
+    <h1 class="hero-name">しーらかんすCafe</h1>
+    <p class="hero-lead"><span class="nw">沼津港から、</span><span class="nw">深海の世界へ。</span></p>
+  </div>
+</div>
+
+<div class="facts">
+  <div class="container facts-inner">
+    <span><b>場所</b> 沼津みなと新鮮館内</span>
+    <span><b>営業時間</b> 平日11:00〜16:00・土日11:00〜17:00</span>
+    <span><b>定休日</b> 火曜日</span>
+    <span><b>電話</b> 055-963-1515</span>
+  </div>
+</div>
+
+<main>
+<section>
+  <div class="container">
+    <div class="intro-grid">
+      <div class="intro-text">
+        <p><span class="ln">しーらかんすCafeはシーラカンスをはじめとする</span><span class="ln">深海の生き物や文化をモチーフにしたお菓子のお店です</span><span class="ln">ソフトクリーム・スイーツ・お土産のお菓子を</span><span class="ln">ご用意しております</span></p>
+        <p><span class="ln">沼津港・沼津みなと新鮮館でお待ちしております</span><span class="ln">深海の魅力をさまざまなかたちでお楽しみください</span></p>
+      </div>
+      <div>
+        <p class="signature-title">看板の3品</p>
+        <ul class="signature">
+          <li><span class="s-name"><span class="nw">深海ブラックソフト</span></span><span class="s-price">650円（税込700円）</span></li>
+          <li><span class="s-name"><span class="nw">深海パンケーキ</span></span><span class="s-price">465円（税込500円）</span></li>
+          <li><span class="s-name"><span class="nw">メンダコ</span> <span class="nw">プリン</span> <span class="nw">アラモード</span></span><span class="s-price">835円（税込900円）</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="ruled">
+  <div class="container">
+    <h2 class="section-title">食べ歩きメニュー<span class="sub">店頭でお召し上がりいただける3品です</span></h2>
+
+    <div class="specimen">
+      <div>
+        <h3 class="spec-name"><span class="nw">深海ブラックソフト</span></h3>
+        <p class="spec-price">650円<small>（税込700円）</small></p>
+        <div class="spec-lines">
+          <span class="ln">逆さまに刺さったシーラカンスがソフトクリームをパクッ</span>
+          <span class="ln">青いゼリーには約30億年前に誕生したとされる</span>
+          <span class="ln">藍藻の一種「スピルリナ」を使用しています</span>
+          <span class="ln">ソフトクリームは地元・伊豆の素材を使った3種類です</span>
+        </div>
+        <div class="flavors">
+          <span class="ln">プレミアムミルク：伊豆産の生乳を使用しています</span>
+          <span class="ln">生クリーム入りの濃厚な味わいです</span>
+          <span class="ln">濃厚いちご：伊豆産の紅ほっぺ苺を使用しています</span>
+          <span class="ln">ミックス：プレミアムミルクと濃厚いちごの2つの味わいです</span>
+        </div>
+        <span class="spec-note">お好みの味を1種類お選びください</span>
+      </div>
+      <div class="ph ph-tall">
+        <img loading="lazy" src="img/soft.jpg" alt="シーラカンスが刺さった深海ブラックソフト">
+      </div>
+    </div>
+
+    <div class="specimen">
+      <div class="ph ph-wide">
+        <img loading="lazy" src="img/pancake.jpg" alt="串に刺さったシーラカンス型の深海パンケーキ">
+      </div>
+      <div>
+        <h3 class="spec-name"><span class="nw">深海パンケーキ</span></h3>
+        <p class="spec-price">465円<small>（税込500円）</small></p>
+        <div class="spec-lines">
+          <span class="ln">串に刺さったシーラカンスのパンケーキです</span>
+          <span class="ln">生地には丹那特濃乳・朝霧高原卵・</span>
+          <span class="ln">ハチミツを使用しています</span>
+          <span class="ln">オリジナルの型で焼き上げたパンケーキに</span>
+          <span class="ln">渋皮入りの和栗クリームを合わせています</span>
+        </div>
+        <span class="spec-note">※クリームの原料にアーモンドを使用しています</span>
+      </div>
+    </div>
+
+    <div class="specimen">
+      <div>
+        <h3 class="spec-name"><span class="nw">メンダコ</span> <span class="nw">プリン アラモード</span></h3>
+        <p class="spec-price">835円<small>（税込900円）</small></p>
+        <div class="spec-lines">
+          <span class="ln">土日月のみ販売・数量限定の商品です</span>
+          <span class="ln">メンダコが泳ぐ姿を再現する型の完成までに2年かかりました</span>
+          <span class="ln">伊豆産紅ほっぺ苺と丹那特濃乳の苺ミルクプリン</span>
+          <span class="ln">スピルリナ由来の青い色素を使った海ゼリー</span>
+          <span class="ln">朝霧高原卵をたっぷり使ったパンケーキに</span>
+          <span class="ln">メープルシロップを合わせています</span>
+        </div>
+        <span class="spec-note">※販売数は最大16個です。当日の状況によってはご用意できない場合がございます</span>
+      </div>
+      <div class="ph ph-cutout">
+        <img loading="lazy" src="img/mendako-pudding.png" alt="メンダコ プリン アラモード">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ruled">
+  <div class="container">
+    <h2 class="section-title">伊豆の恵みを味わう素材</h2>
+    <ul class="materials">
+      <li>
+        <div class="m-name"><span class="nw">伊豆産</span> <span class="nw">紅ほっぺ苺</span></div>
+        <div class="m-desc">
+          <span class="ln">静岡県生まれの「紅ほっぺ」です</span>
+          <span class="ln">甘みと酸味のバランスがよく苺本来の濃厚な風味と豊かな香りが魅力です</span>
+          <span class="ln">伊豆の地で育った紅ほっぺのおいしさをソフトクリームに生かしています</span>
+        </div>
+      </li>
+      <li>
+        <div class="m-name"><span class="nw">丹那特濃乳</span></div>
+        <div class="m-desc">
+          <span class="ln">函南町・丹那の地で酪農家たちの思いとともに育まれてきた丹那牛乳です</span>
+          <span class="ln">良質な生乳に自家製クリームを加えたコク深く濃厚な味わいが特徴です</span>
+        </div>
+      </li>
+      <li>
+        <div class="m-name"><span class="nw">朝霧高原の</span><span class="nw">もみじ卵</span></div>
+        <div class="m-desc">
+          <span class="ln">富士山の麓・朝霧高原で育つ鶏から生まれた大玉の卵です</span>
+          <span class="ln">バナジウムを含む富士山の伏流水と</span>
+          <span class="ln">栄養バランスを考えた飼料で育てています</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="omiyage" class="ruled">
+  <div class="container">
+    <h2 class="section-title">おみやげ商品<span class="sub">店頭販売のほかオンラインショップでもお求めいただけます</span></h2>
+
+    <div class="omiyage-block">
+      <div class="omiyage-head">
+        <h3 class="omiyage-name"><span class="nw">深海もなか</span></h3>
+        <span class="omiyage-tag">沼津ブランド認定品</span>
+      </div>
+      <div class="omiyage-grid">
+        <div class="omiyage-photos">
+          <img loading="lazy" src="img/monaka-box.jpg" alt="箱に並ぶカラフルな深海もなか">
+          <img loading="lazy" src="img/monaka-plate.jpg" alt="皿に盛った深海もなかとつぶ餡" class="ph-small">
+          <img loading="lazy" src="img/monaka-sets.jpg" alt="深海もなか4個入り箱の中身" style="aspect-ratio:16/10">
+        </div>
+        <div>
+          <div class="spec-lines">
+            <span class="ln">沼津の特産品の中でも味・地域性・製造技術に</span>
+            <span class="ln">優れた商品として沼津商工会議所が認定する</span>
+            <span class="ln">「沼津ブランド」に2020年認定されました</span>
+            <span class="ln">シーラカンスの形をしたカラフルな4色のもなかです</span>
+            <span class="ln">餡を自分で詰めて最後にお皿の上で立たせたら完成です</span>
+            <span class="ln">もなか皮は富山県産こがねもちと新大正餅を使用しています</span>
+            <span class="ln">餡は北海道十勝産小豆を鈴鹿山系の伏流水と砂糖で炊き上げたつぶ餡です</span>
+            <span class="ln">シーラカンスは「生きた化石」と呼ばれる一方</span>
+            <span class="ln">「幸せを呼ぶ魚」「不老長寿」の象徴としても</span>
+            <span class="ln">親しまれています</span>
+            <span class="ln">大切な方への贈り物や旅の思い出に</span>
+          </div>
+          <span class="spec-note">※常温でお日持ち1カ月</span>
+          <ul class="price-list">
+            <li><span class="p-name"><span class="nw">2個入りカプセル</span><span class="p-note"><span class="nw">もなか皮とあんこ2袋</span>・<span class="nw">店頭限定商品</span></span></span><span class="p-price">695円（税込750円）</span></li>
+            <li><span class="p-name"><span class="nw">4個入り箱</span><span class="p-note"><span class="nw">4色のもなか皮</span>・<span class="nw">あんこ4袋のセット</span></span></span><span class="p-price">1,490円（税込1,600円）</span></li>
+            <li><span class="p-name"><span class="nw">8個入り箱</span><span class="p-note"><span class="nw">4色のもなか皮×2セット</span>・<span class="nw">あんこ8袋</span></span></span><span class="p-price">2,780円（税込3,000円）</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="omiyage-block">
+      <div class="omiyage-head">
+        <h3 class="omiyage-name"><span class="nw">深海もなポーネ</span></h3>
+        <span class="omiyage-tag">6色のもなか皮・8個入り</span>
+      </div>
+      <div class="omiyage-grid">
+        <div>
+          <div class="spec-lines">
+            <span class="ln">シーラカンスの形をしたカラフルなもなか皮に</span>
+            <span class="ln">2種類のクリームを合わせて楽しむ和洋もなかです</span>
+            <span class="ln">深海塩バニラマスカルポーネは深海397mから</span>
+            <span class="ln">生まれた塩を使用しています</span>
+            <span class="ln">組み合わせは深海塩バニラマスカルポーネ×</span>
+            <span class="ln">濃厚ショコラクリーム・深海塩バニラマスカルポーネ×</span>
+            <span class="ln">北海道産あんこの2種類です</span>
+            <span class="ln">もなか皮は全6色で深海ブラックは深海もなポーネ限定です</span>
+          </div>
+          <span class="spec-note">※冷凍保存・賞味期限は商品パッケージに記載しています</span>
+          <ul class="price-list">
+            <li><span class="p-name"><span class="nw">あんこセット</span><span class="p-note"><span class="nw">もなか皮8個</span>・<span class="nw">マスカルポーネ2瓶</span>・<span class="nw">あんこ4袋</span></span></span><span class="p-price">3,620円（税込3,900円）</span></li>
+            <li><span class="p-name"><span class="nw">ショコラセット</span><span class="p-note"><span class="nw">もなか皮8個</span>・<span class="nw">マスカルポーネ2瓶</span>・<span class="nw">ショコラ2瓶</span></span></span><span class="p-price">3,800円（税込4,100円）</span></li>
+            <li><span class="p-name"><span class="nw">あんこ＆ショコラ</span><span class="nw">セット</span><span class="p-note"><span class="nw">もなか皮8個</span>・<span class="nw">マスカルポーネ2瓶</span>・<span class="nw">あんこ2袋</span>・<span class="nw">ショコラ1瓶</span></span></span><span class="p-price">3,710円（税込4,000円）</span></li>
+          </ul>
+        </div>
+        <div class="omiyage-photos">
+          <img loading="lazy" src="img/monapone.jpg" alt="深海ブラックの深海もなポーネ">
+        </div>
+      </div>
+    </div>
+
+    <div class="omiyage-block">
+      <div class="omiyage-head">
+        <h3 class="omiyage-name"><span class="nw">メンダコぷかりん</span></h3>
+        <span class="omiyage-tag">3色・3つの味わい</span>
+      </div>
+      <div class="omiyage-grid">
+        <div class="omiyage-photos">
+          <img loading="lazy" src="img/pukarin-3.jpg" alt="カップに浮かぶ3色のメンダコぷかりん">
+          <img loading="lazy" src="img/pukarin-pink.jpg" alt="ピンクのメンダコぷかりん" class="ph-small">
+        </div>
+        <div>
+          <div class="spec-lines">
+            <span class="ln">メンダコがドリンクにぷかぷか浮かぶ</span>
+            <span class="ln">見た目も楽しいお菓子です</span>
+            <span class="ln">昔ながらの懐中もなかを現代風にアレンジしています</span>
+            <span class="ln">ピンク｜ココア・ブルー｜コーンスープ・</span>
+            <span class="ln">イエロー｜抹茶ラテの3色です</span>
+            <span class="ln">温かいドリンクにも冷たいドリンクにも合わせていただけます</span>
+          </div>
+          <ul class="price-list">
+            <li><span class="p-name">1個</span><span class="p-price">510円（税込550円）</span></li>
+            <li><span class="p-name">3匹セット<span class="p-note">店頭販売中</span></span><span class="p-price">1,390円（税込1,500円）</span></li>
+            <li><span class="p-name">6匹入り箱<span class="p-note">店頭販売中</span></span><span class="p-price">2,780円（税込3,000円）</span></li>
+          </ul>
+          <p class="shop-link">おみやげ商品のご注文は<a href="https://shirakansucafe.com/" target="_blank" rel="noopener">オンラインショップ</a>をご利用ください</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="access" class="ruled">
+  <div class="container">
+    <h2 class="section-title">店舗情報・アクセス</h2>
+    <img loading="lazy" src="img/shop.jpg" alt="しーらかんすCafeの店内" class="shop-photo">
+    <table class="info-table">
+      <tr><th>店名</th><td>しーらかんすCafe</td></tr>
+      <tr><th>住所</th><td><span class="ln">〒410-0845</span><span class="ln">静岡県沼津市千本港町128-1</span><span class="ln">沼津みなと新鮮館内</span></td></tr>
+      <tr><th>最寄り駅</th><td><span class="ln">東海道線沼津駅より徒歩約30分</span><span class="ln">東海道線沼津駅よりバス約15分</span></td></tr>
+      <tr><th>営業時間</th><td><span class="ln">平日11:00〜16:00</span><span class="ln">土日11:00〜17:00</span></td></tr>
+      <tr><th>定休日</th><td><span class="ln">火曜日</span><span class="ln">臨時休業などの最新のお知らせはInstagramでご確認ください</span></td></tr>
+      <tr><th>電話</th><td>055-963-1515</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="line-section">
+  <div class="container">
+    <h2 class="section-title">LINEでお知らせを受け取る<span class="sub">常連のお客様への連絡網としてご利用いただけます</span></h2>
+    <div class="line-grid">
+      <div>
+        <h3><span class="nw">数量限定商品の</span><span class="nw">販売日をお知らせします</span></h3>
+        <p>
+          <span class="ln">メンダコプリンは土日月のみ販売です</span>
+          <span class="ln">販売数は最大16個です</span>
+          <span class="ln">当日の販売状況や数量限定商品の販売日をLINEでお知らせします</span>
+          <span class="ln">店頭までお越しいただく前に販売状況をご確認いただけます</span>
+        </p>
+      </div>
+      <div>
+        <h3><span class="nw">臨時休業や営業時間の</span><span class="nw">変更をお知らせします</span></h3>
+        <p>
+          <span class="ln">臨時休業や営業時間の変更をLINEで一斉にお知らせします</span>
+          <span class="ln">沼津港へお出かけの前に最新の営業状況をご確認いただけます</span>
+          <span class="ln">お問い合わせはLINEのトークからそのまま送っていただけます</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">お問い合わせ</h2>
+    <div class="contact-grid">
+      <div>
+        <p style="margin-bottom:24px">商品・店舗に関するお問い合わせはLINEまたはお電話で受け付けております。メディア・取材に関するお問い合わせも承っております。</p>
+        <div class="contact-btns">
+          <a href="#contact" class="btn-line">
+            <span>LINEで問い合わせる</span>
+            <small>※LINE公式アカウントは導入イメージです</small>
+          </a>
+          <a href="tel:0559631515" class="btn-tel">
+            <span>電話で問い合わせる（055-963-1515）</span>
+            <small>受付時間は営業時間内です</small>
+          </a>
+        </div>
+      </div>
+      <div class="contact-side">
+        <h3>公式SNS・オンラインショップ</h3>
+        <p>新商品や営業のお知らせは公式SNSでもご案内しております。おみやげ商品はオンラインショップからもお求めいただけます。</p>
+        <p class="sns-links" style="margin-top:16px">
+          <a href="https://www.instagram.com/shirakansucafe/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/shirakansucafe" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://tiktok.com/@shirakansucafe" target="_blank" rel="noopener">TikTok</a>
+          <a href="https://twitter.com/shirakansucafe" target="_blank" rel="noopener">X</a>
+        </p>
+        <p class="shop-link"><a href="https://shirakansucafe.com/" target="_blank" rel="noopener">オンラインショップ</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>しーらかんすCafe｜静岡県沼津市千本港町128-1 沼津みなと新鮮館内</p>
+    <p>※本ページはホームページ改善のご提案用に作成した試作デモです。本番公開時に店舗様ご提供の写真・正式なLINE公式アカウントへ差し替えます</p>
+    <p>※本デモページは7日後に自動で削除されます</p>
+  </div>
+</footer>
+
+<div class="mobile-fixed-bar">
+  <a href="tel:0559631515" class="m-tel">電話する</a>
+  <a href="#contact" class="m-line">LINEで相談</a>
+</div>
+
+</body>
+</html>
