@@ -37,7 +37,9 @@
     max-width: 960px; margin: 0 auto; padding: 12px 24px;
     display: flex; align-items: center; justify-content: space-between; gap: 16px;
   }
-  .header-logo img { height: 40px; width: auto; }
+  .header-logo { font-family: var(--font-heading); font-size: 26px; font-weight: 600; letter-spacing: 0.12em; color: var(--brand-main); }
+  .hero-emblem { background: #FFFFFF; padding: 32px 24px 24px; }
+  .hero-emblem img { width: min(320px, 80vw); margin: 0 auto; }
   .header-actions { display: flex; align-items: center; gap: 16px; }
   .header-tel { font-weight: 600; font-size: 15px; letter-spacing: 0.06em; }
   .btn-reserve {
