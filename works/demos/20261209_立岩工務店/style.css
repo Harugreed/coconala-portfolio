@@ -33,7 +33,7 @@ header { position: sticky; top: 0; z-index: 50; background: var(--bg-base); bord
 .header-logo img { height: 36px; width: auto; }
 .header-actions { display: flex; align-items: center; gap: 16px; }
 .header-tel { font-weight: 600; font-size: 16px; letter-spacing: 0.05em; color: var(--brand-main); }
-.btn-line-head { display: inline-block; background: var(--line-green); color: #FFFFFF; padding: 8px 20px; border-radius: 4px; font-size: 14px; font-weight: 600; }
+.btn-line-head { display: inline-block; white-space: nowrap; background: var(--line-green); color: #FFFFFF; padding: 8px 20px; border-radius: 4px; font-size: 14px; font-weight: 600; }
 
 .hero img { width: 100%; height: min(64vh, 560px); object-fit: cover; }
 .hero-band { background: var(--bg-deep); color: #FFFFFF; padding: 40px 24px 32px; }
