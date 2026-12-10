@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>整体SORA｜浜松市三和町の自律神経整体</title>
+  <style>
+    :root {
+      --bg-base: #F2F7FB;
+      --bg-sub: #E4EFF7;
+      --text-main: #26303A;
+      --text-muted: #5A6B7A;
+      --brand-main: #2F6FA8;
+      --brand-deep: #1E4E7A;
+      --brand-accent: #D96A1E;
+      --line-green: #06C755;
+      --border-line: #CFDEEB;
+      --font-heading: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      --font-body: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.85;
+      letter-spacing: 0.04em;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .nw { white-space: nowrap; }
+    .container { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border-line);
+      padding: 16px 0;
+      background: var(--bg-base);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .shop-logo { font-family: var(--font-heading); font-size: 20px; font-weight: 600; letter-spacing: 0.06em; color: var(--brand-deep); }
+    .header-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background-color: var(--brand-main); color: #FFFFFF;
+      padding: 10px 16px; font-size: 14px; font-weight: 600; border-radius: 4px;
+    }
+    .hero { padding: 32px 0 0; }
+    .hero-photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 24px; background-color: var(--bg-sub); }
+    .hero-title { font-family: var(--font-heading); font-size: clamp(24px, 4vw, 34px); font-weight: 600; line-height: 1.5; margin-bottom: 8px; text-align: left; color: var(--brand-deep); }
+    .hero-lead { font-size: 16px; margin-bottom: 8px; }
+    .hero-facts { font-size: 15px; color: var(--text-muted); margin-bottom: 24px; }
+    .fact-band { background-color: var(--brand-main); color: #FFFFFF; padding: 32px 0; margin-top: 8px; }
+    .fact-band-inner { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 768px) { .fact-band-inner { grid-template-columns: 1.2fr 1fr 1fr; } }
+    .fact-label { font-size: 13px; letter-spacing: 0.08em; opacity: 0.9; margin-bottom: 4px; }
+    .fact-big { font-size: clamp(26px, 5vw, 38px); font-weight: 600; line-height: 1.3; }
+    .fact-sub { font-size: 14px; margin-top: 4px; }
+    section { padding: 48px 0; border-top: 1px solid var(--border-line); }
+    .section-title { font-family: var(--font-heading); font-size: 22px; font-weight: 600; margin-bottom: 24px; padding-left: 12px; border-left: 3px solid var(--brand-main); line-height: 1.4; color: var(--brand-deep); }
+    .worry-list { list-style: none; }
+    .worry-list li { padding: 12px 0; border-bottom: 1px solid var(--border-line); font-size: 15px; }
+    .flow-step { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--border-line); }
+    .flow-num { font-size: 30px; font-weight: 600; color: var(--brand-main); line-height: 1.2; }
+    .flow-name { font-weight: 600; font-size: 17px; margin-bottom: 6px; }
+    .flow-desc { font-size: 15px; }
+    .photo-pair { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 24px 0; }
+    @media (min-width: 768px) { .photo-pair { grid-template-columns: 1fr 1fr; } }
+    .photo-pair img, .photo-wide img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .photo-wide { margin: 24px 0; }
+    .featured-item { background-color: var(--bg-sub); padding: 24px; margin-bottom: 24px; border-left: 4px solid var(--brand-main); }
+    .featured-header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
+    .featured-name { font-size: 19px; font-weight: 600; }
+    .featured-price { font-size: 22px; font-weight: 600; color: var(--brand-accent); }
+    .item-desc { font-size: 15px; line-height: 1.8; }
+    .menu-list { list-style: none; }
+    .menu-row { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--border-line); gap: 16px; }
+    .menu-row-name { font-weight: 600; }
+    .menu-row-sub { display: block; font-size: 14px; font-weight: 400; color: var(--text-muted); margin-top: 4px; }
+    .menu-row-price { font-weight: 600; white-space: nowrap; color: var(--brand-deep); }
+    .voice-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 24px 0; }
+    @media (min-width: 768px) { .voice-grid { grid-template-columns: 1fr 1fr; } }
+    .voice-grid img { width: 100%; border: 1px solid var(--border-line); }
+    .info-table { width: 100%; border-collapse: collapse; }
+    .info-table th, .info-table td { padding: 16px 0; border-bottom: 1px solid var(--border-line); text-align: left; vertical-align: top; font-size: 15px; }
+    .info-table th { width: 30%; max-width: 160px; font-weight: 600; color: var(--text-muted); }
+    .btn-line { display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: var(--line-green); color: #FFFFFF; padding: 14px 20px; border-radius: 4px; font-weight: 600; text-align: center; }
+    .btn-line small { font-size: 12px; font-weight: 400; opacity: 0.95; }
+    .btn-tel { display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: var(--bg-base); color: var(--text-main); border: 1px solid var(--text-main); padding: 14px 20px; border-radius: 4px; font-weight: 600; text-align: center; }
+    .btn-tel small { font-size: 12px; font-weight: 400; color: var(--text-muted); }
+    .btn-form { display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: var(--brand-main); color: #FFFFFF; padding: 14px 20px; border-radius: 4px; font-weight: 600; text-align: center; }
+    .btn-form small { font-size: 12px; font-weight: 400; opacity: 0.95; }
+    .mobile-fixed-bar { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--bg-base); border-top: 1px solid var(--border-line); display: grid; grid-template-columns: 1fr 1fr; z-index: 200; }
+    @media (min-width: 768px) { .mobile-fixed-bar { display: none; } }
+    .mobile-fixed-bar a { padding: 14px 8px; text-align: center; font-size: 14px; font-weight: 600; }
+    .mobile-fixed-bar .m-tel { background: var(--bg-base); color: var(--text-main); }
+    .mobile-fixed-bar .m-line { background: var(--line-green); color: #FFFFFF; }
+    footer { padding: 40px 0 88px; background: var(--bg-sub); font-size: 13px; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div class="shop-logo">整体SORA</div>
+      <a href="#contact" class="header-cta">ご予約・お問い合わせ</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <img src="images/hero-exterior.jpg" alt="整体SORA 外観" class="hero-photo">
+      <h1 class="hero-title"><span class="nw">整体SORA</span></h1>
+      <p class="hero-lead"><span class="nw">頭と首から自律神経を整え</span><span class="nw">全身の不調を改善する整体です</span></p>
+      <p class="hero-facts"><span class="nw">浜松市南区三和町191-1</span> ／ <span class="nw">営業時間 10:00〜20:00</span> ／ <span class="nw">毎日営業</span></p>
+    </div>
+  </main>
+
+  <div class="fact-band">
+    <div class="container fact-band-inner">
+      <div>
+        <p class="fact-label">営業時間</p>
+        <p class="fact-big">10:00〜20:00</p>
+        <p class="fact-sub"><span class="nw">19:30最終受付</span>・<span class="nw">毎日営業中</span></p>
+      </div>
+      <div>
+        <p class="fact-label">院長の頭の施術＋スタッフ施術</p>
+        <p class="fact-big">5,000円</p>
+        <p class="fact-sub"><span class="nw">15分程度＋10分</span></p>
+      </div>
+      <div>
+        <p class="fact-label">院長フル施術</p>
+        <p class="fact-big">6,000円</p>
+        <p class="fact-sub"><span class="nw">30分程度</span></p>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <section id="worry">
+      <h2 class="section-title"><span class="nw">こんな不調で</span><span class="nw">お困りではありませんか</span></h2>
+      <ul class="worry-list">
+        <li><span class="nw">学校に行けない</span>、<span class="nw">仕事に行けない</span></li>
+        <li><span class="nw">どこに行っても良くならない</span>、<span class="nw">原因不明の不調</span></li>
+        <li><span class="nw">ガンコでしつこい症状で</span>、<span class="nw">長く苦しんでいる</span></li>
+        <li><span class="nw">身体がダルイ</span>、<span class="nw">重い</span></li>
+        <li><span class="nw">薬や様々な治療が</span><span class="nw">だんだん効かなくなってきている</span></li>
+        <li><span class="nw">呼吸が浅く</span>、<span class="nw">身体が冷える</span>、<span class="nw">良く眠れない</span></li>
+      </ul>
+      <p style="margin-top: 16px;">当院は15年以上自律神経専門で施術しています。院長は修業時代から数えて20年以上、<span class="nw">延べ4万人以上</span><span class="nw">施術してきています</span>。</p>
+      <div class="photo-wide">
+        <img src="images/treat-1.jpg" alt="整体SORA 施術の様子">
+      </div>
+    </section>
+
+    <section id="flow">
+      <h2 class="section-title"><span class="nw">SORAの施術</span></h2>
+      <p>頭・首を弱い力で施術することで体の負担を減らし、自律神経が整い全身を改善する事が出来ます。体の負担が少ないので、連続して集中的に施術を受ける事が出来ます。</p>
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <div>
+          <p class="flow-name"><span class="nw">院長の頭の施術</span></p>
+          <p class="flow-desc">1回15分程度で、頭と首の施術を行います。体の状態を把握し、<span class="nw">今の体がどうなっていて</span>、<span class="nw">これからどうなっていくのかを</span><span class="nw">ご説明します</span>。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <div>
+          <p class="flow-name"><span class="nw">スタッフによる背面の施術</span></p>
+          <p class="flow-desc">うつ伏せ背面の施術を10分程度行います。頭と首の施術の効果を体に馴染ませる施術です。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <div>
+          <p class="flow-name"><span class="nw">短期集中の通院ペース</span></p>
+          <p class="flow-desc">2〜3日に一度のペースで、3週間程度の期間で12回の施術を受けるのが理想です。通院ペースは毎回、状態に合わせて相談しながら行っていきます。<span class="nw">無理に通わせることは</span><span class="nw">ありません</span>。</p>
+        </div>
+      </div>
+      <div class="photo-pair">
+        <img src="images/treat-2.jpg" alt="整体SORA 頭の施術">
+        <img src="images/staff-treat.jpg" alt="整体SORA スタッフ施術">
+      </div>
+      <div class="photo-pair">
+        <img src="images/treat-3.jpg" alt="整体SORA 施術風景">
+        <img src="images/treat-4.jpg" alt="整体SORA 背面の施術">
+      </div>
+    </section>
+
+    <section id="price">
+      <h2 class="section-title"><span class="nw">施術料金</span></h2>
+      <div class="featured-item">
+        <div class="featured-header">
+          <span class="featured-name"><span class="nw">院長の頭の施術</span>＋<span class="nw">スタッフ施術</span></span>
+          <span class="featured-price">5,000円</span>
+        </div>
+        <div class="item-desc">
+          院長の頭の施術15分程度、<span class="nw">スタッフによる</span><span class="nw">うつ伏せ背面の施術10分です</span>。<br>
+          ※回数券などを売りつけたりはしません
+        </div>
+      </div>
+      <ul class="menu-list">
+        <li class="menu-row">
+          <div>
+            <span class="menu-row-name"><span class="nw">院長フル施術</span></span>
+            <span class="menu-row-sub">30分程度</span>
+          </div>
+          <span class="menu-row-price">6,000円</span>
+        </li>
+        <li class="menu-row">
+          <div>
+            <span class="menu-row-name"><span class="nw">3回集中コース</span></span>
+            <span class="menu-row-sub">3回の集中施術で手応えを確認します</span>
+          </div>
+          <span class="menu-row-price">15,000円〜18,000円</span>
+        </li>
+        <li class="menu-row">
+          <div>
+            <span class="menu-row-name"><span class="nw">スタッフ施術</span></span>
+            <span class="menu-row-sub">10分程度（院長施術の後に）</span>
+          </div>
+          <span class="menu-row-price">1,000円</span>
+        </li>
+        <li class="menu-row">
+          <div>
+            <span class="menu-row-name"><span class="nw">パーソナルトレーニング</span></span>
+            <span class="menu-row-sub">60分〜90分・週一程度</span>
+          </div>
+          <span class="menu-row-price">12,000円</span>
+        </li>
+      </ul>
+      <div class="photo-wide">
+        <img src="images/treat-5.jpg" alt="整体SORA 施術の様子">
+      </div>
+    </section>
+
+    <section id="training">
+      <h2 class="section-title"><span class="nw">パーソナルトレーニング</span></h2>
+      <p>パーソナルトレーニングは60分〜90分の時間を週一程度の頻度で続けていきます。その人に合わせた無理のないプランで施術・カウンセリング・トレーニングを続け、<span class="nw">自分を整える呼吸法</span>・<span class="nw">体の使い方</span>・<span class="nw">考え方を身につけていきます</span>。</p>
+      <p style="margin-top: 12px;">SORAの施術の目標は、一日の疲れをその日の休息（睡眠）で取ることが出来て、遊びや仕事の予定を自分の体調を心配せずにたてれるようになることです。</p>
+      <div class="photo-pair">
+        <img src="images/training.jpg" alt="整体SORA トレーニングの様子">
+        <img src="images/ball-training.jpg" alt="整体SORA ボールを使ったトレーニング">
+      </div>
+    </section>
+
+    <section id="voice">
+      <h2 class="section-title"><span class="nw">お客様の声</span></h2>
+      <p>施術を受けた方からいただいた感想です。頭痛・めまい・不眠など、症状別の感想も院内に掲示しています。</p>
+      <div class="voice-grid">
+        <img src="images/voice-1.jpg" alt="整体SORA お客様の感想">
+        <img src="images/voice-2.jpg" alt="整体SORA 卒業生の声">
+      </div>
+      <div class="voice-grid">
+        <img src="images/voice-3.jpg" alt="整体SORA 卒業生の声">
+      </div>
+    </section>
+
+    <section id="director">
+      <h2 class="section-title"><span class="nw">院長より</span></h2>
+      <div class="photo-wide">
+        <img src="images/director.jpg" alt="整体SORA 院長">
+      </div>
+      <p>当院は15年以上自律神経専門で、どこ行ってもダメだった方が最後に頼る駆け込み寺のような整体院です。他の事は一切せず、頭と首から自律神経を整え全身の不調を改善する事に特化した、自律神経専門院です。</p>
+      <p style="margin-top: 12px;">体の状態を正確に把握するからこそ、危険な状態の時はしかるべき医療機関をご案内します。</p>
+    </section>
+
+    <section id="line">
+      <h2 class="section-title"><span class="nw">公式LINEのご案内</span></h2>
+      <p>当院の公式LINEでは、友だち追加をしていただくことで、ご予約やお問い合わせが可能です。ホームページと公式LINEを連携させることで、<span class="nw">トップページから</span><span class="nw">公式LINEへ進める導線を整え</span>、営業時間・料金・アクセスへの案内をLINEのリッチメニューからも確認できるようになります。休みの日のお知らせなども、ホームページとLINEの両方から案内できます。</p>
+    </section>
+
+    <section id="info">
+      <h2 class="section-title"><span class="nw">店舗情報</span>・<span class="nw">アクセス</span></h2>
+      <table class="info-table">
+        <tr>
+          <th>店名</th>
+          <td>整体SORA</td>
+        </tr>
+        <tr>
+          <th>住所</th>
+          <td>浜松市南区三和町191-1</td>
+        </tr>
+        <tr>
+          <th>電話</th>
+          <td>053-548-6539</td>
+        </tr>
+        <tr>
+          <th>営業時間</th>
+          <td>10:00〜20:00（19:30最終受付）</td>
+        </tr>
+        <tr>
+          <th>営業日</th>
+          <td>毎日営業中<br>※セミナー・勉強会等の出張でお休みを頂く場合がございますので、来院の際は必ずご予約をお願いします</td>
+        </tr>
+        <tr>
+          <th>アクセス</th>
+          <td>飯田街道の天竜そば交差点を北にすぐ</td>
+        </tr>
+        <tr>
+          <th>駐車場</th>
+          <td>建物前と近隣の第二駐車場をご利用ください<br>飯田街道から入ってSORAを通過してすぐにある駐車場、右折で入って北側に2台ございます<br>SORA第二Pの看板が目印です</td>
+        </tr>
+      </table>
+      <div class="photo-pair">
+        <img src="images/access-road.jpg" alt="整体SORA への道">
+        <img src="images/parking.jpg" alt="整体SORA 第二駐車場">
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title"><span class="nw">お問い合わせ</span>・<span class="nw">ご予約</span></h2>
+      <p style="margin-bottom: 16px;">ご予約・お問合せは電話、メール、公式LINE、お問合せフォームにて受け付けています。いつでもお気軽にお問い合わせください。</p>
+      <div style="display: grid; grid-template-columns: 1fr; gap: 12px;">
+        <a href="https://lin.ee/ZvsXBGy" class="btn-line">
+          <span>公式LINEで予約・相談する</span>
+          <small>友だち追加で簡単にご予約や問い合わせが可能です</small>
+        </a>
+        <a href="tel:0535486539" class="btn-tel">
+          <span>電話で問い合わせる（053-548-6539）</span>
+          <small>営業時間 10:00〜20:00（19:30最終受付）</small>
+        </a>
+        <a href="https://ws.formzu.net/fgen/S18794690/" class="btn-form">
+          <span>お問合せフォームはこちら</span>
+          <small>24時間受付メール sora.yoyaku@gmail.com</small>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>整体SORA｜浜松市南区三和町191-1</p>
+      <p style="margin-top: 8px;">※本ページはホームページ改善のご提案用に作成した試作デモです。本番公開時に店舗様ご提供の写真・正式なLINE公式アカウントへ差し替えます</p>
+      <p style="margin-top: 4px;">※サーバーの都合上、7日後に自動で削除されます</p>
+    </div>
+  </footer>
+
+  <div class="mobile-fixed-bar">
+    <a href="tel:0535486539" class="m-tel">電話する</a>
+    <a href="#contact" class="m-line">LINEで予約・相談</a>
+  </div>
+
+</body>
+</html>
