@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>ほねつぎ 中村接骨院｜名古屋市北区の接骨院</title>
+  <style>
+    :root {
+      --bg-base: #F6F8F5;
+      --bg-sub: #EDF2EE;
+      --text-main: #22271F;
+      --text-muted: #5A6157;
+      --brand-main: #1F4D4A;
+      --brand-accent: #8A6D4F;
+      --line-green: #06C755;
+      --border-line: #DCE3DC;
+      --font-heading: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      --font-body: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      --w-bold: 600;
+      --w-normal: 400;
+      --fs-logo: 19px;
+      --fs-small: 12px;
+      --fs-cta: 14px;
+      --pad-header: 16px;
+      --pad-cta-y: 10px;
+      --radius: 4px;
+      --gap-cta: 8px;
+      --ls-logo: 0.06em;
+      --ls-small: 0.08em;
+      --z-header: 100;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.85;
+      letter-spacing: 0.04em;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .nb { white-space: nowrap; }
+    .container { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      border-bottom: thin solid var(--border-line);
+      padding: var(--pad-header) 0;
+      background: var(--bg-base);
+      position: sticky;
+      top: 0;
+      z-index: var(--z-header);
+    }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; gap: var(--pad-header); }
+    .shop-logo { font-family: var(--font-heading); font-size: var(--fs-logo); font-weight: var(--w-bold); letter-spacing: var(--ls-logo); }
+    .shop-logo small { display: block; font-size: var(--fs-small); font-weight: var(--w-normal); color: var(--text-muted); letter-spacing: var(--ls-small); }
+    .header-cta {
+      display: inline-flex; align-items: center; gap: var(--gap-cta);
+      background-color: var(--brand-main); color: #FFFFFF;
+      padding: var(--pad-cta-y) var(--pad-header); font-size: var(--fs-cta); font-weight: var(--w-bold); border-radius: var(--radius);
+      white-space: nowrap;
+    }
+
+    .hero { padding: 32px 0 40px; }
+    .hero-photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 24px; background-color: var(--bg-sub); }
+    .hero-title { font-family: var(--font-heading); font-size: clamp(24px, 4vw, 34px); font-weight: 600; line-height: 1.5; margin-bottom: 12px; }
+    .hero-facts { font-size: 15px; color: var(--text-muted); }
+    .hero-facts strong { color: var(--text-main); font-weight: 600; }
+
+    section { padding: 48px 0; border-top: 1px solid var(--border-line); }
+    .section-title {
+      font-family: var(--font-heading); font-size: 22px; font-weight: 600;
+      margin-bottom: 24px; padding-left: 12px; border-left: 3px solid var(--brand-main); line-height: 1.4;
+    }
+    .lead { font-size: 15px; margin-bottom: 16px; }
+    .note { font-size: 14px; color: var(--text-muted); }
+
+    .hours-table { width: 100%; border-collapse: collapse; background: #FFFFFF; border: 1px solid var(--border-line); }
+    .hours-table th, .hours-table td { padding: 12px 8px; border-bottom: 1px solid var(--border-line); text-align: center; font-size: 15px; }
+    .hours-table th { background: var(--bg-sub); font-weight: 600; }
+    .hours-table th.rowhead { text-align: left; padding-left: 16px; white-space: nowrap; }
+    .hours-table td { font-size: 17px; }
+    .hours-notes { margin-top: 16px; font-size: 14px; }
+    .hours-notes li { list-style: none; padding-left: 1em; text-indent: -1em; margin-bottom: 4px; }
+
+    .emergency-band {
+      margin-top: 24px; background: var(--brand-main); color: #FFFFFF;
+      padding: 24px; border-radius: 4px;
+    }
+    .emergency-band .band-title { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+    .emergency-band p { font-size: 15px; margin-bottom: 16px; }
+    .band-tel {
+      display: inline-block; background: #FFFFFF; color: var(--brand-main);
+      font-size: 20px; font-weight: 600; padding: 12px 24px; border-radius: 4px; letter-spacing: 0.06em;
+    }
+
+    .photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+    .photo-pair img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .photo-pair .offset { margin-top: 32px; }
+    @media (max-width: 640px) {
+      .photo-pair { grid-template-columns: 1fr; }
+      .photo-pair .offset { margin-top: 0; }
+    }
+    .sub-photo-block { margin-top: 32px; }
+    .sub-photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+
+    .flow-step { display: flex; gap: 20px; padding: 24px 0; border-bottom: 1px solid var(--border-line); }
+    .flow-step:last-child { border-bottom: none; }
+    .flow-num {
+      flex: 0 0 auto; width: 44px; height: 44px; border-radius: 4px;
+      background: var(--brand-main); color: #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 600;
+    }
+    .flow-title { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+    .flow-text { font-size: 15px; }
+
+    .price-table { width: 100%; border-collapse: collapse; background: #FFFFFF; border: 1px solid var(--border-line); margin: 16px 0; }
+    .price-table th, .price-table td { padding: 12px 8px; border-bottom: 1px solid var(--border-line); text-align: center; font-size: 15px; }
+    .price-table th { background: var(--bg-sub); font-weight: 600; }
+    .price-table th.rowhead { text-align: left; padding-left: 16px; }
+    .price-table td { font-size: 16px; }
+    .sub-title { font-size: 18px; font-weight: 600; margin: 32px 0 12px; }
+    .sub-title:first-of-type { margin-top: 0; }
+
+    .staff-block { display: flex; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--border-line); }
+    .staff-block:last-of-type { border-bottom: none; }
+    .staff-photo { flex: 0 0 180px; }
+    .staff-photo img { width: 180px; aspect-ratio: 3 / 4; object-fit: cover; }
+    .staff-name { font-size: 19px; font-weight: 600; margin-bottom: 4px; }
+    .staff-role { font-size: 14px; color: var(--text-muted); margin-bottom: 12px; }
+    .staff-text { font-size: 15px; margin-bottom: 12px; }
+    .qual-list { list-style: none; font-size: 14px; color: var(--text-muted); }
+    .qual-list li { padding-left: 1em; text-indent: -1em; margin-bottom: 2px; }
+    @media (max-width: 640px) {
+      .staff-block { flex-direction: column; }
+      .staff-photo img { width: 160px; }
+    }
+
+    .menu-list { list-style: none; }
+    .menu-row { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--border-line); gap: 16px; }
+    .menu-row-name { font-weight: 600; }
+    .menu-row-sub { display: block; font-size: 14px; font-weight: 400; color: var(--text-muted); margin-top: 4px; }
+    .menu-row-price { font-weight: 600; white-space: nowrap; }
+
+    .line-panel { background: #FFFFFF; border: 1px solid var(--border-line); border-left: 4px solid var(--line-green); padding: 24px; }
+    .line-panel p { font-size: 15px; margin-bottom: 12px; }
+    .line-panel p:last-child { margin-bottom: 0; }
+
+    .info-table { width: 100%; border-collapse: collapse; }
+    .info-table th, .info-table td { padding: 16px 0; border-bottom: 1px solid var(--border-line); text-align: left; vertical-align: top; font-size: 15px; }
+    .info-table th { width: 30%; max-width: 160px; font-weight: 600; color: var(--text-muted); }
+
+    .btn-line {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background-color: var(--line-green); color: #FFFFFF;
+      padding: 14px 20px; border-radius: 4px; font-weight: 600; text-align: center;
+    }
+    .btn-line small { font-size: 12px; font-weight: 400; opacity: 0.95; }
+    .btn-tel {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background-color: #FFFFFF; color: var(--text-main); border: 1px solid var(--text-main);
+      padding: 14px 20px; border-radius: 4px; font-weight: 600; text-align: center;
+    }
+    .btn-tel small { font-size: 12px; font-weight: 400; color: var(--text-muted); }
+
+    .mobile-fixed-bar {
+      position: fixed; bottom: 0; left: 0; width: 100%;
+      background: var(--bg-base); border-top: 1px solid var(--border-line);
+      display: grid; grid-template-columns: 1fr 1fr; z-index: 200;
+    }
+    @media (min-width: 768px) { .mobile-fixed-bar { display: none; } }
+    .mobile-fixed-bar a { padding: 14px 8px; text-align: center; font-size: 14px; font-weight: 600; }
+    .mobile-fixed-bar .m-tel { background: var(--bg-base); color: var(--text-main); }
+    .mobile-fixed-bar .m-line { background: var(--line-green); color: #FFFFFF; }
+
+
+    @media (max-width: 640px) {
+      .hours-table th, .hours-table td { padding: 8px 2px; font-size: 13px; }
+      .hours-table td { font-size: 15px; }
+      .hours-table th.rowhead { white-space: normal; padding-left: 8px; }
+      .price-table th, .price-table td { padding: 10px 4px; font-size: 14px; }
+      .price-table td { white-space: nowrap; }
+      .menu-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+    }
+    footer { padding: 40px 0 88px; background: var(--bg-sub); font-size: 13px; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div class="shop-logo">ほねつぎ <span class="nb">中村<span class="nb">接骨院</span></span><small><span class="nb">名古屋市</span><span class="nb">北区</span><span class="nb">中切町</span></small></div>
+      <a href="#contact" class="header-cta"><span class="nb">お問い合わせ</span></a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <img src="images/hero-exterior.jpg" alt="ほねつぎ 中村接骨院の外観" class="hero-photo">
+      <h1 class="hero-title"><span class="nb">ほねつぎ</span> <span class="nb"><span class="nb">中村<span class="nb">接骨院</span></span></span></h1>
+      <p class="hero-facts">
+        <strong><span class="nb">骨折</span>・<span class="nb">脱臼</span>・<span class="nb">捻挫</span>・<span class="nb">打撲</span>・<span class="nb">挫傷</span></strong>の施術を<span class="nb">行っています</span>。この地に48年、<span class="nb">名古屋市</span><span class="nb">北区</span><span class="nb">中切町</span>の<span class="nb">接骨院</span>です。<br>
+        〒462-0051 <span class="nb">名古屋市</span><span class="nb">北区</span><span class="nb">中切町</span>字石原718-15 ／ <span class="nb">電話</span>・FAX <span class="nb">(052)981-0067</span>
+      </p>
+    </div>
+
+    <section id="hours">
+      <h2 class="section-title"><span class="nb">診療時間</span></h2>
+      <table class="hours-table">
+        <tr>
+          <th class="rowhead"><span class="nb">診療時間</span></th>
+          <th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th><th>日</th>
+        </tr>
+        <tr>
+          <th class="rowhead"><span class="nb">午前</span><br><span class="nb">9:00〜11:30</span></th>
+          <td>○</td><td>○</td><td>○</td><td>○</td><td>○</td><td>○</td><td>／</td>
+        </tr>
+        <tr>
+          <th class="rowhead"><span class="nb">午後</span><br><span class="nb">16:00〜19:30</span></th>
+          <td>○</td><td>○</td><td>○</td><td>▲</td><td>○</td><td>／</td><td>／</td>
+        </tr>
+      </table>
+      <ul class="hours-notes">
+        <li>※<span class="nb">初診</span>の方は<span class="nb">午前</span>11:00、<span class="nb">午後</span>19:00までに<span class="nb">お入りください</span>。</li>
+        <li>※▲木<span class="nb">曜日</span><span class="nb">午後</span>診療につきまして、<span class="nb">初診</span>の方は18:30、<span class="nb">外来</span>の方は19:00までに<span class="nb">お入りください</span>。</li>
+      </ul>
+      <div class="emergency-band">
+        <p class="band-title"><span class="nb">急患</span>の方は、まず<span class="nb">お<span class="nb">電話</span>ください</span></p>
+        <p><span class="nb">時間外</span>でも、<span class="nb">急患</span>の方はまず<span class="nb">お<span class="nb">電話</span>ください</span>。<span class="nb">在宅時</span>であれば<span class="nb">対応</span>いたします。<span class="nb">休診中</span>の<span class="nb">新患</span>の方のご<span class="nb">相談</span>は、<span class="nb">公式LINE</span>のチャットでも受け付けています。</p>
+        <a href="tel:0529810067" class="band-tel">(052)981-0067</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 class="section-title">ほねつぎ（骨継ぎ）について</h2>
+      <p class="lead">「ほねつぎ・<span class="nb">接骨院</span>」は、<span class="nb"><span class="nb">柔道<span class="nb">整復</span></span>師</span>という<span class="nb">国家<span class="nb">資格</span></span>を有し、一定期間の<span class="nb">研修</span>を修了した者が施術を行う<span class="nb">施術所</span>です。<span class="nb">骨折</span>や<span class="nb">脱臼</span>に始まり<span class="nb">捻挫</span>などに対して、<span class="nb">整復</span>と<span class="nb">固定</span>を行い、その後の<span class="nb">機能回復</span>までを<span class="nb">行います</span>。</p>
+      <p class="lead">大きな怪我や検査が必要な場合は、信頼ある<span class="nb">整形外科</span>へ紹介し、<span class="nb">整形外科</span>との並診も<span class="nb">可能な限り</span><span class="nb">行います</span>。<span class="nb">スポーツ障害</span>や<span class="nb">腰痛</span>・<span class="nb">頸部痛</span>・<span class="nb">膝痛</span>などにも、<span class="nb">固定</span>・テーピング・運動療法など多角的なアプローチを<span class="nb">用いています</span>。</p>
+      <p class="lead">この地に48年、老舗の「ほねつぎ」は、<span class="nb">エビデンス</span>（科学的根拠）をupdateし、より痛みが少なく、より<span class="nb">機能回復</span>の早い施術を<span class="nb">心掛けています</span>。</p>
+      <div class="photo-pair">
+        <img src="images/interior-plant.jpg" alt="院内の様子">
+        <img src="images/onokun.jpg" alt="院内の様子" class="offset">
+      </div>
+    </section>
+
+    <section id="flow">
+      <h2 class="section-title">初めての方へ</h2>
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <div>
+          <p class="flow-title"><span class="nb">まずは</span><span class="nb">お<span class="nb">電話</span>ください</span></p>
+          <p class="flow-text"><span class="nb">保険内診療</span>（<span class="nb">急性外傷</span>）の場合、<span class="nb">予約</span>の必要はありません。そのまま<span class="nb">お越しください</span>。<span class="nb">保険外診療</span>になるか<span class="nb">分からない</span>場合は、まず<span class="nb">お<span class="nb">電話</span>ください</span>。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <div>
+          <p class="flow-title">診察と<span class="nb">病態</span>の把握</p>
+          <p class="flow-text">皆さんから聴取した情報を元に、現在の痛みを分析し、的確な<span class="nb"><span class="nb">病態</span>把握</span>に努めます。<span class="nb">超音波画像観察装置</span>で骨・<span class="nb">靭帯</span>・<span class="nb">腱</span>・<span class="nb">筋肉</span>の状態を確認し、<span class="nb">他科疾患</span>との<span class="nb">鑑別</span>にも役立てています。</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <div>
+          <p class="flow-title"><span class="nb">整復</span>・<span class="nb">固定</span>と<span class="nb">機能回復</span></p>
+          <p class="flow-text">折れた骨をまっすぐに戻す<span class="nb">整復</span>、外れた関節を元に戻す<span class="nb">整復</span>と<span class="nb">固定</span>を<span class="nb">行います</span>。<span class="nb">固定</span>期間中からの<span class="nb">機能訓練</span>を経て、痛みの消失と<span class="nb">機能回復</span>までの一連すべてを<span class="nb">行います</span>。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="price">
+      <h2 class="section-title">料金</h2>
+      <h3 class="sub-title">保険診療</h3>
+      <p class="lead">怪我をした理由がはっきりしている<span class="nb">骨折</span>・<span class="nb">脱臼</span>・<span class="nb">捻挫</span>・<span class="nb">打撲</span>・<span class="nb">挫傷</span>について、各<span class="nb">健康保険証</span>を<span class="nb">お使いいただけます</span>。<span class="nb">骨折</span>・<span class="nb">脱臼</span>については医師の診断が必要です。</p>
+      <table class="price-table">
+        <tr>
+          <th class="rowhead"><span class="nb">窓口負担額</span><span class="nb">（3割負担の方）</span></th>
+          <th><span class="nb">初診</span></th><th>再診</th><th>3回目</th>
+        </tr>
+        <tr>
+          <th class="rowhead">1部位</th>
+          <td>740円</td><td>310円</td><td>190円</td>
+        </tr>
+        <tr>
+          <th class="rowhead">2部位</th>
+          <td>990円</td><td>490円</td><td>380円</td>
+        </tr>
+        <tr>
+          <th class="rowhead">3部位</th>
+          <td>1240円</td><td>600円</td><td>480円</td>
+        </tr>
+      </table>
+      <ul class="hours-notes">
+        <li>※実際の<span class="nb">窓口負担額</span>は、上記の表に<span class="nb">材料費</span>などを足したものとなります。</li>
+        <li>※1割負担の方は1/3、<span class="nb">子ども医療証</span>は0割負担となります。</li>
+        <li>※<span class="nb">労災</span>・<span class="nb">交通事故</span>の方は窓口負担はありません。</li>
+      </ul>
+
+      <h3 class="sub-title"><span class="nb">保険外診療</span></h3>
+      <p class="lead"><span class="nb">慢性的な</span>体の痛み・<span class="nb">他科疾患</span>による体の痛みなどは<span class="nb">健康保険証</span>を<span class="nb">お使いいただけません</span>。患者さんの訴えと診察を経て治療方針の<span class="nb">インフォームド・コンセント</span>を行い、自費治療となります。</p>
+      <ul class="menu-list">
+        <li class="menu-row">
+          <div>
+            <span class="menu-row-name">1部位</span>
+            <span class="menu-row-sub"><span class="nb">初診</span>時のみ＋500円</span>
+          </div>
+          <span class="menu-row-price">1000円</span>
+        </li>
+        <li class="menu-row">
+          <div>
+            <span class="menu-row-name">複数部位の治療（<span class="nb">予約</span>診療）</span>
+            <span class="menu-row-sub">30分、<span class="nb">初診</span>時のみ＋500円</span>
+          </div>
+          <span class="menu-row-price">3000円</span>
+        </li>
+      </ul>
+      <p class="note" style="margin-top: 16px;"><span class="nb">保険外診療</span>の方は、<span class="nb">電話</span>にて<span class="nb">相談</span>・<span class="nb">予約</span>を<span class="nb">行ってください</span>。</p>
+
+      <h3 class="sub-title"><span class="nb">交通事故</span>診療について</h3>
+      <p class="lead">当該<span class="nb">交通事故</span>に関し、病院で診断を受けている点、<span class="nb">保険会社</span>（加害者側もしくは被害者側）が介入している点を<span class="nb">前提</span>に、当院において治療を<span class="nb">行うことができます</span>。<span class="nb">まずは</span><span class="nb">保険会社</span>に当院への<span class="nb">通院</span>が<span class="nb">可能か</span><span class="nb"><span class="nb">お問い合わせ</span>ください</span>。</p>
+    </section>
+
+    <section id="staff">
+      <h2 class="section-title"><span class="nb">院長</span>・<span class="nb">スタッフ</span></h2>
+      <div class="staff-block">
+        <div class="staff-photo"><img src="images/incho.jpg" alt="院長 中村宜之"></div>
+        <div>
+          <p class="staff-name"><span class="nb">院長</span>　中村宜之</p>
+          <p class="staff-role"><span class="nb"><span class="nb">柔道<span class="nb">整復</span></span>師</span></p>
+          <p class="staff-text">『ひと』を診る。15年間にわたる<span class="nb">整形外科</span>勤務により培った知識・技術に加え、教育・<span class="nb">ボランティア</span>活動など多岐に渡る活動から、<span class="nb">患部</span>を診ることは当然ながら『ひとを診る』ことを<span class="nb">大切にしています</span>。科学的な視点から<span class="nb">患部</span>を、心理的な側面から『ひと』を<span class="nb">サポートします</span>。</p>
+          <p class="staff-text"><span class="nb">目指す</span><span class="nb">接骨院</span>は、少しの痛みや悩みでもすぐに<span class="nb">相談</span>にこれる、大人も子どもも駆け込んでこれる「<span class="nb">駆け込み寺</span>」のような<span class="nb">接骨院</span>です。皆さんが安心して来院できる「<span class="nb">かかりつけ<span class="nb">接骨院</span></span>」を<span class="nb">提唱しています</span>。</p>
+          <ul class="qual-list">
+            <li><span class="nb"><span class="nb">柔道<span class="nb">整復</span></span>師</span><span class="nb">免許</span>　第41178号</li>
+            <li><span class="nb">柔道<span class="nb">整復</span></span><span class="nb">専科教員<span class="nb">資格</span></span>　第1493号</li>
+            <li>公益社団法人　<span class="nb">日本<span class="nb"><span class="nb">柔道<span class="nb">整復</span></span>師</span>会</span><span class="nb">会員</span></li>
+            <li><span class="nb">日本<span class="nb">柔道<span class="nb">整復</span></span>接骨医学会</span><span class="nb">会員</span>　<span class="nb">基礎医学分科会</span>所属</li>
+            <li><span class="nb">応急手当普及員</span></li>
+            <li><span class="nb"><span class="nb">ボランティア</span>団体</span>「<span class="nb">とりぷるsmile</span>」<span class="nb">代表</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="staff-block">
+        <div class="staff-photo"><img src="images/staff-joji.jpg" alt="中村譲二"></div>
+        <div>
+          <p class="staff-name">中村譲二</p>
+          <p class="staff-role"><span class="nb"><span class="nb">柔道<span class="nb">整復</span></span>師</span></p>
+          <p class="staff-text"><span class="nb">日本スポーツ協会</span><span class="nb">公認</span><span class="nb">スポーツ<span class="nb">トレーナー</span></span>として、<span class="nb">健康体操教室</span>の指導を担当しています。</p>
+          <ul class="qual-list">
+            <li><span class="nb"><span class="nb">柔道<span class="nb">整復</span></span>師</span><span class="nb">免許</span>　第1298号</li>
+            <li><span class="nb">日本スポーツ協会</span><span class="nb">公認</span><span class="nb">スポーツ<span class="nb">トレーナー</span></span></li>
+            <li>公益社団法人　<span class="nb">日本<span class="nb"><span class="nb">柔道<span class="nb">整復</span></span>師</span>会</span><span class="nb">会員</span></li>
+            <li><span class="nb">日本スポーツ協会</span><span class="nb">会員</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub-photo-block">
+        <img src="images/smile-group.jpg" alt="ボランティア団体とりぷるsmileの活動" class="sub-photo">
+      </div>
+      <p class="note" style="margin-top: 16px;"><span class="nb"><span class="nb">ボランティア</span>団体</span>「<span class="nb">とりぷるsmile</span>」として、<span class="nb">高齢者向け</span>の<span class="nb">講座</span>を<span class="nb">月に1回程度</span><span class="nb">開催しています</span>。</p>
+    </section>
+
+    <section id="equipment">
+      <h2 class="section-title"><span class="nb">治療機器</span></h2>
+      <ul class="menu-list">
+        <li class="menu-row">
+          <div>
+            <span class="menu-row-name"><span class="nb">超音波治療器</span>　イトー UST-770</span>
+            <span class="menu-row-sub">LIPUS（低出力パルス超音波）は<span class="nb">骨折</span>・<span class="nb">急性期</span>の<span class="nb">靭帯</span>損傷・<span class="nb">腱</span>損傷に、ULTRASOUND（超音波）は<span class="nb">関節拘縮</span>・<span class="nb">修復期</span>の<span class="nb">靭帯</span>損傷・<span class="nb">腱</span>損傷に用います</span>
+          </div>
+        </li>
+        <li class="menu-row">
+          <div>
+            <span class="menu-row-name"><span class="nb">微弱電流治療器</span>　ソーマダイン</span>
+            <span class="menu-row-sub">感覚値以下の電流を流し、細胞レベルでの治癒を促進します。痛みを伴う上・下肢の<span class="nb">神経根<span class="nb">症状</span></span>に用います</span>
+          </div>
+        </li>
+        <li class="menu-row">
+          <div>
+            <span class="menu-row-name"><span class="nb">低周波治療器</span>・<span class="nb">干渉波治療器</span>・<span class="nb">遠赤外線治療器</span>・<span class="nb">超音波渦流浴</span></span>
+          </div>
+        </li>
+        <li class="menu-row">
+          <div>
+            <span class="menu-row-name"><span class="nb">運動療法機器</span></span>
+            <span class="menu-row-sub"><span class="nb">エアロバイク</span>・<span class="nb"><span class="nb">筋力トレーニング</span>マシーン</span></span>
+          </div>
+        </li>
+        <li class="menu-row">
+          <div>
+            <span class="menu-row-name"><span class="nb">超音波画像診断装置</span>　ARIETTA Prologue</span>
+            <span class="menu-row-sub">骨・<span class="nb">靭帯</span>・<span class="nb">腱</span>・<span class="nb">筋肉</span>の<span class="nb"><span class="nb">病態</span>把握</span>の補助手段として使用します。<span class="nb">組織</span>の<span class="nb">修復過程</span>を<span class="nb">可視化</span>できます</span>
+          </div>
+        </li>
+      </ul>
+      <div class="sub-photo-block">
+        <img src="images/device-ust.jpg" alt="超音波治療器" class="sub-photo">
+      </div>
+    </section>
+
+    <section id="support">
+      <h2 class="section-title"><span class="nb">メディカルサポート</span>・<span class="nb">健康体操教室</span></h2>
+      <h3 class="sub-title"><span class="nb">パーソナルトレーニング</span></h3>
+      <p class="lead"><span class="nb">全身</span>の<span class="nb">ストレッチ</span>と<span class="nb">自重</span>を利用した<span class="nb">筋力トレーニング</span>を、ご本人の<span class="nb">ニーズ</span>により<span class="nb">個別のプログラム</span>を組み、<span class="nb">マンツーマン</span>で<span class="nb">行います</span>。夜間の部は<span class="nb">ファンクショナルトレーニング</span>を用いて、スポーツに必要な動作訓練を<span class="nb">行います</span>。</p>
+      <ul class="menu-list">
+        <li class="menu-row">
+          <div>
+            <span class="menu-row-name">月〜金<span class="nb">曜日</span>　12:10〜（1コマ30分）</span>
+            <span class="menu-row-sub"><span class="nb"><span class="nb">予約</span>制</span>・1回ずつの<span class="nb">清算</span>、<span class="nb">現金のみ</span>。<span class="nb">場所</span>は<span class="nb">接骨院</span>内、<span class="nb">指導者</span>は中村宜之です</span>
+          </div>
+          <span class="menu-row-price">1回2000円</span>
+        </li>
+        <li class="menu-row">
+          <div>
+            <span class="menu-row-name">火曜・水<span class="nb">曜日</span>　20:00〜（1コマ40分）</span>
+            <span class="menu-row-sub"><span class="nb"><span class="nb">予約</span>制</span>・1回ずつの<span class="nb">清算</span>、<span class="nb">現金のみ</span>。<span class="nb">場所</span>は<span class="nb">接骨院</span>内、<span class="nb">指導者</span>は中村宜之です</span>
+          </div>
+          <span class="menu-row-price">1回3000円</span>
+        </li>
+      </ul>
+      <div class="sub-photo-block">
+        <img src="images/training.jpg" alt="パーソナルトレーニングの様子" class="sub-photo">
+      </div>
+
+      <h3 class="sub-title"><span class="nb">健康体操教室</span></h3>
+      <p class="lead"><span class="nb">ストレッチ</span>・<span class="nb">6大関節</span>の<span class="nb">協調運動</span>・<span class="nb"><span class="nb">全身</span><span class="nb">筋肉</span>強化運動</span>を<span class="nb">行っています</span>。A組（火<span class="nb">曜日</span>・金<span class="nb">曜日</span>）・B組（月<span class="nb">曜日</span>・木<span class="nb">曜日</span>）の<span class="nb">毎週2日</span>、時間は<span class="nb"><span class="nb">午後</span>1時</span>〜<span class="nb">2時30分</span>までです。<span class="nb">場所</span>は<span class="nb">北区</span><span class="nb">中切町</span>6-2 <span class="nb">小笠原ビル</span>1階、<span class="nb">会費</span>は<span class="nb">入<span class="nb">会費</span>無料</span>・<span class="nb">月額</span>3000円です。<span class="nb">指導者</span>は中村譲二（<span class="nb">日本スポーツ協会</span><span class="nb">公認</span><span class="nb">トレーナー</span>）です。</p>
+      <div class="sub-photo-block">
+        <img src="images/taisou.jpg" alt="健康体操教室の様子" class="sub-photo">
+      </div>
+
+      <h3 class="sub-title">救護・<span class="nb">講習会</span></h3>
+      <p class="lead"><span class="nb">格闘系競技団体</span>での<span class="nb">応急救護</span>・<span class="nb">講習会</span>などを<span class="nb">行っています</span>。団体・個人、<span class="nb">競技種目</span>を<span class="nb">問わず</span>、<span class="nb">トレーナー</span>や<span class="nb">応急救護</span>など<span class="nb">ご要望</span>に応じて<span class="nb">ご<span class="nb">相談</span>ください</span>。</p>
+      <div class="photo-pair">
+        <img src="images/support-softball.jpg" alt="スポーツ団体のサポート活動">
+        <img src="images/kyumei.jpg" alt="応急手当の講習風景" class="offset">
+      </div>
+    </section>
+
+    <section id="line">
+      <h2 class="section-title"><span class="nb">公式LINE</span>のご案内</h2>
+      <div class="line-panel">
+        <p>当院の<span class="nb">公式LINE</span>では、<span class="nb">友だち追加</span>をしていただき、<span class="nb">症状</span>のこと・<span class="nb">交通事故</span>のことなどを<span class="nb">ご<span class="nb">相談</span>いただけます</span>。<span class="nb">休診中</span>の<span class="nb">新患</span>の方のご<span class="nb">相談</span>にも、<span class="nb">公式LINE</span>のチャットを<span class="nb">ご利用いただけます</span>。</p>
+        <p><span class="nb">ホームページ</span>と<span class="nb">公式LINE</span>を連携させることで、トップページから<span class="nb">公式LINE</span>へ進める導線を置き、<span class="nb">診療時間</span>・料金・アクセスへの案内をLINEの<span class="nb">メニュー</span>からも<span class="nb">確認できる</span>ようになります。休診の<span class="nb">お知らせ</span>も、<span class="nb">ホームページ</span>とLINEの両方から<span class="nb">案内できます</span>。</p>
+      </div>
+    </section>
+
+    <section id="access">
+      <h2 class="section-title">店舗情報・アクセス</h2>
+      <table class="info-table">
+        <tr>
+          <th>店名</th>
+          <td>ほねつぎ <span class="nb">中村<span class="nb">接骨院</span></span></td>
+        </tr>
+        <tr>
+          <th><span class="nb">院長</span></th>
+          <td>中村宜之</td>
+        </tr>
+        <tr>
+          <th>住所</th>
+          <td>〒462-0051　<span class="nb">名古屋市</span><span class="nb">北区</span><span class="nb">中切町</span>字石原718-15</td>
+        </tr>
+        <tr>
+          <th><span class="nb">電話</span>・FAX</th>
+          <td>(052)981-0067</td>
+        </tr>
+        <tr>
+          <th><span class="nb">診療時間</span></th>
+          <td><span class="nb">午前</span>9:00〜11:30・<span class="nb">午後</span>16:00〜19:30（<span class="nb">曜日</span>別の診療は<span class="nb">診療時間</span>表を<span class="nb">ご覧ください</span>）</td>
+        </tr>
+        <tr>
+          <th>アクセス</th>
+          <td><span class="nb">車でお越しの方</span>は、<span class="nb">国道41号線</span>「<span class="nb">中切町</span>」<span class="nb">交差点</span>を<span class="nb">西へ</span>、「川中公園南」<span class="nb">交差点</span>を<span class="nb">南へ80m</span>です。<span class="nb"><span class="nb">接骨院</span><span class="nb">敷地内</span></span>の<span class="nb">駐車場</span>を<span class="nb">ご利用ください</span>。<span class="nb"><span class="nb">市バス</span>でお越しの方</span>は、「中切四丁目」で<span class="nb">降りられる方</span>は<span class="nb">西へ</span><span class="nb">徒歩5分</span>、「川中」・「福徳」で<span class="nb">降りられる方</span>は<span class="nb">北へ</span><span class="nb">徒歩3分</span>です。</td>
+        </tr>
+      </table>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title"><span class="nb">お問い合わせ</span></h2>
+      <p style="margin-bottom: 16px;">他の病院や施設に通っていても<span class="nb">症状</span>が<span class="nb">改善</span>しない場合や、<span class="nb">原因</span>の<span class="nb">分からない</span>体の痛み、<span class="nb">交通事故</span>のことなど、<span class="nb">お気軽に</span><span class="nb">ご<span class="nb">相談</span>ください</span>。</p>
+      <div style="display: grid; grid-template-columns: 1fr; gap: 12px;">
+        <a href="tel:0529810067" class="btn-tel">
+          <span><span class="nb">電話</span>で問い合わせる（(052)981-0067）</span>
+          <small><span class="nb">急患</span>の方は<span class="nb">時間外</span>でもまず<span class="nb">お<span class="nb">電話</span>ください</span></small>
+        </a>
+        <a href="https://lin.ee/XIbqV0H" class="btn-line">
+          <span><span class="nb">公式LINE</span>で<span class="nb">相談</span>する</span>
+          <small><span class="nb">友だち追加</span>のうえ、チャットで<span class="nb">ご<span class="nb">相談</span>ください</span></small>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>ほねつぎ <span class="nb">中村<span class="nb">接骨院</span></span>｜〒462-0051 <span class="nb">名古屋市</span><span class="nb">北区</span><span class="nb">中切町</span>字石原718-15</p>
+      <p style="margin-top: 8px;">※<span class="nb">本ページは</span><span class="nb"><span class="nb">ホームページ</span><span class="nb">改善</span>のご提案用</span>に<span class="nb">作成した</span><span class="nb">試作デモ</span>です。<span class="nb">本番公開時</span>に<span class="nb">店舗様ご提供の写真</span>・<span class="nb">正式なLINE公式アカウント</span>へ<span class="nb">差し替えます</span></p>
+      <p style="margin-top: 8px;">※<span class="nb">サーバーの都合上</span>、<span class="nb">7日後に自動で削除されます</span>。</p>
+    </div>
+  </footer>
+
+  <div class="mobile-fixed-bar">
+    <a href="tel:0529810067" class="m-tel"><span class="nb">電話</span>する</a>
+    <a href="#contact" class="m-line">LINEで<span class="nb">相談</span></a>
+  </div>
+
+</body>
+</html>
