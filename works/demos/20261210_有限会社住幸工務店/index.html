@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>有限会社住幸工務店｜京都府舞鶴市の古民家再生・リフォーム・新築</title>
+  <style>
+    :root {
+      --bg-base: #FFFBF2;
+      --bg-sub: #F3EDDC;
+      --text-main: #2D2723;
+      --text-muted: #5C554B;
+      --brand-main: #3E3229;
+      --brand-accent: #6E8C2E;
+      --line-green: #06C755;
+      --border-line: #E3DCC8;
+      --font-heading: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+      --font-body: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.85;
+      letter-spacing: 0.04em;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    .c { display: inline-block; }
+    header {
+      border-bottom: 1px solid var(--border-line);
+      padding: 16px 0;
+      background: var(--bg-base);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .shop-logo { font-family: var(--font-heading); font-size: 19px; font-weight: 600; letter-spacing: 0.06em; }
+    .shop-logo small { display: block; font-size: 12px; font-weight: 400; color: var(--text-muted); letter-spacing: 0.08em; }
+    .header-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background-color: var(--brand-main); color: #FFFFFF;
+      padding: 10px 16px; font-size: 14px; font-weight: 600; border-radius: 4px; white-space: nowrap;
+    }
+    .hero-photo { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); aspect-ratio: 21 / 9; object-fit: cover; background-color: var(--bg-sub); }
+    @media (max-width: 767px) { .hero-photo { aspect-ratio: 4 / 3; } }
+    .hero-text { padding: 40px 0 8px; }
+    .hero-title { font-family: var(--font-heading); font-size: clamp(26px, 5vw, 40px); font-weight: 600; line-height: 1.5; margin-bottom: 16px; }
+    .hero-facts { font-size: 15px; color: var(--text-muted); }
+    .hero-num { display: flex; align-items: baseline; gap: 16px; margin: 32px 0 8px; flex-wrap: wrap; }
+    .hero-num .num { font-family: var(--font-heading); font-size: clamp(56px, 12vw, 96px); font-weight: 600; line-height: 1; color: var(--brand-accent); }
+    .hero-num .num-label { font-family: var(--font-heading); font-size: 18px; font-weight: 600; }
+    .hero-num .num-sub { font-size: 14px; color: var(--text-muted); }
+    section { padding: 48px 0; border-top: 1px solid var(--border-line); }
+    .section-title { font-family: var(--font-heading); font-size: 24px; font-weight: 600; margin-bottom: 24px; padding-left: 12px; border-left: 3px solid var(--brand-accent); line-height: 1.4; }
+    .lead { font-size: 15.5px; margin-bottom: 24px; }
+    .strength { display: grid; grid-template-columns: 88px 1fr; gap: 24px; padding: 32px 0; border-bottom: 1px solid var(--border-line); }
+    .strength:last-of-type { border-bottom: none; }
+    .strength-num { font-family: var(--font-heading); font-size: 44px; font-weight: 600; color: var(--brand-accent); line-height: 1.1; }
+    .strength h3 { font-family: var(--font-heading); font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+    .strength .quote { font-size: 14px; color: var(--text-muted); margin-bottom: 12px; }
+    .strength p { font-size: 15px; }
+    .strength img { margin-top: 20px; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    @media (max-width: 767px) { .strength { grid-template-columns: 56px 1fr; gap: 16px; } .strength-num { font-size: 32px; } }
+    .service { margin-bottom: 56px; }
+    .service:last-child { margin-bottom: 0; }
+    .service-photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 24px; }
+    .service h3 { font-family: var(--font-heading); font-size: 22px; font-weight: 600; margin-bottom: 8px; }
+    .service .quote { font-size: 14px; color: var(--text-muted); margin-bottom: 12px; }
+    .service p { font-size: 15px; margin-bottom: 16px; }
+    .sub-list { list-style: none; }
+    .sub-list li { padding: 16px 0; border-bottom: 1px solid var(--border-line); }
+    .sub-list li:first-child { border-top: 1px solid var(--border-line); }
+    .sub-name { font-weight: 600; font-size: 15.5px; }
+    .sub-desc { display: block; font-size: 14.5px; color: var(--text-main); margin-top: 6px; }
+    .works-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .works-grid img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+    .works-grid .wide { grid-column: 1 / -1; aspect-ratio: 21 / 9; }
+    @media (max-width: 767px) { .works-grid { grid-template-columns: 1fr; } .works-grid .wide { aspect-ratio: 16 / 10; } }
+    .faq-item { padding: 20px 0; border-bottom: 1px solid var(--border-line); }
+    .faq-item:first-of-type { border-top: 1px solid var(--border-line); }
+    .faq-q { font-weight: 600; font-size: 15.5px; margin-bottom: 8px; }
+    .faq-a { font-size: 15px; }
+    .info-table { width: 100%; border-collapse: collapse; }
+    .info-table th, .info-table td { padding: 16px 0; border-bottom: 1px solid var(--border-line); text-align: left; vertical-align: top; font-size: 15px; }
+    .info-table th { width: 30%; max-width: 180px; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
+    @media (max-width: 767px) {
+      .info-table, .info-table tbody, .info-table tr, .info-table th, .info-table td { display: block; width: 100%; }
+      .info-table tr { padding: 14px 0; border-bottom: 1px solid var(--border-line); }
+      .info-table th, .info-table td { border-bottom: none; padding: 0; }
+      .info-table th { margin-bottom: 4px; }
+    }
+    .contact-lead { font-size: 15.5px; margin-bottom: 20px; }
+    .btn-line { display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: var(--line-green); color: #FFFFFF; padding: 14px 20px; border-radius: 4px; font-weight: 600; text-align: center; }
+    .btn-line small { font-size: 12px; font-weight: 400; opacity: 0.95; }
+    .btn-tel { display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: var(--bg-base); color: var(--text-main); border: 1px solid var(--text-main); padding: 14px 20px; border-radius: 4px; font-weight: 600; text-align: center; }
+    .btn-tel small { font-size: 12px; font-weight: 400; color: var(--text-muted); }
+    .contact-buttons { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .mobile-fixed-bar { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--bg-base); border-top: 1px solid var(--border-line); display: grid; grid-template-columns: 1fr 1fr; z-index: 200; }
+    @media (min-width: 768px) { .mobile-fixed-bar { display: none; } }
+    .mobile-fixed-bar a { padding: 14px 8px; text-align: center; font-size: 14px; font-weight: 600; }
+    .mobile-fixed-bar .m-tel { background: var(--bg-base); color: var(--text-main); }
+    .mobile-fixed-bar .m-line { background: var(--line-green); color: #FFFFFF; }
+    footer { padding: 40px 0 88px; background: var(--bg-sub); font-size: 13px; color: var(--text-muted); }
+    footer p { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="shop-logo">有限会社住幸工務店<small><span class="c">京都府舞鶴市・</span><span class="c">古民家再生・</span><span class="c">リフォーム・新築</span></small></div>
+      <a href="#contact" class="header-cta">お問い合わせ</a>
+    </div>
+  </header>
+  <main class="container">
+    <div class="hero">
+      <img src="images/hero-kominka.jpg" alt="有限会社住幸工務店 古民家再生の施工写真" class="hero-photo">
+      <div class="hero-text">
+        <h1 class="hero-title"><span class="c">美しく丈夫な家に</span><span class="c">生まれ変わらせる</span></h1>
+        <p class="hero-facts"><span class="c">有限会社住幸工務店</span> <span class="c">京都府舞鶴市字京田373番地</span> <span class="c">古民家再生・リフォーム・新築</span></p>
+        <div class="hero-num">
+          <span class="num">100</span>
+          <span class="num-label"><span class="c">余年の歴史と</span><span class="c">信頼の技術</span></span>
+          <span class="num-sub"><span class="c">創業100余年</span> <span class="c">伝統技術と最新技術の融合</span></span>
+        </div>
+      </div>
+    </div>
+
+    <section id="about">
+      <h2 class="section-title">当社について</h2>
+      <p class="lead"><span class="c">有限会社住幸工務店は、</span><span class="c">京都府舞鶴市で</span><span class="c">リフォーム工事や</span><span class="c">古民家再生を</span><span class="c">専門に行っています。</span><span class="c">100余年にわたる</span><span class="c">経験と技術を活かし、</span><span class="c">地域の皆様に</span><span class="c">信頼される</span><span class="c">住まいづくりを</span><span class="c">提供しています。</span><span class="c">伝統技術と最新技術を</span><span class="c">融合させ、</span><span class="c">お客様に満足いただける</span><span class="c">高品質な建物を</span><span class="c">実現しますので、</span><span class="c">住まいのことなら、</span><span class="c">どうぞお気軽に</span><span class="c">ご相談ください。</span></p>
+      <p class="lead"><span class="c">お見積もりは無料です。</span><span class="c">ご相談も無料です。</span><span class="c">まずはお問い合わせください。</span></p>
+    </section>
+
+    <section id="strength">
+      <h2 class="section-title">当社の強み</h2>
+      <div class="strength">
+        <div class="strength-num">01</div>
+        <div>
+          <h3>伝統技術の継承</h3>
+          <p class="quote">「100余年の経験と技術」</p>
+          <p><span class="c">当社は創業以来、</span><span class="c">地域に密着しながら</span><span class="c">100余年にわたって</span><span class="c">伝統的な建築技術を</span><span class="c">継承してきました。</span><span class="c">これまでに培った</span><span class="c">豊富な経験と技術を活かし、</span><span class="c">お客様の要望に応じた</span><span class="c">高品質なリフォームや</span><span class="c">古民家再生を</span><span class="c">実現しています。</span><span class="c">時代に合わせた技術を</span><span class="c">取り入れることで、</span><span class="c">伝統を守りながらも</span><span class="c">現代のニーズに応える</span><span class="c">住まいづくりを</span><span class="c">提供します。</span></p>
+          <img src="images/naikan-01.jpg" alt="古民家再生の内観施工写真">
+        </div>
+      </div>
+      <div class="strength">
+        <div class="strength-num">02</div>
+        <div>
+          <h3>お客様第一主義</h3>
+          <p class="quote">「お客様の声に耳を傾けます」</p>
+          <p><span class="c">当社では、</span><span class="c">お客様のご要望を</span><span class="c">最優先に考え、</span><span class="c">丁寧なヒアリングを</span><span class="c">行います。</span><span class="c">一人ひとりの</span><span class="c">ライフスタイルや好みに</span><span class="c">合わせた</span><span class="c">リフォームプランを提案し、</span><span class="c">満足度の高い</span><span class="c">住まいづくりを</span><span class="c">目指しています。</span><span class="c">施工中も細やかな</span><span class="c">コミュニケーションを心がけ、</span><span class="c">お客様の不安や疑問を</span><span class="c">解消します。</span><span class="c">アフターサービスにも</span><span class="c">力を入れており、</span><span class="c">施工後も安心して</span><span class="c">暮らせるサポートを</span><span class="c">提供します。</span></p>
+          <img src="images/naikan-03.jpg" alt="リフォームの内観施工写真">
+        </div>
+      </div>
+      <div class="strength">
+        <div class="strength-num">03</div>
+        <div>
+          <h3>地域密着の信頼感</h3>
+          <p class="quote">「地域の皆様に愛される工務店」</p>
+          <p><span class="c">当社は京都府舞鶴市に</span><span class="c">根ざし、</span><span class="c">地域の皆様からの</span><span class="c">信頼を第一に</span><span class="c">考えています。</span><span class="c">100余年にわたり</span><span class="c">地域のニーズに応える</span><span class="c">住まいづくりを</span><span class="c">続けてきたことで、</span><span class="c">多くのお客様から</span><span class="c">信頼をいただいております。</span><span class="c">お客様一人ひとりに寄り添い、</span><span class="c">安心して任せられる</span><span class="c">パートナーとして、</span><span class="c">これからも地域の皆様に</span><span class="c">喜んでいただける</span><span class="c">住まいづくりを</span><span class="c">提供してまいります。</span></p>
+          <img src="images/gaikan-03.jpg" alt="新築住宅の外観施工写真">
+        </div>
+      </div>
+    </section>
+
+    <section id="service">
+      <h2 class="section-title">サービス内容</h2>
+      <div class="service">
+        <img src="images/naikan-02.jpg" alt="古民家再生の内観施工写真" class="service-photo">
+        <h3>古民家再生</h3>
+        <p class="quote">「伝統の息吹を未来へつなぐ古民家再生」</p>
+        <p><span class="c">当社は、古民家再生を</span><span class="c">通じて伝統建築の魅力を</span><span class="c">現代に甦らせることに</span><span class="c">努めています。</span><span class="c">古民家の持つ</span><span class="c">独特の風情や風格を</span><span class="c">保ちつつ、</span><span class="c">現代の生活に</span><span class="c">適応させるための</span><span class="c">改修を行います。</span><span class="c">熟練の職人が</span><span class="c">伝統技術と工法を用い、</span><span class="c">耐震補強や断熱工事を施し、</span><span class="c">安全で快適な</span><span class="c">住環境を提供します。</span><span class="c">また、自然素材を</span><span class="c">使用したエコリフォームを</span><span class="c">行い、環境にも配慮した</span><span class="c">住まいを実現します。</span></p>
+        <ul class="sub-list">
+          <li><span class="sub-name">伝統工法の復元</span><span class="sub-desc"><span class="c">木組みや土壁などの</span><span class="c">伝統工法を活かし、</span><span class="c">元の姿をできるだけ</span><span class="c">保ちながら、</span><span class="c">耐久性と機能性を</span><span class="c">高めます。</span></span></li>
+          <li><span class="sub-name">断熱工事</span><span class="sub-desc"><span class="c">壁や床、天井に</span><span class="c">断熱材を追加することで、</span><span class="c">冬は暖かく、夏は涼しい</span><span class="c">快適な室内環境を</span><span class="c">作り出します。</span></span></li>
+          <li><span class="sub-name">耐震補強</span><span class="sub-desc"><span class="c">柱や梁に補強材を</span><span class="c">追加し、基礎部分を</span><span class="c">強化することで、</span><span class="c">地震に強い住まいを</span><span class="c">実現します。</span></span></li>
+          <li><span class="sub-name">自然素材の利用</span><span class="sub-desc"><span class="c">無垢材や自然塗料を</span><span class="c">使うことで、</span><span class="c">健康的で心地よい</span><span class="c">住まいを実現します。</span></span></li>
+        </ul>
+      </div>
+      <div class="service">
+        <img src="images/kitchen-01.jpg" alt="水回りリフォームの施工写真" class="service-photo">
+        <h3>リフォーム</h3>
+        <p class="quote">「住まいを新たに生まれ変わらせる」</p>
+        <p><span class="c">当社は、お客様の</span><span class="c">ご希望に応じた</span><span class="c">リフォーム工事を</span><span class="c">専門に行っています。</span><span class="c">住宅の老朽化や</span><span class="c">家族構成の変化に</span><span class="c">対応するため、</span><span class="c">キッチンやバスルームなどの</span><span class="c">水回りリフォームから、</span><span class="c">内装、外装の全面改修まで</span><span class="c">幅広い工事を</span><span class="c">手掛けています。</span><span class="c">職人の技術力に</span><span class="c">裏打ちされた</span><span class="c">伝統的な工法に、</span><span class="c">現代のニーズに合わせた</span><span class="c">最新の技術を</span><span class="c">組み合わせることで、</span><span class="c">高品質なリフォームを</span><span class="c">実現します。</span></p>
+        <ul class="sub-list">
+          <li><span class="sub-name">バリアフリー</span><span class="sub-desc"><span class="c">段差の解消、</span><span class="c">手すりの設置、</span><span class="c">浴室やトイレの改修などを行い、</span><span class="c">誰もが安全に利用できる</span><span class="c">住環境を提供します。</span></span></li>
+          <li><span class="sub-name">外装</span><span class="sub-desc"><span class="c">外壁の塗装や</span><span class="c">屋根の修繕、</span><span class="c">サッシの交換など、</span><span class="c">建物の外観を美しく</span><span class="c">保つための工事です。</span></span></li>
+          <li><span class="sub-name">内装</span><span class="sub-desc"><span class="c">壁紙の張り替え、</span><span class="c">床材の交換、</span><span class="c">照明の設置など、</span><span class="c">室内のデザインを</span><span class="c">一新します。</span></span></li>
+          <li><span class="sub-name">水回り</span><span class="sub-desc"><span class="c">キッチン、バスルーム、</span><span class="c">トイレなどの水回り設備を</span><span class="c">最新のものに交換し、</span><span class="c">使いやすさと清潔さを</span><span class="c">向上させます。</span></span></li>
+        </ul>
+      </div>
+      <div class="service">
+        <img src="images/gaikan-01.jpg" alt="新築住宅の外観施工写真" class="service-photo">
+        <h3>新築</h3>
+        <p class="quote">「お客様の信頼と満足を得る住まいづくり」</p>
+        <p><span class="c">住幸工務店では、</span><span class="c">住宅、共同住宅から</span><span class="c">店舗まで、</span><span class="c">近代住宅から</span><span class="c">本格和風住宅など、</span><span class="c">お客様が望まれ</span><span class="c">快適に暮らせる</span><span class="c">住宅環境のご提案から、</span><span class="c">見積・設計・施工まで</span><span class="c">一貫した安心の</span><span class="c">住まいづくりに</span><span class="c">努めております。</span><span class="c">100余年の歴史と</span><span class="c">昔ながらの徒弟制度で</span><span class="c">修行し、経験を積んだ</span><span class="c">大工職人に</span><span class="c">お任せください。</span></p>
+      </div>
+    </section>
+
+    <section id="works">
+      <h2 class="section-title">施工写真</h2>
+      <div class="works-grid">
+        <img src="images/gaikan-04.jpg" alt="住宅外観の施工写真" class="wide">
+        <img src="images/gaikan-02.jpg" alt="住宅外観の施工写真">
+        <img src="images/kitchen-02.jpg" alt="キッチンの施工写真">
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2 class="section-title">よくあるご質問</h2>
+      <div class="faq-item">
+        <p class="faq-q">リフォームの相談はどのようにすれば良い？</p>
+        <p class="faq-a"><span class="c">当社へのリフォームの</span><span class="c">ご相談は、お電話または</span><span class="c">ホームページの</span><span class="c">問い合わせフォームから</span><span class="c">受け付けております。</span><span class="c">ご相談内容に応じて、</span><span class="c">専門のスタッフが</span><span class="c">現地調査を行い、</span><span class="c">最適なプランを</span><span class="c">ご提案いたします。</span></p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q"><span class="c">リフォームの費用は</span><span class="c">どのくらいかかりますか？</span></p>
+        <p class="faq-a"><span class="c">リフォームの費用は、</span><span class="c">工事の内容や規模、</span><span class="c">使用する材料によって</span><span class="c">異なります。</span><span class="c">お見積もりは無料で</span><span class="c">行っておりますので、</span><span class="c">お気軽にお問い合わせください。</span><span class="c">詳細な費用については、</span><span class="c">現地調査後に</span><span class="c">ご説明いたします。</span></p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q"><span class="c">古民家再生の工事には</span><span class="c">どのくらいの期間が</span><span class="c">かかりますか？</span></p>
+        <p class="faq-a"><span class="c">古民家再生の工事期間は、</span><span class="c">建物の状態や工事内容によって</span><span class="c">異なります。</span><span class="c">一般的には数ヶ月から</span><span class="c">半年程度かかることが</span><span class="c">多いです。</span><span class="c">詳細な工期については、</span><span class="c">現地調査後に</span><span class="c">お知らせいたします。</span></p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">施工後のアフターサービスはありますか？</p>
+        <p class="faq-a"><span class="c">当社では、施工後の</span><span class="c">アフターサービスにも</span><span class="c">力を入れております。</span><span class="c">工事完了後も定期的な</span><span class="c">点検やメンテナンスを行い、</span><span class="c">お客様が安心してお住まいいただけるよう</span><span class="c">サポートいたします。</span></p>
+      </div>
+    </section>
+
+    <section id="info">
+      <h2 class="section-title">会社概要</h2>
+      <table class="info-table">
+        <tr><th>会社名</th><td>有限会社住幸工務店</td></tr>
+        <tr><th>創業</th><td>100余年</td></tr>
+        <tr><th>設立</th><td><span class="c">昭和49年11月01日</span> <span class="c">田中(幸)工務店</span><br><span class="c">平成12年06月09日</span> <span class="c">会社を法人化、</span><span class="c">社名を有限会社住幸工務店とする</span></td></tr>
+        <tr><th>所在地</th><td><span class="c">本店・加工場 〒624-0823</span><br><span class="c">京都府舞鶴市字京田373番地</span><br><span class="c">事務所 〒624-0825</span><br><span class="c">京都府舞鶴市字十倉33番地</span></td></tr>
+        <tr><th>お問い合わせ</th><td>TEL 0773-76-4569<br>FAX 0773-76-1885</td></tr>
+        <tr><th>資本金</th><td>10,000,000円</td></tr>
+        <tr><th>代表取締役社長</th><td>田中 俊光</td></tr>
+        <tr><th>営業種目</th><td>一般建設業</td></tr>
+        <tr><th>事業内容</th><td><span class="c">住宅：新築・改築・</span><span class="c">増築・改装・リフォーム・</span><span class="c">福祉対応型住宅工事 等</span><br><span class="c">店舗：新築・改装工事 等</span><br><span class="c">造成：農地転用・宅地造成・</span><span class="c">擁壁・水路工事等</span><br>※建築工事全般</td></tr>
+        <tr><th>保有資格</th><td><span class="c">2級建築士・</span><span class="c">2級建築施工管理技士・</span><span class="c">1級大工技能士</span></td></tr>
+        <tr><th>建設業許可番号</th><td><span class="c">京都府知事 許可(般-27)</span> <span class="c">第10365号</span></td></tr>
+      </table>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">お問い合わせ・ご相談</h2>
+      <p class="contact-lead"><span class="c">古民家再生・リフォームの</span><span class="c">ご相談も</span><span class="c">住幸工務店へ</span><span class="c">お任せください。</span><span class="c">お電話でお気軽に</span><span class="c">お問い合わせください。</span></p>
+      <div class="contact-buttons">
+        <a href="#contact" class="btn-line"><span>LINEで相談・お見積もり</span><small>導入イメージ（本番公開時に正式アカウントへ差し替えます）</small></a>
+        <a href="tel:0773764569" class="btn-tel"><span>電話で問い合わせる（0773-76-4569）</span><small>お見積もり・ご相談は無料です</small></a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="container">
+      <p>有限会社住幸工務店｜京都府舞鶴市字京田373番地</p>
+      <p>※本ページはホームページ改善のご提案用に作成した試作デモです。本番公開時に店舗様ご提供の写真・正式なLINE公式アカウントへ差し替えます</p>
+      <p>※本ページは7日後に自動で削除されます。</p>
+    </div>
+  </footer>
+  <div class="mobile-fixed-bar">
+    <a href="tel:0773764569" class="m-tel">電話する</a>
+    <a href="#contact" class="m-line">LINEで相談</a>
+  </div>
+</body>
+</html>
