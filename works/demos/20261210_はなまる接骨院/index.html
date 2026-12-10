@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>はなまる接骨院｜松山市越智の接骨院</title>
+  <style>
+    :root {
+      --bg-base: #F7FAF3;
+      --bg-white: #FFFFFF;
+      --bg-sub: #EDF3E4;
+      --text-main: #26261F;
+      --text-muted: #5A5A52;
+      --brand-main: #2E6B3E;
+      --brand-deep: #1F4D2C;
+      --brand-accent: #B2540A;
+      --line-green: #06C755;
+      --border-line: #DCE5D2;
+      --font-body: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.85;
+      letter-spacing: 0.03em;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .nw { white-space: nowrap; }
+    .container { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border-line);
+      padding: 12px 0;
+      background: var(--bg-white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .shop-logo img { height: 44px; width: auto; }
+    .header-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background-color: var(--brand-main); color: #FFFFFF;
+      padding: 10px 16px; font-size: 14px; font-weight: 600; border-radius: 4px;
+      white-space: nowrap;
+    }
+    .hero { padding: 32px 0 40px; }
+    .hero-photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 24px; background-color: var(--bg-sub); }
+    .hero-title { font-size: clamp(26px, 4.5vw, 38px); font-weight: 600; line-height: 1.45; color: var(--brand-deep); margin-bottom: 12px; }
+    .hero-facts { font-size: 15px; color: var(--text-muted); }
+    .hero-facts .sep { margin: 0 8px; color: var(--border-line); }
+    .hours-band {
+      background: var(--brand-deep); color: #FFFFFF;
+      padding: 32px 24px; margin-bottom: 8px;
+    }
+    .hours-band .hb-label { font-size: 14px; font-weight: 600; letter-spacing: 0.12em; margin-bottom: 12px; }
+    .hours-band .hb-days { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+    .hours-band .hb-times { display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: baseline; }
+    .hours-band .hb-time { font-size: clamp(28px, 6vw, 44px); font-weight: 600; line-height: 1.25; letter-spacing: 0.02em; }
+    .hours-band .hb-time small { font-size: 15px; font-weight: 600; margin-right: 10px; }
+    .hours-band .hb-note { font-size: 14px; margin-top: 14px; line-height: 1.8; }
+    section { padding: 48px 0; border-top: 1px solid var(--border-line); }
+    .section-title {
+      font-size: 22px; font-weight: 600; color: var(--brand-deep);
+      margin-bottom: 24px; padding-left: 12px; border-left: 3px solid var(--brand-accent);
+      line-height: 1.5;
+    }
+    .lead { font-size: 15px; margin-bottom: 20px; }
+    .symptom-wrap { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 768px) { .symptom-wrap { grid-template-columns: 5fr 4fr; } }
+    .symptom-list { list-style: none; }
+    .symptom-list li {
+      padding: 10px 2px; border-bottom: 1px solid var(--border-line);
+      font-size: 16px; font-weight: 600;
+      display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+    }
+    .symptom-list li span.note { font-size: 13px; font-weight: 400; color: var(--text-muted); text-align: right; }
+    .symptom-photo { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+    .about-wrap { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    @media (min-width: 768px) { .about-wrap { grid-template-columns: 3fr 1fr; } }
+    .greeting { font-size: 15px; line-height: 2; }
+    .greeting p { margin-bottom: 14px; }
+    .director-photo { width: 100%; max-width: 220px; aspect-ratio: 4 / 5; object-fit: cover; }
+    .director-name { font-size: 14px; font-weight: 600; margin-top: 10px; }
+    .concept-line { font-size: 16px; font-weight: 600; color: var(--brand-main); margin-top: 20px; }
+    .flow-list { list-style: none; }
+    .flow-row { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--border-line); }
+    .flow-num { font-size: 30px; font-weight: 600; color: var(--brand-accent); line-height: 1.2; }
+    .flow-name { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+    .flow-desc { font-size: 15px; }
+    .photo-row { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 32px; }
+    @media (min-width: 768px) { .photo-row { grid-template-columns: 1fr 1fr 1fr; } }
+    .photo-row img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .equip-list { list-style: none; }
+    .equip-row { display: grid; grid-template-columns: 1fr; gap: 16px; padding: 24px 0; border-bottom: 1px solid var(--border-line); }
+    @media (min-width: 768px) { .equip-row { grid-template-columns: 2fr 3fr; } }
+    .equip-row img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+    .equip-name { font-size: 17px; font-weight: 600; color: var(--brand-deep); margin-bottom: 8px; }
+    .equip-desc { font-size: 15px; }
+    .target-list { list-style: none; }
+    .target-list li { padding: 12px 2px; border-bottom: 1px solid var(--border-line); font-size: 15px; }
+    .target-list li b { font-weight: 600; }
+    .sub-head { font-size: 17px; font-weight: 600; color: var(--brand-deep); margin: 32px 0 12px; }
+    .plain-text { font-size: 15px; }
+    .plain-text p { margin-bottom: 12px; }
+    .qa-item { padding: 20px 0; border-bottom: 1px solid var(--border-line); }
+    .qa-q { font-size: 16px; font-weight: 600; color: var(--brand-deep); margin-bottom: 8px; }
+    .qa-a { font-size: 15px; }
+    .info-table { width: 100%; border-collapse: collapse; }
+    .info-table th, .info-table td { padding: 14px 0; border-bottom: 1px solid var(--border-line); text-align: left; vertical-align: top; font-size: 15px; }
+    .info-table th { width: 30%; max-width: 160px; font-weight: 600; color: var(--text-muted); }
+    .map-link { display: inline-block; margin-top: 16px; font-size: 15px; font-weight: 600; color: var(--brand-main); border-bottom: 2px solid var(--brand-main); padding-bottom: 2px; }
+    .btn-line {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background-color: var(--line-green); color: #FFFFFF;
+      padding: 14px 20px; border-radius: 4px; font-weight: 600; text-align: center;
+    }
+    .btn-line small { font-size: 12px; font-weight: 400; }
+    .btn-tel {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background-color: var(--bg-white); color: var(--text-main); border: 1px solid var(--text-main);
+      padding: 14px 20px; border-radius: 4px; font-weight: 600; text-align: center;
+    }
+    .btn-tel small { font-size: 12px; font-weight: 400; color: var(--text-muted); }
+    .contact-buttons { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 20px; }
+    @media (min-width: 768px) { .contact-buttons { grid-template-columns: 1fr 1fr; } }
+    .line-note { font-size: 14px; color: var(--text-muted); margin-top: 16px; }
+    .mobile-fixed-bar {
+      position: fixed; bottom: 0; left: 0; width: 100%;
+      background: var(--bg-white); border-top: 1px solid var(--border-line);
+      display: grid; grid-template-columns: 1fr 1fr; z-index: 200;
+    }
+    @media (min-width: 768px) { .mobile-fixed-bar { display: none; } }
+    .mobile-fixed-bar a { padding: 14px 8px; text-align: center; font-size: 14px; font-weight: 600; }
+    .mobile-fixed-bar .m-tel { background: var(--bg-white); color: var(--text-main); }
+    .mobile-fixed-bar .m-line { background: var(--line-green); color: #FFFFFF; }
+    footer { padding: 40px 0 96px; background: var(--bg-sub); font-size: 13px; color: var(--text-muted); }
+    footer p { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div class="shop-logo"><img src="images/logo-transparent.png" alt="はなまる接骨院"></div>
+      <a href="tel:0899938050" class="header-cta"><span class="nw">電話する</span><span class="nw">089-993-8050</span></a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <img src="images/plant.jpg" alt="はなまる接骨院の待合スペース" class="hero-photo">
+      <h1 class="hero-title">はなまる接骨院</h1>
+      <p class="hero-facts">
+        <span class="nw">愛媛県松山市越智1丁目13-1</span><span class="sep">／</span><span class="nw">TEL 089-993-8050</span><span class="sep">／</span><span class="nw">FAX 089-993-8058</span>
+      </p>
+    </div>
+
+    <div class="hours-band">
+      <p class="hb-label">診療時間</p>
+      <p class="hb-days"><span class="nw">月曜〜土曜</span></p>
+      <div class="hb-times">
+        <span class="hb-time"><small>午前</small>9:00〜13:00</span>
+        <span class="hb-time"><small>午後</small>15:00〜20:30</span>
+      </div>
+      <p class="hb-note">
+        <span class="nw">日曜は</span><span class="nw">ご予約済みの方のみ</span><span class="nw">診療しています。</span><br>
+        <span class="nw">休診日は</span><span class="nw">日曜午後・祝日です。</span><span class="nw">年末年始・GW・夏休暇は</span><span class="nw">お知らせにてご案内します。</span>
+      </p>
+    </div>
+
+    <section id="symptoms">
+      <h2 class="section-title">こんな症状で<span class="nw">お困りではありませんか？</span></h2>
+      <div class="symptom-wrap">
+        <ul class="symptom-list">
+          <li><span class="nw">首・肩の痛み</span><span class="note nw">寝違え</span></li>
+          <li><span class="nw">腰の痛み</span><span class="note nw">ぎっくり腰</span></li>
+          <li><span class="nw">関節痛</span><span class="note nw">膝痛・肘痛</span></li>
+          <li><span class="nw">手足のしびれ</span></li>
+          <li><span class="nw">スポーツ障害</span><span class="note nw">スポーツ外傷</span></li>
+          <li><span class="nw">骨折・脱臼</span><span class="note nw">打撲・捻挫</span></li>
+          <li><span class="nw">交通事故の痛み</span><span class="note nw">むち打ち症</span></li>
+        </ul>
+        <img src="images/neck.jpg" alt="首・肩の痛み" class="symptom-photo">
+      </div>
+      <p class="lead" style="margin-top: 24px;">
+        <span class="nw">当院は</span><span class="nw">国家資格を持った柔道整復師による</span><span class="nw">手技治療を中心に</span><span class="nw">施術しています。</span>
+        <span class="nw">患者さまの症状や状態に合わせた治療を</span><span class="nw">行っていますので、</span><span class="nw">怪我や痛みでお困りの方は</span><span class="nw">お気軽にお電話ください。</span>
+      </p>
+    </section>
+
+    <section id="about">
+      <h2 class="section-title">当院について</h2>
+      <div class="about-wrap">
+        <div class="greeting">
+          <p>「<span class="nw">はじめまして、</span><span class="nw">院長の柳瀬です。</span><span class="nw">当院は松山市越智にある</span><span class="nw">接骨院です。</span><span class="nw">手技治療を中心に</span><span class="nw">患者様の症状や状態に合わせた</span><span class="nw">治療を丁寧に</span><span class="nw">させていただきます。</span>」</p>
+          <p>「<span class="nw">患者様との</span><span class="nw">コミュニケーションも</span><span class="nw">治療の一環と考え、</span><span class="nw">治療中の会話の中からも</span><span class="nw">患者様の日頃の生活習慣や、</span><span class="nw">お身体の</span><span class="nw">コンディションなどを把握し、</span><span class="nw">患者様に合った治療を</span><span class="nw">進めていくことに</span><span class="nw">生かしております。</span><span class="nw">怪我や痛みのつらい</span><span class="nw">体の不調は、</span><span class="nw">お早めに受診されることが</span><span class="nw">回復への近道です。</span>」</p>
+          <p class="concept-line"><span class="nw">コンセプトは</span>「ていねい・誠実・笑顔」<span class="nw">です。</span></p>
+        </div>
+        <div>
+          <img src="images/director-crop.jpg" alt="院長 柳瀬" class="director-photo">
+          <p class="director-name">院長　柳瀬</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="flow">
+      <h2 class="section-title">施術の流れ</h2>
+      <ol class="flow-list">
+        <li class="flow-row">
+          <span class="flow-num">1</span>
+          <div>
+            <p class="flow-name">受付</p>
+            <p class="flow-desc"><span class="nw">初診の方は</span><span class="nw">受付で問診票に</span><span class="nw">ご記入ください。</span><span class="nw">再診の方は</span><span class="nw">診察券を受付に出していただき、</span><span class="nw">受付表にお名前を記入して</span><span class="nw">お待ちください。</span></p>
+          </div>
+        </li>
+        <li class="flow-row">
+          <span class="flow-num">2</span>
+          <div>
+            <p class="flow-name">待合</p>
+            <p class="flow-desc"><span class="nw">お名前を呼ばれるまで</span><span class="nw">TV・雑誌などをご覧いただきながら</span><span class="nw">お待ちください。</span><span class="nw">ウォーターサーバーを</span><span class="nw">設置していますので</span><span class="nw">ご自由にご利用ください。</span></p>
+          </div>
+        </li>
+        <li class="flow-row">
+          <span class="flow-num">3</span>
+          <div>
+            <p class="flow-name">問診・施術</p>
+            <p class="flow-desc"><span class="nw">初診の方は</span><span class="nw">問診票の内容を確認しながら</span><span class="nw">症状や体の状態を</span><span class="nw">お聞きします。</span><span class="nw">再診の方は</span><span class="nw">前回からの状態の変化や</span><span class="nw">回復具合をお聞きします。</span><span class="nw">症状や状態に合わせた</span><span class="nw">手技施術を行います。</span></p>
+          </div>
+        </li>
+        <li class="flow-row">
+          <span class="flow-num">4</span>
+          <div>
+            <p class="flow-name">超音波治療器</p>
+            <p class="flow-desc"><span class="nw">温熱や振動により</span><span class="nw">血管拡張効果をもたらします。</span><span class="nw">皮膚よりも深い部分を温め、</span><span class="nw">捻挫や関節炎による</span><span class="nw">痛みや腫れの</span><span class="nw">回復を助けます。</span></p>
+          </div>
+        </li>
+        <li class="flow-row">
+          <span class="flow-num">5</span>
+          <div>
+            <p class="flow-name">施術・治療後</p>
+            <p class="flow-desc"><span class="nw">手技・治療器等が終了したら</span><span class="nw">再度診療します。</span><span class="nw">骨の調整や</span><span class="nw">気になる部分の調整を行い、</span><span class="nw">日常生活での注意点や</span><span class="nw">ケアの方法を</span><span class="nw">ご案内します。</span><span class="nw">今後の治療のご説明をして</span><span class="nw">診療終了となります。</span></p>
+          </div>
+        </li>
+        <li class="flow-row">
+          <span class="flow-num">6</span>
+          <div>
+            <p class="flow-name">会計・予約</p>
+            <p class="flow-desc"><span class="nw">受付にて会計をいたします。</span><span class="nw">次回のご予約を承ります。</span><span class="nw">予定がわからない方は</span><span class="nw">ご都合の良い時に</span><span class="nw">お電話ください。</span><span class="nw">完全予約制ではありませんが</span><span class="nw">予約優先となります。</span></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="facility">
+      <h2 class="section-title">院内の様子と設備</h2>
+      <p class="lead"><span class="nw">院内は</span><span class="nw">淡いグリーン色を取り入れ</span><span class="nw">リラックスできる空間にしています。</span><span class="nw">手技治療と併せて治療器を使用し、</span><span class="nw">患部の血行を促したり</span><span class="nw">痛みを和らげながら</span><span class="nw">回復を助けます。</span></p>
+      <div class="photo-row">
+        <img src="images/reception.jpg" alt="受付">
+        <img src="images/waiting-wide.jpg" alt="待合スペース">
+        <img src="images/bed.jpg" alt="施術ベッド">
+      </div>
+      <ul class="equip-list">
+        <li class="equip-row">
+          <img src="images/equip-ultrasound.jpg" alt="超音波治療器">
+          <div>
+            <p class="equip-name">超音波治療器</p>
+            <p class="equip-desc"><span class="nw">テニス肘・ゴルフ肘・変形性膝関節症等の</span><span class="nw">治療に適しています。</span><span class="nw">細胞組織を活性化させ</span><span class="nw">痛みを和らげます。</span><span class="nw">1秒間に数百万回の</span><span class="nw">高速度ミクロのマッサージで</span><span class="nw">患部の深い部分までほぐします。</span></p>
+          </div>
+        </li>
+        <li class="equip-row">
+          <img src="images/equip-hotpack.jpg" alt="ホットパック">
+          <div>
+            <p class="equip-name">ホットパック</p>
+            <p class="equip-desc"><span class="nw">患部を温め</span><span class="nw">血行を促進させ、</span><span class="nw">回復を助けます。</span></p>
+          </div>
+        </li>
+        <li class="equip-row">
+          <img src="images/equip-compression.jpg" alt="下肢圧縮治療器">
+          <div>
+            <p class="equip-name">下肢圧縮治療器</p>
+            <p class="equip-desc"><span class="nw">空気の力で</span><span class="nw">末梢から中枢へ圧縮していき、</span><span class="nw">溜まった疲労物質・老廃物質を</span><span class="nw">取り除きます。</span><span class="nw">血行を促進し</span><span class="nw">足のむくみや疲れを</span><span class="nw">解消します。</span></p>
+          </div>
+        </li>
+        <li class="equip-row">
+          <img src="images/equip-interference.jpg" alt="干渉波治療器">
+          <div>
+            <p class="equip-name">干渉波治療器</p>
+            <p class="equip-desc"><span class="nw">中周波の電気により</span><span class="nw">痛みや炎症を抑えて</span><span class="nw">筋肉を揉みほぐします。</span><span class="nw">マッサージ効果の高い</span><span class="nw">治療機器です。</span></p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="medical">
+      <h2 class="section-title">診療のご案内</h2>
+      <h3 class="sub-head" style="margin-top: 0;">治療の対象</h3>
+      <ul class="target-list">
+        <li><b>関節・筋肉の痛みや怪我</b><br><span class="nw">首・肩・腰・膝などの関節の痛み、</span><span class="nw">筋肉・腱の痛みや怪我</span><span class="nw">（脱臼・骨折・ねん挫・打撲・肉離れ）</span></li>
+        <li><b>交通事故治療</b></li>
+        <li><b>スポーツ障害・スポーツ外傷</b><br><span class="nw">テニス肘・野球肘・オスグット・</span><span class="nw">シンスプリント・足底筋膜炎・</span><span class="nw">アキレス腱炎・ジャンパー膝、</span><span class="nw">打撲・捻挫・骨折・脱臼の応急及びリハビリ、</span><span class="nw">コンディショニングなど</span></li>
+        <li><b>骨盤調整・関節の機能改善</b><br><span class="nw">腰痛・膝痛・ギックリ腰など</span></li>
+        <li><b>産後の骨盤調整</b><br><span class="nw">坐骨神経痛の改善・頭痛</span></li>
+      </ul>
+      <h3 class="sub-head">保険取扱について</h3>
+      <div class="plain-text">
+        <p><span class="nw">国民健康保険・社会保険・組合保険・</span><span class="nw">老人医療保険・労災保険・任意保険を</span><span class="nw">取り扱っています。</span></p>
+        <p><span class="nw">生活保護母子家庭等医療費助成制度・</span><span class="nw">乳幼児医療費助成制度、</span><span class="nw">交通事故の自賠責保険も</span><span class="nw">取り扱っています。</span></p>
+      </div>
+      <h3 class="sub-head">受領委任制度について</h3>
+      <div class="plain-text">
+        <p><span class="nw">柔道整復施術療養費は</span><span class="nw">「受領委任」という制度により</span><span class="nw">医療保険制度と同様に取り扱われますので、</span><span class="nw">患者様が窓口で</span><span class="nw">一部負担金のみを支払い、</span><span class="nw">残りの療養費は</span><span class="nw">接骨院から保険者へ</span><span class="nw">請求することができます。</span></p>
+      </div>
+    </section>
+
+    <section id="accident">
+      <h2 class="section-title">交通事故診療</h2>
+      <div class="plain-text">
+        <p><span class="nw">交通事故による外傷は</span><span class="nw">骨折・打撲・捻挫・脱臼などが</span><span class="nw">主にみられます。</span><span class="nw">最も発生率が高いのが</span><span class="nw">頸椎捻挫で、</span><span class="nw">一般に「むち打ち症」と</span><span class="nw">言われる怪我です。</span></p>
+        <p><span class="nw">事故の直後は</span><span class="nw">あまり症状が出ず、</span><span class="nw">数日後から数週間後に</span><span class="nw">症状が出てくることもあります。</span><span class="nw">首筋・背中・肩などの痛み、</span><span class="nw">頭痛・吐き気・耳鳴り・めまい・</span><span class="nw">手足の運動障害などが</span><span class="nw">よくみられます。</span></p>
+        <p><span class="nw">自賠責保険や任意保険を利用して</span><span class="nw">治療・通院した場合、</span><span class="nw">治療関係費・文書料・休業損害及び慰謝料が</span><span class="nw">支払われますので、</span><span class="nw">基本的に患者様の</span><span class="nw">治療費の負担はありません。</span></p>
+        <p><span class="nw">事故の際には</span><span class="nw">速やかに必ず警察に</span><span class="nw">届けてください。</span><span class="nw">事故証明がないと</span><span class="nw">自賠責保険を使うことはできません。</span><span class="nw">他の医療機関で治療中でも</span><span class="nw">病院を変更できます。</span><span class="nw">ご不明な点は</span><span class="nw">お電話にてご相談ください。</span></p>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2 class="section-title">よくある質問</h2>
+      <div class="qa-item">
+        <p class="qa-q">Q. 初めて受診する時はどうすればいいですか？</p>
+        <p class="qa-a"><span class="nw">初診の際には</span><span class="nw">健康保険証をご持参ください。</span><span class="nw">服装は特に指定はありませんが、</span><span class="nw">あまり締め付けすぎない</span><span class="nw">身軽な服装をお勧めします。</span></p>
+      </div>
+      <div class="qa-item">
+        <p class="qa-q">Q. 予約制ですか？</p>
+        <p class="qa-a"><span class="nw">ご予約無しでも受診いただけますが、</span><span class="nw">ご予約優先で施術を行っています。</span><span class="nw">あまり待たずに受診されるためにも</span><span class="nw">当日でも結構ですので</span><span class="nw">お電話でのご予約を</span><span class="nw">おすすめいたします。</span></p>
+      </div>
+      <div class="qa-item">
+        <p class="qa-q">Q. 交通事故の治療はできますか？</p>
+        <p class="qa-a"><span class="nw">交通事故診療も行っています。</span><span class="nw">接骨院（整骨院）では</span><span class="nw">自賠責保険による治療が</span><span class="nw">認められています。</span></p>
+      </div>
+      <div class="qa-item">
+        <p class="qa-q">Q. 小さな子供も受診できますか？</p>
+        <p class="qa-a"><span class="nw">はい、受診できます。</span><span class="nw">遊んでいて腕を強くひっぱった拍子に</span><span class="nw">脱臼をおこしたりすることもあります。</span><span class="nw">そういった小さな患者様も</span><span class="nw">ご来院いただいています。</span><span class="nw">お気軽にご相談ください。</span></p>
+      </div>
+    </section>
+
+    <section id="info">
+      <h2 class="section-title">店舗情報・アクセス</h2>
+      <table class="info-table">
+        <tr>
+          <th>店名</th>
+          <td>はなまる接骨院</td>
+        </tr>
+        <tr>
+          <th>住所</th>
+          <td><span class="nw">〒790-0933</span><br><span class="nw">愛媛県松山市越智1丁目13-1</span></td>
+        </tr>
+        <tr>
+          <th>アクセス</th>
+          <td><span class="nw">国道33号線の</span><span class="nw">椿参道交差点（ガリバー）を</span><span class="nw">東へ入ります。</span><span class="nw">道なりに進み、</span><span class="nw">石井東小学校を過ぎた</span><span class="nw">交差点のあたりです。</span><span class="nw">はなまる接骨院の看板を目印に</span><span class="nw">お越しください。</span></td>
+        </tr>
+        <tr>
+          <th>電話</th>
+          <td><span class="nw">089-993-8050</span></td>
+        </tr>
+        <tr>
+          <th>FAX</th>
+          <td><span class="nw">089-993-8058</span></td>
+        </tr>
+        <tr>
+          <th>診療時間</th>
+          <td><span class="nw">月曜〜土曜</span><br><span class="nw">午前 9:00〜13:00</span><br><span class="nw">午後 15:00〜20:30</span><br><span class="nw">日曜 ご予約済みの方のみ（午前）</span></td>
+        </tr>
+        <tr>
+          <th>休診日</th>
+          <td><span class="nw">日曜午後・祝日</span></td>
+        </tr>
+      </table>
+      <a class="map-link" href="https://www.google.com/maps/place/%E3%81%AF%E3%81%AA%E3%81%BE%E3%82%8B%E6%8E%A5%E9%AA%A8%E9%99%A2/@33.808731,132.788347,15z/data=!4m6!3m5!1s0x354fe8b3a7abb8ed:0x264090fcaf041b9f!8m2!3d33.8087336!4d132.7883557!16s%2Fg%2F11b6jggp5s?hl=ja" target="_blank" rel="noopener">大きな地図でみる</a>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">お問い合わせ・ご予約</h2>
+      <p class="plain-text"><span class="nw">ご予約無しでも受診いただけますが、</span><span class="nw">ご予約優先で施術を行っています。</span><span class="nw">あまり待たずに受診されるためにも</span><span class="nw">当日でも結構ですので</span><span class="nw">お電話でのご予約を</span><span class="nw">おすすめいたします。</span></p>
+      <div class="contact-buttons">
+        <a href="#contact" class="btn-line">
+          <span>LINEで予約・空き状況を確認する</span>
+          <small>導入イメージ</small>
+        </a>
+        <a href="tel:0899938050" class="btn-tel">
+          <span>電話で問い合わせる（089-993-8050）</span>
+          <small>受付時間 月曜〜土曜 9:00〜13:00／15:00〜20:30</small>
+        </a>
+      </div>
+      <p class="line-note"><span class="nw">LINE公式アカウントを導入すれば、</span><span class="nw">臨時休診のお知らせや</span><span class="nw">空き状況を</span><span class="nw">患者様へ一斉にお知らせできます。</span><span class="nw">ホームページを更新する手間なく</span><span class="nw">常連の患者様へ</span><span class="nw">連絡できます。</span></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>はなまる接骨院｜〒790-0933 愛媛県松山市越智1丁目13-1｜TEL 089-993-8050</p>
+      <p>※本ページはホームページ改善のご提案用に作成した試作デモです。本番公開時に店舗様ご提供の写真・正式なLINE公式アカウントへ差し替えます</p>
+      <p>※サーバーの都合上、7日後に自動で削除されます。</p>
+    </div>
+  </footer>
+
+  <div class="mobile-fixed-bar">
+    <a href="tel:0899938050" class="m-tel">電話する</a>
+    <a href="#contact" class="m-line">LINEで予約・相談</a>
+  </div>
+
+</body>
+</html>
