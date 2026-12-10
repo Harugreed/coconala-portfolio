@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>榑木野｜松本市の石臼挽き純手打ちそば</title>
+<style>
+:root{
+  --bg-base:#FFFFFF;
+  --bg-sub:#F2F2EF;
+  --bg-black:#1A1714;
+  --text-main:#1A1714;
+  --text-muted:#595959;
+  --brand-main:#1A1714;
+  --brand-accent:#BC2024;
+  --brand-gold:#B08A2E;
+  --line-green:#06C755;
+  --border-line:#E0DED6;
+  --font-heading:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;
+  --font-body:"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg-base);color:var(--text-main);font-family:var(--font-body);font-size:16px;line-height:1.85;letter-spacing:.04em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+.nb{white-space:nowrap}
+.container{width:100%;max-width:960px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--border-line);padding:14px 0;background:var(--bg-base);position:sticky;top:0;z-index:100}
+.header-inner{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.shop-logo{font-family:var(--font-heading);font-size:22px;font-weight:600;letter-spacing:.18em}
+.shop-logo small{display:block;font-family:var(--font-body);font-size:11px;font-weight:400;letter-spacing:.08em;color:var(--text-muted)}
+.header-cta{display:inline-flex;align-items:center;background:var(--line-green);color:#FFFFFF;padding:10px 16px;font-size:14px;font-weight:600;border-radius:4px;white-space:nowrap}
+.hero-photo{width:100%;height:min(62vh,520px);object-fit:cover;object-position:center 38%}
+.black-band{background:var(--bg-black);color:#FFFFFF;padding:36px 0 32px;border-bottom:3px solid var(--brand-accent)}
+.band-inner{display:flex;gap:28px;align-items:stretch}
+.band-vertical{writing-mode:vertical-rl;font-family:var(--font-heading);font-size:44px;font-weight:600;letter-spacing:.28em;line-height:1.2;border-left:1px solid var(--brand-gold);padding-left:18px;flex-shrink:0}
+.band-main{min-width:0}
+.band-sub{font-family:var(--font-heading);font-size:clamp(19px,3.4vw,26px);font-weight:600;line-height:1.6;margin-bottom:12px}
+.band-facts{font-size:14.5px;line-height:2;color:#E8E4DA}
+.band-facts strong{color:#FFFFFF;font-weight:600}
+section{padding:40px 0;border-top:1px solid var(--border-line)}
+.section-title{font-family:var(--font-heading);font-size:23px;font-weight:600;margin-bottom:20px;padding-left:12px;border-left:4px solid var(--brand-accent);line-height:1.45}
+.lead{font-size:15.5px;margin-bottom:20px}
+.photo-row{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin:20px 0}
+.photo-row img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.photo-wide{width:100%;aspect-ratio:16/8;object-fit:cover;margin:20px 0}
+.photo-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.photo-pair img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.fact-lines{font-size:15.5px}
+.fact-lines p{margin-bottom:8px}
+.featured-item{background:var(--bg-sub);padding:22px 24px;margin-bottom:8px;border-left:4px solid var(--brand-main)}
+.featured-header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.featured-name{font-family:var(--font-heading);font-size:20px;font-weight:600}
+.featured-price{font-size:22px;font-weight:600;color:var(--brand-accent)}
+.menu-group{font-family:var(--font-heading);font-size:18px;font-weight:600;margin:28px 0 4px;padding-bottom:8px;border-bottom:2px solid var(--brand-main)}
+.menu-list{list-style:none}
+.menu-row{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--border-line);gap:16px}
+.menu-row-name{font-weight:600;font-size:15.5px}
+.menu-row-price{font-weight:600;color:var(--brand-accent);white-space:nowrap;font-size:16px}
+.menu-note{font-size:13.5px;color:var(--text-muted);margin-top:14px}
+.info-table{width:100%;border-collapse:collapse}
+.info-table th,.info-table td{padding:14px 0;border-bottom:1px solid var(--border-line);text-align:left;vertical-align:top;font-size:15px}
+.info-table th{width:28%;max-width:150px;font-weight:600;color:var(--text-muted);padding-right:12px}
+.shop-list{list-style:none;margin-top:8px}
+.shop-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-bottom:1px solid var(--border-line)}
+.shop-name{font-weight:600;font-size:15px}
+.shop-hours{font-size:14px;color:var(--text-muted);text-align:right}
+.btn-line{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--line-green);color:#FFFFFF;padding:14px 20px;border-radius:4px;font-weight:600;text-align:center}
+.btn-line small{font-size:12px;font-weight:400}
+.btn-tel{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg-base);color:var(--text-main);border:1px solid var(--text-main);padding:14px 20px;border-radius:4px;font-weight:600;text-align:center}
+.btn-tel small{font-size:12px;font-weight:400;color:var(--text-muted)}
+.btn-web{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg-black);color:#FFFFFF;padding:14px 20px;border-radius:4px;font-weight:600;text-align:center}
+.btn-web small{font-size:12px;font-weight:400;color:#E8E4DA}
+.contact-stack{display:grid;grid-template-columns:1fr;gap:12px}
+.mobile-fixed-bar{position:fixed;bottom:0;left:0;width:100%;background:var(--bg-base);border-top:1px solid var(--border-line);display:grid;grid-template-columns:1fr 1fr;z-index:200}
+@media(min-width:768px){.mobile-fixed-bar{display:none}}
+.mobile-fixed-bar a{padding:14px 8px;text-align:center;font-size:14px;font-weight:600}
+.mobile-fixed-bar .m-tel{background:var(--bg-base);color:var(--text-main)}
+.mobile-fixed-bar .m-line{background:var(--line-green);color:#FFFFFF}
+footer{padding:36px 0 96px;background:var(--bg-sub);font-size:13px;color:var(--text-muted)}
+@media(max-width:640px){
+  .hero-photo{object-position:72% 38%}
+  .band-inner{gap:18px}
+  .band-vertical{font-size:34px;padding-left:12px}
+  .photo-row{grid-template-columns:1fr}
+  .photo-pair{grid-template-columns:1fr 1fr;gap:10px}
+  .info-table th{width:34%}
+  .shop-row{flex-direction:column;gap:2px}
+  .shop-hours{text-align:left}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="container header-inner">
+    <div class="shop-logo">榑木野<small>石臼挽き純手打ちそば</small></div>
+    <a href="#contact" class="header-cta">LINEで予約・相談</a>
+  </div>
+</header>
+
+<img src="images/hero-noren.jpg" alt="榑木野 本店の暖簾と木札看板" class="hero-photo">
+
+<div class="black-band">
+  <div class="container band-inner">
+    <div class="band-vertical">榑木野</div>
+    <div class="band-main">
+      <p class="band-sub"><span class="nb">石臼挽き純手打ちそば</span> <span class="nb">榑木野</span></p>
+      <p class="band-facts">
+        <span class="nb">本店営業時間</span> <strong><span class="nb">11:30〜15:00</span></strong> <span class="nb">17:00〜20:00</span><br>
+        <span class="nb">定休日</span> <strong><span class="nb">毎週火曜日</span></strong>　<span class="nb">松本ICより車で1分</span><br>
+        <span class="nb">八割ざるそば</span> <strong><span class="nb">980円（税込）</span></strong>
+      </p>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+  <section id="about" style="border-top:none">
+    <h2 class="section-title">榑木野とは</h2>
+    <p class="lead"><span class="nb">設立1991年の</span><span class="nb">本格手打ちそば専門店です。</span><span class="nb">長野県産のそばを</span><span class="nb">独自の配合でブレンドし、</span><span class="nb">石臼挽きで挽きたての</span><span class="nb">そば粉を使用した</span><span class="nb">本格手打ちそばを</span><span class="nb">ご提供しています。</span></p>
+    <div class="photo-row">
+      <img src="images/teuchi-hands.jpg" alt="手打ちそばを束ねる職人の手">
+      <img src="images/soba-kiri.jpg" alt="そばを切る工程">
+    </div>
+    <div class="fact-lines">
+      <p><span class="nb">練り・伸し・切りの</span><span class="nb">すべての工程を</span><span class="nb">手作業で行っています。</span></p>
+      <p><span class="nb">原料のそばは</span><span class="nb">信州と北海道の農家で</span><span class="nb">契約栽培した</span><span class="nb">そばの実のみを</span><span class="nb">使用しています。</span></p>
+      <p><span class="nb">当店の天ぷらは</span><span class="nb">自社農園で栽培した</span><span class="nb">朝採りの野菜です。</span><span class="nb">※季節によって異なります。</span></p>
+    </div>
+    <img src="images/soba-field.jpg" alt="そば畑" class="photo-wide">
+  </section>
+
+  <section id="tsuyu">
+    <h2 class="section-title">地産地消の厳選素材</h2>
+    <div class="photo-pair">
+      <img src="images/dashi.jpg" alt="だしをとる鍋">
+      <img src="images/soba-tray.jpg" alt="せいろに盛ったそば">
+    </div>
+    <div class="fact-lines">
+      <p><span class="nb">高品質な削り節を</span><span class="nb">ブレンドし、</span><span class="nb">じっくりだしをとり</span><span class="nb">長時間ねかし熟成させた</span><span class="nb">特製そばがえしと</span><span class="nb">調合しています。</span></p>
+      <p><span class="nb">そばつゆは</span><span class="nb">だしの香りと</span><span class="nb">醤油の旨味を</span><span class="nb">引き立てた</span><span class="nb">秘伝のつゆです。</span></p>
+    </div>
+  </section>
+
+  <section id="menu">
+    <h2 class="section-title">本店メニュー</h2>
+    <div class="featured-item">
+      <div class="featured-header">
+        <span class="featured-name"><span class="nb">八割ざるそば</span></span>
+        <span class="featured-price">980円（税込）</span>
+      </div>
+    </div>
+    <img src="images/nisyoku-soba.jpg" alt="八割と更科の二色そば" class="photo-wide">
+    <h3 class="menu-group">本格手打そば</h3>
+    <ul class="menu-list">
+      <li class="menu-row"><span class="menu-row-name"><span class="nb">八割ざるそば</span></span><span class="menu-row-price">980円（税込）</span></li>
+      <li class="menu-row"><span class="menu-row-name"><span class="nb">大海老天ざるそば</span></span><span class="menu-row-price">2,530円（税込）</span></li>
+      <li class="menu-row"><span class="menu-row-name"><span class="nb">かけそば</span></span><span class="menu-row-price">1,030円（税込）</span></li>
+      <li class="menu-row"><span class="menu-row-name"><span class="nb">合鴨南蛮そば</span></span><span class="menu-row-price">1,800円（税込）</span></li>
+      <li class="menu-row"><span class="menu-row-name"><span class="nb">八割くるみそば</span></span><span class="menu-row-price">1570円（税込）</span></li>
+      <li class="menu-row"><span class="menu-row-name"><span class="nb">合鴨とねぎのセイロそば</span></span><span class="menu-row-price">1,730円（税込）</span></li>
+    </ul>
+    <h3 class="menu-group">本店限定</h3>
+    <ul class="menu-list">
+      <li class="menu-row"><span class="menu-row-name"><span class="nb">大名天ざるそば</span></span><span class="menu-row-price">3,000円（税込）</span></li>
+      <li class="menu-row"><span class="menu-row-name"><span class="nb">十割ざるそば</span></span><span class="menu-row-price">1,650円（税込）</span></li>
+      <li class="menu-row"><span class="menu-row-name"><span class="nb">更科ざるそば</span></span><span class="menu-row-price">1,200円（税込）</span></li>
+    </ul>
+    <h3 class="menu-group">単品</h3>
+    <ul class="menu-list">
+      <li class="menu-row"><span class="menu-row-name"><span class="nb">大海老天盛り合わせ</span></span><span class="menu-row-price">860円（税込）</span></li>
+      <li class="menu-row"><span class="menu-row-name"><span class="nb">馬刺し</span></span><span class="menu-row-price">1,340円（税込）</span></li>
+      <li class="menu-row"><span class="menu-row-name"><span class="nb">そば刺し</span><span class="nb">（八割と更科の合盛り）</span></span><span class="menu-row-price">680円（税込）</span></li>
+      <li class="menu-row"><span class="menu-row-name"><span class="nb">揚げそば餃子</span></span><span class="menu-row-price">430円（税込）</span></li>
+      <li class="menu-row"><span class="menu-row-name"><span class="nb">そば五平餅</span></span><span class="menu-row-price">430円（税込）</span></li>
+    </ul>
+    <p class="menu-note"><span class="nb">価格は本店メニューの</span><span class="nb">表示価格です。</span></p>
+  </section>
+
+  <section id="products">
+    <h2 class="section-title">商品のご紹介</h2>
+    <div class="fact-lines">
+      <p><span class="nb">冷蔵純手打生そばは</span><span class="nb">ツヤ・コシ・風味を</span><span class="nb">追求した</span><span class="nb">本格手打そばです。</span></p>
+      <p><span class="nb">冷凍手打生そばは</span><span class="nb">手打の生そばを</span><span class="nb">長期間保存できる</span><span class="nb">商品です。</span><span class="nb">急速冷凍庫を完備し、</span><span class="nb">そばの鮮度を保つ</span><span class="nb">独自の製法で</span><span class="nb">製造しています。</span></p>
+      <p><span class="nb">そばの実入そば五平餅・</span><span class="nb">そばの実もち麦ミックスを</span><span class="nb">はじめ、</span><span class="nb">数多くの商品を</span><span class="nb">取り扱っています。</span></p>
+      <p><span class="nb">製造特許を取得しています</span><span class="nb">（特願2023-175735）。</span></p>
+    </div>
+  </section>
+
+  <section id="enkai">
+    <h2 class="section-title">宴会予約承ります</h2>
+    <img src="images/enkai.jpg" alt="宴会料理" class="photo-wide">
+    <div class="fact-lines">
+      <p><span class="nb">コースメニューは</span><span class="nb">4,000円（税別）〜</span><span class="nb">（4,400円（税込）〜）で</span><span class="nb">承っています。</span></p>
+      <p><span class="nb">飲み放題も</span><span class="nb">ご用意しています。</span></p>
+      <p><span class="nb">宴会のご希望・ご予算は</span><span class="nb">本店へお気軽に</span><span class="nb">お問い合わせください。</span></p>
+    </div>
+  </section>
+
+  <section id="info">
+    <h2 class="section-title">店舗情報・アクセス</h2>
+    <img src="images/honten.jpg" alt="榑木野 本店の外観" class="photo-wide">
+    <table class="info-table">
+      <tr><th>店名</th><td><span class="nb">榑木野 本店</span></td></tr>
+      <tr><th>住所</th><td><span class="nb">〒390-0852</span> <span class="nb">長野県松本市島立859</span></td></tr>
+      <tr><th>アクセス</th><td><span class="nb">松本ICより車で1分</span></td></tr>
+      <tr><th>営業時間</th><td><span class="nb">11:30〜15:00</span><span class="nb">（ラストオーダー14:30）</span><br><span class="nb">17:00〜20:00</span><span class="nb">（ラストオーダー19:30）</span></td></tr>
+      <tr><th>定休日</th><td><span class="nb">毎週火曜日</span></td></tr>
+      <tr><th>席数</th><td>48席</td></tr>
+      <tr><th>駐車場</th><td>9台</td></tr>
+      <tr><th>電話</th><td><span class="nb">0263-47-4741</span></td></tr>
+    </table>
+    <h3 class="menu-group">その他の店舗</h3>
+    <div class="photo-pair">
+      <img src="images/matsumoto-eki.jpg" alt="松本駅店の外観">
+      <img src="images/chino-eki.jpg" alt="茅野駅前店の外観">
+    </div>
+    <ul class="shop-list">
+      <li class="shop-row"><span class="shop-name"><span class="nb">松本駅店</span></span><span class="shop-hours"><span class="nb">営業時間 7:20〜19:10</span></span></li>
+      <li class="shop-row"><span class="shop-name"><span class="nb">茅野駅前店</span></span><span class="shop-hours"><span class="nb">営業時間 6:45〜19:05</span></span></li>
+      <li class="shop-row"><span class="shop-name"><span class="nb">信濃大町駅店</span></span><span class="shop-hours"><span class="nb">営業時間 7:30〜19:10</span></span></li>
+      <li class="shop-row"><span class="shop-name"><span class="nb">長野駅東口店</span></span><span class="shop-hours"><span class="nb">営業時間 8:00〜19:30</span></span></li>
+      <li class="shop-row"><span class="shop-name"><span class="nb">塩尻駅店</span></span><span class="shop-hours"><span class="nb">営業時間 6:50〜19:00</span></span></li>
+      <li class="shop-row"><span class="shop-name"><span class="nb">石川PA上り線</span></span><span class="shop-hours"><span class="nb">営業時間 7:00〜21:00</span></li>
+      <li class="shop-row"><span class="shop-name"><span class="nb">石川PA下り線</span></span><span class="shop-hours"><span class="nb">営業時間 8:00〜19:00</span></li>
+      <li class="shop-row"><span class="shop-name"><span class="nb">中井PA上り線</span></span><span class="shop-hours"><span class="nb">営業時間 9:00〜20:00</span></li>
+      <li class="shop-row"><span class="shop-name"><span class="nb">港北PA下り線</span></span><span class="shop-hours"><span class="nb">営業時間 9:00〜19:00</span></li>
+    </ul>
+    <img src="images/shop-sign.jpg" alt="店舗の看板" style="width:100%;height:auto;margin:20px 0">
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title">お問い合わせ・ご予約</h2>
+    <p style="margin-bottom:16px"><span class="nb">本店に関するご質問・</span><span class="nb">ご予約は</span><span class="nb">電話でお問い合わせください。</span><span class="nb">団体予約の申込方法は</span><span class="nb">公式ホームページで</span><span class="nb">ご確認ください。</span></p>
+    <div class="contact-stack">
+      <a href="#contact" class="btn-line"><span><span class="nb">LINEで予約・</span><span class="nb">空き状況を確認する</span></span><small>導入イメージ</small></a>
+      <a href="tel:0263474741" class="btn-tel"><span><span class="nb">本店へ電話する</span><span class="nb">（0263-47-4741）</span></span><small><span class="nb">受付時間</span> <span class="nb">11:30〜15:00</span> <span class="nb">17:00〜20:00</span></small></a>
+      <a href="https://www.kurekino.co.jp/reservation/" class="btn-web"><span><span class="nb">団体予約の</span><span class="nb">申込方法を確認する</span></span><small>公式ホームページ</small></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p><span class="nb">榑木野 本店</span>｜<span class="nb">〒390-0852</span> <span class="nb">長野県松本市島立859</span></p>
+    <p style="margin-top:8px">※本ページはホームページ改善のご提案用に作成した試作デモです。本番公開時に店舗様ご提供の写真・正式なLINE公式アカウントへ差し替えます</p>
+    <p style="margin-top:8px">※本ページは7日後に自動で削除されます。</p>
+  </div>
+</footer>
+
+<div class="mobile-fixed-bar">
+  <a href="tel:0263474741" class="m-tel">電話する</a>
+  <a href="#contact" class="m-line">LINEで予約・相談</a>
+</div>
+</body>
+</html>
