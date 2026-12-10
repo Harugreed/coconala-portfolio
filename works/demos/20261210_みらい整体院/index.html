@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>みらい整体院｜茨木市美穂ケ丘の整体院</title>
+  <style>
+    :root {
+      --bg-base: #FFF8F0;
+      --bg-sub: #FFF1E2;
+      --bg-white: #FFFFFF;
+      --text-main: #2B2118;
+      --text-muted: #5C4A3A;
+      --brand-main: #A63D12;
+      --brand-accent: #1F6F5C;
+      --line-green: #06C755;
+      --border-line: #EAD9C6;
+      --font-heading: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      --font-body: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.85;
+      letter-spacing: 0.04em;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    .nb { white-space: nowrap; }
+    header {
+      border-bottom: 1px solid var(--border-line);
+      padding: 12px 0;
+      background: var(--bg-white);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .shop-logo { display: flex; align-items: center; gap: 12px; }
+    .shop-logo img { width: 52px; height: 52px; }
+    .shop-logo .name { font-size: 20px; font-weight: 600; letter-spacing: 0.06em; white-space: nowrap; }
+    .shop-logo .sub { display: block; font-size: 12px; font-weight: 400; color: var(--text-muted); letter-spacing: 0.08em; white-space: nowrap; }
+    @media (max-width: 480px) { .shop-logo .name { font-size: 17px; } .shop-logo img { width: 42px; height: 42px; } .header-cta { padding: 8px 10px; font-size: 13px; } }
+    .header-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background-color: var(--brand-main); color: #FFFFFF;
+      padding: 10px 16px; font-size: 14px; font-weight: 600; border-radius: 4px;
+      white-space: nowrap;
+    }
+    .hero { padding: 32px 0 48px; }
+    .hero-photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 24px; background-color: var(--bg-sub); }
+    .hero-title { font-size: clamp(26px, 4vw, 36px); font-weight: 600; line-height: 1.5; margin-bottom: 16px; }
+    .hero-facts { font-size: 15px; color: var(--text-muted); margin-bottom: 24px; }
+    .hero-facts .nb { color: var(--text-main); font-weight: 600; }
+    @media (max-width: 640px) { .hero-facts .nb { display: block; } .hero-facts .sep { display: none; } }
+    .notice-box {
+      background-color: var(--bg-white); border: 1px solid var(--border-line);
+      border-left: 4px solid var(--brand-accent); padding: 16px 24px; margin-bottom: 24px;
+      font-size: 15px;
+    }
+    .notice-box strong { color: var(--brand-accent); }
+    section { padding: 48px 0; border-top: 1px solid var(--border-line); }
+    .section-title {
+      font-size: 22px; font-weight: 600; margin-bottom: 24px;
+      padding-left: 12px; border-left: 3px solid var(--brand-main); line-height: 1.4;
+    }
+    .flow-list { list-style: none; }
+    .flow-row { display: flex; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--border-line); }
+    .flow-num {
+      flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%;
+      background-color: var(--brand-main); color: #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 600;
+    }
+    .flow-name { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+    .flow-desc { font-size: 15px; line-height: 1.8; }
+    .time-band {
+      background-color: var(--brand-main); color: #FFFFFF;
+      padding: 32px 24px; margin-bottom: 24px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; text-align: center;
+    }
+    .time-band .tb-label { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .time-band .tb-num { font-size: clamp(30px, 6vw, 48px); font-weight: 600; line-height: 1.2; }
+    .time-band .tb-unit { font-size: 14px; font-weight: 400; }
+    @media (max-width: 640px) { .time-band { grid-template-columns: repeat(2, 1fr); } }
+    .featured-item { background-color: var(--bg-white); border: 1px solid var(--border-line); border-left: 4px solid var(--brand-main); padding: 24px; margin-bottom: 24px; }
+    .featured-header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
+    .featured-name { font-size: 19px; font-weight: 600; }
+    .featured-price { font-size: 20px; font-weight: 600; color: var(--brand-main); white-space: nowrap; }
+    .item-desc { font-size: 15px; line-height: 1.8; }
+    .item-desc .line { display: block; }
+    .item-desc .note { display: block; color: var(--text-muted); font-size: 14px; }
+    .menu-list { list-style: none; }
+    .menu-row { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--border-line); gap: 16px; }
+    .menu-row-name { font-weight: 600; }
+    .menu-row-sub { display: block; font-size: 14px; font-weight: 400; color: var(--text-muted); margin-top: 4px; }
+    .menu-row-price { font-weight: 600; white-space: nowrap; text-align: right; }
+    .sub-photo-block { margin: 32px 0 0; }
+    .sub-photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+    @media (max-width: 640px) { .photo-pair { grid-template-columns: 1fr; } }
+    .photo-pair img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .symptom-text { font-size: 16px; line-height: 1.9; }
+    .info-table { width: 100%; border-collapse: collapse; }
+    .info-table th, .info-table td { padding: 16px 0; border-bottom: 1px solid var(--border-line); text-align: left; vertical-align: top; font-size: 15px; }
+    .info-table th { width: 30%; max-width: 160px; font-weight: 600; color: var(--text-muted); }
+    .btn-line {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background-color: var(--line-green); color: #FFFFFF;
+      padding: 14px 20px; border-radius: 4px; font-weight: 600; text-align: center;
+    }
+    .btn-line small { font-size: 12px; font-weight: 400; opacity: 0.95; }
+    .btn-tel {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background-color: var(--bg-white); color: var(--text-main);
+      border: 1px solid var(--text-main); padding: 14px 20px; border-radius: 4px; font-weight: 600; text-align: center;
+    }
+    .btn-tel small { font-size: 12px; font-weight: 400; color: var(--text-muted); }
+    .btn-form {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background-color: var(--brand-accent); color: #FFFFFF;
+      padding: 14px 20px; border-radius: 4px; font-weight: 600; text-align: center;
+    }
+    .btn-form small { font-size: 12px; font-weight: 400; opacity: 0.95; }
+    .mobile-fixed-bar {
+      position: fixed; bottom: 0; left: 0; width: 100%;
+      background: var(--bg-white); border-top: 1px solid var(--border-line);
+      display: grid; grid-template-columns: 1fr 1fr; z-index: 200;
+    }
+    @media (min-width: 768px) { .mobile-fixed-bar { display: none; } }
+    .mobile-fixed-bar a { padding: 14px 8px; text-align: center; font-size: 14px; font-weight: 600; }
+    .mobile-fixed-bar .m-tel { background: var(--bg-white); color: var(--text-main); }
+    .mobile-fixed-bar .m-line { background: var(--line-green); color: #FFFFFF; }
+    footer { padding: 40px 0 88px; background: var(--bg-sub); font-size: 13px; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div class="shop-logo">
+        <img src="images/logo.png" alt="みらい整体院">
+        <span>
+          <span class="name">みらい整体院</span>
+          <span class="sub">茨木市美穂ケ丘</span>
+        </span>
+      </div>
+      <a href="#contact" class="header-cta">ご予約・お問い合わせ</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <img src="images/hero-seitai.jpg" alt="みらい整体院の施術" class="hero-photo">
+      <h1 class="hero-title">みらい整体院</h1>
+      <p class="hero-facts">
+        <span class="nb">大阪モノレール線「阪大病院前駅」から徒歩5分</span><span class="sep">／</span><span class="nb">土日祝も営業しています</span><span class="sep">／</span><span class="nb">キッズルームを完備しています</span>
+      </p>
+      <div class="notice-box">
+        <strong>年末年始の営業について</strong><br>
+        <span class="nb">12月29日は通常営業</span>、<span class="nb">12月30日はご予約のお客様のみ</span>、<span class="nb">12月31日〜1月4日は休業</span>、<span class="nb">1月5日は通常営業</span>です。急な体調の異変につきましては、なるべく対応いたしますので、お電話にてお知らせください。
+      </div>
+      <p class="item-desc">
+        <span class="line"><span class="nb">みらい整体院では、</span><span class="nb">換気・手洗い・うがいの</span><span class="nb">徹底・消毒を行い、</span><span class="nb">感染対策を万全に</span><span class="nb">営業しています。</span></span>
+        <span class="line"><span class="nb">お風邪の症状等、</span><span class="nb">体調のすぐれない方は</span><span class="nb">ご来院を</span><span class="nb">お控えください。</span></span>
+      </p>
+    </div>
+
+    <section id="flow">
+      <h2 class="section-title">初めての方へ（施術の流れ）</h2>
+      <ol class="flow-list">
+        <li class="flow-row">
+          <span class="flow-num">1</span>
+          <div>
+            <p class="flow-name">カウンセリング</p>
+            <p class="flow-desc"><span class="nb">初めてご来店いただく方は、</span><span class="nb">症状をしっかり把握するために</span><span class="nb">20分ほど</span><span class="nb">カウンセリングに</span><span class="nb">お時間をいただきます。</span><span class="nb">余裕を持って</span><span class="nb">ご来店ください。</span><span class="nb">ご相談・カウンセリングまでは</span><span class="nb">無料です。</span></p>
+          </div>
+        </li>
+        <li class="flow-row">
+          <span class="flow-num">2</span>
+          <div>
+            <p class="flow-name">施術</p>
+            <p class="flow-desc"><span class="nb">オステオパシー・整体・</span><span class="nb">リンパドレナージュ・</span><span class="nb">筋・筋膜リリース等の</span><span class="nb">長所を集めた</span><span class="nb">オリジナル整体を</span><span class="nb">用いています。</span><span class="nb">機械は一切使用せず、</span><span class="nb">時間をかけて</span><span class="nb">優しく、ゆっくり、</span><span class="nb">ていねいに</span><span class="nb">筋肉の中心を捉えて</span><span class="nb">ほぐしています。</span></p>
+          </div>
+        </li>
+        <li class="flow-row">
+          <span class="flow-num">3</span>
+          <div>
+            <p class="flow-name">予防のご相談</p>
+            <p class="flow-desc"><span class="nb">痛みの緩和だけでなく、</span><span class="nb">予防法を含め、</span><span class="nb">同じ症状が起こりにくい</span><span class="nb">身体作りを</span><span class="nb">お客様と一緒に</span><span class="nb">目指しています。</span><span class="nb">コースやお時間に</span><span class="nb">つきましては、</span><span class="nb">来店時に</span><span class="nb">ご相談いただいても</span><span class="nb">結構です。</span></p>
+          </div>
+        </li>
+      </ol>
+      <div class="sub-photo-block">
+        <img src="images/incho.jpg" alt="みらい整体院の院長" class="sub-photo">
+      </div>
+    </section>
+
+    <section id="menu">
+      <h2 class="section-title">施術・料金</h2>
+
+      <div class="time-band">
+        <div>
+          <p class="tb-label">肩・首</p>
+          <p class="tb-num">40<span class="tb-unit">分〜</span></p>
+        </div>
+        <div>
+          <p class="tb-label">腰・下半身</p>
+          <p class="tb-num">30<span class="tb-unit">分〜</span></p>
+        </div>
+        <div>
+          <p class="tb-label">全身</p>
+          <p class="tb-num">60<span class="tb-unit">分〜</span></p>
+        </div>
+        <div>
+          <p class="tb-label">しっかり全身</p>
+          <p class="tb-num">90<span class="tb-unit">分〜</span></p>
+        </div>
+      </div>
+      <p class="item-desc" style="margin-bottom: 24px;">
+        <span class="line">施術時間の目安です。症状によっては施術時間が延びます。</span>
+        <span class="line">当院では、施術時間・コースにより料金が異なります。</span>
+      </p>
+
+      <div class="featured-item">
+        <div class="featured-header">
+          <span class="featured-name">オリジナル整体</span>
+          <span class="featured-price">30分〜 3,000円</span>
+        </div>
+        <p class="item-desc">
+          <span class="line">30分以降は10分ごとに1,000円です。</span>
+          <span class="line">身体全体の筋肉を整え、リンパの流れを良くし、血行を良くすることを目指しています。</span>
+          <span class="note">※肩甲骨はがしは、肩甲骨周りの筋肉や肩の筋肉をしっかり緩める施術です。</span>
+        </p>
+      </div>
+
+      <ul class="menu-list">
+        <li class="menu-row">
+          <div>
+            <span class="menu-row-name">ジュニアスポーツ整体</span>
+            <span class="menu-row-sub"><span class="nb">筋肉の緩和</span>・<span class="nb">関節の可動域の改善</span>・<span class="nb">体幹トレーニングの指導</span>・<span class="nb">フォームのチェック</span>・<span class="nb">技術指導を行います</span></span>
+          </div>
+          <span class="menu-row-price">1回60分程度 5,000円</span>
+        </li>
+        <li class="menu-row">
+          <div>
+            <span class="menu-row-name">すい玉療法（カッピング）</span>
+            <span class="menu-row-sub"><span class="nb">皮膚にカップを吸着させ</span><span class="nb">刺激を与えることで、</span><span class="nb">血液の循環をはかり</span><span class="nb">血行をよくします</span></span>
+          </div>
+          <span class="menu-row-price">20分 3,000円<br>30分 4,000円</span>
+        </li>
+        <li class="menu-row">
+          <div>
+            <span class="menu-row-name">オイルスライドカッピング</span>
+            <span class="menu-row-sub"><span class="nb">オイルを塗り</span><span class="nb">カッピングを滑らすことで、</span><span class="nb">コリを直接ほぐす効果も</span><span class="nb">プラスされる施術です</span></span>
+          </div>
+          <span class="menu-row-price">20分 4,000円<br>30分 5,000円</span>
+        </li>
+        <li class="menu-row">
+          <div>
+            <span class="menu-row-name">酸素カプセル</span>
+            <span class="menu-row-sub"><span class="nb">導入キャンペーン価格にて</span><span class="nb">据え置きしています。</span><span class="nb">部活を頑張る学生は</span><span class="nb">さらに半額です</span><span class="nb">（1時間〜のみ）</span></span>
+          </div>
+          <span class="menu-row-price">30分 1,000円<br>60分 2,000円</span>
+        </li>
+      </ul>
+      <p class="item-desc" style="margin-top: 16px;">
+        <span class="note">※酸素カプセルの通常価格は30分2,000円・60分4,000円です。</span>
+      </p>
+
+      <div class="photo-pair">
+        <img src="images/oxygen.jpg" alt="みらい整体院の酸素カプセル">
+        <img src="images/junior.jpg" alt="みらい整体院のジュニアスポーツ整体">
+      </div>
+      <div class="sub-photo-block">
+        <img src="images/suidama.jpg" alt="みらい整体院のすい玉療法" class="sub-photo">
+      </div>
+    </section>
+
+    <section id="symptoms">
+      <h2 class="section-title">このような症状でお困りの方へ</h2>
+      <p class="symptom-text"><span class="nb">肩こり</span>・<span class="nb">腰痛</span>・<span class="nb">首の痛み</span>・<span class="nb">ひざの痛み</span>・<span class="nb">よく足がつる</span>・<span class="nb">ひじの痛み</span>・<span class="nb">手首の痛み</span>・<span class="nb">頭痛</span>・<span class="nb">倦怠感</span>・<span class="nb">眼精疲労</span>・<span class="nb">肩甲骨周りの痛み</span>・<span class="nb">夜中に何度も目が覚める</span>・<span class="nb">お尻から太ももにかけてのだるさや痛み</span>・<span class="nb">肩が上がりにくい</span>・<span class="nb">よくつまずく</span>・<span class="nb">猫背</span>・<span class="nb">巻き肩</span>・<span class="nb">顎がだるい</span><span class="nb">などの症状で</span><span class="nb">お困りの方は、</span><span class="nb">一度ご相談ください。</span><span class="nb">カウンセリングまでは</span><span class="nb">無料です。</span><span class="nb">症状により</span><span class="nb">適切な判断をし、</span><span class="nb">すぐに医療機関等を</span><span class="nb">お勧めする場合も</span><span class="nb">ございます。</span></p>
+      <p class="item-desc" style="margin-top: 24px;">
+        <span class="line">小学生から中高・大学生の部活動によるケガの改善や、身体の硬い方の改善・身体の使い方・メンタル面からのサポートなどの指導を行っています。</span>
+        <span class="line">7歳から100歳の方まで、老若男女のお客様がお越しになる整体院です。</span>
+      </p>
+    </section>
+
+    <section id="kids">
+      <h2 class="section-title">キッズルーム・出張について</h2>
+      <p class="item-desc">
+        <span class="line"><span class="nb">お子様と一緒に</span><span class="nb">来ていただけるよう、</span><span class="nb">大形遊具（ボールプール）・</span><span class="nb">YouTube・絵本を完備した</span><span class="nb">広いキッズルームを</span><span class="nb">ご用意しています。</span></span>
+        <span class="line"><span class="nb">Wi-Fi環境も</span><span class="nb">完備していますので、</span><span class="nb">安心して施術を</span><span class="nb">受けていただけます。</span></span>
+        <span class="line"><span class="nb">出張もお伺いいたします。</span><span class="nb">営業中でも</span><span class="nb">シャッターが下りている</span><span class="nb">場合には</span><span class="nb">出張していますので、</span><span class="nb">お電話にて</span><span class="nb">お問い合わせください。</span><span class="nb">終わり次第</span><span class="nb">お電話いたします。</span></span>
+      </p>
+      <div class="sub-photo-block">
+        <img src="images/exterior.jpg" alt="みらい整体院の店舗外観" class="sub-photo">
+      </div>
+    </section>
+
+    <section id="info">
+      <h2 class="section-title">店舗情報・アクセス</h2>
+      <table class="info-table">
+        <tr>
+          <th>店名</th>
+          <td>みらい整体院</td>
+        </tr>
+        <tr>
+          <th>住所</th>
+          <td>〒567-0047 大阪府茨木市美穂ケ丘19 朝日プラザ千里北 C-312</td>
+        </tr>
+        <tr>
+          <th>アクセス</th>
+          <td>大阪モノレール線「阪大病院前駅」から徒歩5分。阪急・近鉄バス「茨木美穂ヶ丘」バス停から目の前です。</td>
+        </tr>
+        <tr>
+          <th>駐車場</th>
+          <td>マンション内来客用コインパーキング（17台分、60分100円）をご利用ください。マンション敷地内に3箇所ございますので、ご案内いたします。</td>
+        </tr>
+        <tr>
+          <th>営業時間</th>
+          <td>火曜日・水曜日 11:00〜19:30<br>金曜日 11:00〜22:00<br>土日祝 13:00〜22:00</td>
+        </tr>
+        <tr>
+          <th>定休日</th>
+          <td>月曜日（祝日を除く）・木曜日</td>
+        </tr>
+        <tr>
+          <th>電話</th>
+          <td>072-621-6087</td>
+        </tr>
+        <tr>
+          <th>メール</th>
+          <td>bejibeji52@gmail.com</td>
+        </tr>
+      </table>
+      <div class="sub-photo-block">
+        <img src="images/parking.jpg" alt="みらい整体院の来客用コインパーキング" class="sub-photo">
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">お問い合わせ・ご予約</h2>
+      <p style="margin-bottom: 16px;"><span class="nb">ご予約の際は、</span><span class="nb">お電話・メール・</span><span class="nb">お問い合わせページにて</span><span class="nb">24時間受付しています。</span><span class="nb">わからないことなど、</span><span class="nb">お気軽に</span><span class="nb">お問い合わせください。</span></p>
+      <div style="display: grid; grid-template-columns: 1fr; gap: 12px;">
+        <a href="#contact" class="btn-line">
+          <span>LINEで予約・空き状況を確認する</span>
+          <small>導入イメージです</small>
+        </a>
+        <a href="tel:0726216087" class="btn-tel">
+          <span>電話で問い合わせる（072-621-6087）</span>
+          <small>受付時間 営業時間内</small>
+        </a>
+        <a href="https://sgfm.jp/f/288fbbb90ac43592985472166ff1d158" class="btn-form">
+          <span>お問い合わせフォームから送る</span>
+          <small>24時間受付しています</small>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>みらい整体院｜〒567-0047 大阪府茨木市美穂ケ丘19 朝日プラザ千里北 C-312</p>
+      <p style="margin-top: 8px;">※本ページはホームページ改善のご提案用に作成した試作デモです。本番公開時に店舗様ご提供の写真・正式なLINE公式アカウントへ差し替えます</p>
+      <p style="margin-top: 8px;">※この試作デモは7日後に自動で削除されます。</p>
+    </div>
+  </footer>
+
+  <div class="mobile-fixed-bar">
+    <a href="tel:0726216087" class="m-tel">電話する</a>
+    <a href="#contact" class="m-line">LINEで予約・相談</a>
+  </div>
+
+</body>
+</html>
