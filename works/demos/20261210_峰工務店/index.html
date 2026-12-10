@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>有限会社峰工務店｜静岡県伊豆長岡の一級建築士事務所</title>
+
+  <style>
+    :root {
+      --bg-base: #FFFFFF;
+      --bg-sub: #EDF2F8;
+      --text-main: #1C1C1C;
+      --text-muted: #595959;
+      --brand-main: #214B91;
+      --brand-deep: #1B3A6B;
+      --brand-accent: #7A6A55;
+      --line-green: #06C755;
+      --border-line: #D9E1EC;
+      --font-heading: "Hiragino Mincho ProN", "Yu Mincho", serif;
+      --font-body: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.85;
+      letter-spacing: 0.04em;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .nb { white-space: nowrap; }
+
+    header {
+      border-bottom: 1px solid var(--border-line);
+      padding: 16px 0;
+      background: var(--bg-base);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .shop-logo { font-family: var(--font-heading); font-size: 20px; font-weight: 600; letter-spacing: 0.06em; color: var(--brand-deep); }
+    .shop-logo small { display: block; font-family: var(--font-body); font-size: 11px; font-weight: 400; color: var(--text-muted); letter-spacing: 0.08em; margin-top: 2px; }
+    .header-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background-color: var(--brand-main); color: #FFFFFF;
+      padding: 10px 16px; font-size: 14px; font-weight: 600; border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .hero { background-color: var(--brand-deep); color: #FFFFFF; padding: 48px 0 40px; }
+    .hero-kicker { font-size: 13px; letter-spacing: 0.18em; color: #B9CCE8; margin-bottom: 16px; }
+    .hero-title { font-family: var(--font-heading); font-size: clamp(30px, 5vw, 46px); font-weight: 600; line-height: 1.45; letter-spacing: 0.05em; margin-bottom: 16px; }
+    .hero-lead { font-size: 15px; line-height: 1.9; color: #E4ECF7; max-width: 720px; margin-bottom: 24px; }
+    .hero-facts { font-size: 14px; color: #B9CCE8; margin-bottom: 32px; }
+    .hero-facts a { color: #FFFFFF; font-weight: 600; }
+    .hero-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .hero-strip figure { background-color: #FFFFFF; padding: 6px; }
+    .hero-strip img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .hero-strip figcaption { font-size: 12px; color: var(--text-main); padding: 8px 4px 4px; line-height: 1.6; }
+
+    .numbers { background-color: var(--bg-sub); border-bottom: 1px solid var(--border-line); padding: 40px 0; }
+    .numbers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .number-item { border-left: 3px solid var(--brand-accent); padding-left: 16px; }
+    .number-value { font-family: var(--font-heading); font-size: clamp(28px, 4vw, 40px); font-weight: 600; color: var(--brand-deep); line-height: 1.3; }
+    .number-label { font-size: 14px; font-weight: 600; margin-top: 4px; }
+    .number-note { font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-top: 4px; }
+    .numbers-source { font-size: 12px; color: var(--text-muted); margin-top: 24px; }
+
+    section { padding: 56px 0; border-top: 1px solid var(--border-line); }
+    .section-title {
+      font-family: var(--font-heading); font-size: 24px; font-weight: 600;
+      margin-bottom: 24px; padding-left: 12px; border-left: 3px solid var(--brand-main); line-height: 1.4; color: var(--brand-deep);
+    }
+    .section-lead { font-size: 15px; line-height: 1.9; max-width: 760px; margin-bottom: 32px; }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-bottom: 40px; }
+    .feature-num { font-family: var(--font-heading); font-size: 32px; font-weight: 600; color: var(--brand-accent); line-height: 1.2; }
+    .feature-name { font-size: 18px; font-weight: 600; margin: 8px 0; color: var(--brand-deep); }
+    .feature-desc { font-size: 14px; line-height: 1.85; }
+
+    .compare-table { width: 100%; border-collapse: collapse; font-size: 14px; table-layout: fixed; }
+    .compare-table th, .compare-table td { padding: 12px 12px; border-bottom: 1px solid var(--border-line); text-align: left; vertical-align: top; line-height: 1.75; }
+    .compare-table th { background-color: var(--bg-sub); font-weight: 600; color: var(--brand-deep); white-space: nowrap; width: 96px; }
+    .compare-table td.good { width: 44%; }
+    .table-note { font-size: 12px; color: var(--text-muted); margin-top: 12px; line-height: 1.7; }
+
+    .works-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .work-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .work-name { font-size: 15px; font-weight: 600; margin-top: 10px; color: var(--brand-deep); }
+    .work-meta { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+    .works-sub { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 32px; }
+    .works-sub img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .works-sub figcaption { font-size: 12px; color: var(--text-muted); margin-top: 6px; line-height: 1.6; }
+
+    .price-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 8px; table-layout: fixed; }
+    .price-table th, .price-table td { padding: 12px; border-bottom: 1px solid var(--border-line); text-align: left; vertical-align: top; line-height: 1.75; }
+    .price-table th { background-color: var(--bg-sub); font-weight: 600; color: var(--brand-deep); }
+    .price-table td.price { font-weight: 600; color: var(--brand-deep); }
+    .price-sub-title { font-size: 17px; font-weight: 600; color: var(--brand-deep); margin: 32px 0 16px; }
+    .price-sub-title:first-of-type { margin-top: 0; }
+
+    .people-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 32px; }
+    .person { display: flex; gap: 16px; }
+    .person img { width: 120px; height: 120px; object-fit: cover; flex-shrink: 0; }
+    .person-role { font-size: 12px; color: var(--brand-accent); font-weight: 600; letter-spacing: 0.08em; }
+    .person-name { font-size: 18px; font-weight: 600; color: var(--brand-deep); margin: 2px 0 6px; }
+    .person-desc { font-size: 14px; line-height: 1.85; }
+    .roles-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .roles-table th, .roles-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-line); text-align: left; vertical-align: top; line-height: 1.7; }
+    .roles-table th { font-weight: 600; color: var(--brand-deep); white-space: nowrap; width: 200px; }
+
+    .info-table { width: 100%; border-collapse: collapse; }
+    .info-table th, .info-table td { padding: 16px 0; border-bottom: 1px solid var(--border-line); text-align: left; vertical-align: top; font-size: 15px; line-height: 1.8; }
+    .info-table th { width: 30%; max-width: 180px; font-weight: 600; color: var(--text-muted); }
+    .info-table a { color: var(--brand-main); font-weight: 600; }
+
+    .btn-line {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background-color: var(--line-green); color: #FFFFFF;
+      padding: 14px 20px; border-radius: 4px; font-weight: 600; text-align: center;
+    }
+    .btn-line small { font-size: 12px; font-weight: 400; opacity: 0.95; }
+    .btn-tel {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background-color: var(--bg-base); color: var(--text-main);
+      border: 1px solid var(--text-main);
+      padding: 14px 20px; border-radius: 4px; font-weight: 600; text-align: center;
+    }
+    .btn-tel small { font-size: 12px; font-weight: 400; color: var(--text-muted); }
+    .contact-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 720px; }
+    .contact-note { font-size: 13px; color: var(--text-muted); margin-top: 16px; line-height: 1.8; }
+
+    .mobile-fixed-bar {
+      position: fixed; bottom: 0; left: 0; width: 100%;
+      background: var(--bg-base); border-top: 1px solid var(--border-line);
+      display: grid; grid-template-columns: 1fr 1fr; z-index: 200;
+    }
+    @media (min-width: 768px) { .mobile-fixed-bar { display: none; } }
+    .mobile-fixed-bar a { padding: 14px 8px; text-align: center; font-size: 14px; font-weight: 600; }
+    .mobile-fixed-bar .m-tel { background: var(--bg-base); color: var(--text-main); }
+    .mobile-fixed-bar .m-line { background: var(--line-green); color: #FFFFFF; }
+
+    footer { padding: 40px 0 88px; background: var(--bg-sub); font-size: 13px; color: var(--text-muted); line-height: 1.8; }
+
+    @media (max-width: 834px) {
+      .features { grid-template-columns: 1fr; gap: 24px; }
+      .works-grid { grid-template-columns: repeat(2, 1fr); }
+      .works-sub { grid-template-columns: repeat(2, 1fr); }
+      .people-grid { grid-template-columns: 1fr; }
+      .numbers-grid { grid-template-columns: 1fr; gap: 20px; }
+    }
+    @media (max-width: 560px) {
+      .hero-strip { grid-template-columns: 1fr; }
+      .works-grid { grid-template-columns: 1fr; }
+      .contact-buttons { grid-template-columns: 1fr; }
+      .shop-logo { font-size: 16px; }
+      .header-cta { padding: 8px 10px; font-size: 12px; }
+      .compare-table { font-size: 12.5px; }
+      .compare-table th { width: 52px; padding: 10px 6px; }
+      .compare-table td { padding: 10px 6px; }
+      .price-table { font-size: 12.5px; }
+      .price-table th, .price-table td { padding: 10px 6px; }
+      .roles-table { font-size: 12.5px; }
+      .roles-table th { width: 118px; padding: 10px 6px; }
+      .roles-table td { padding: 10px 6px; }
+      .person img { width: 96px; height: 96px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div class="shop-logo"><span class="nb">有限会社</span><span class="nb">峰工務店</span><small><span class="nb">静岡県伊豆長岡の</span><span class="nb">一級建築士事務所</span></small></div>
+      <a href="#contact" class="header-cta">住まいの相談をする</a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="container">
+      <p class="hero-kicker">新築・リフォーム・設計監理</p>
+      <h1 class="hero-title"><span class="nb">有限会社</span><span class="nb">峰工務店</span></h1>
+      <p class="hero-lead">静岡県伊豆長岡の一級建築士事務所です。自由設計の新築・リフォーム・増改築を、プランニング・銀行融資のお手伝い・建築確認申請・建物登記まで一括で請け負っています。</p>
+      <p class="hero-facts">〒410-2114 静岡県伊豆の国市南條1588 ／ 電話 <a href="tel:0559491080">055-949-1080</a></p>
+      <div class="hero-strip">
+        <figure>
+          <img src="images/hero-a03.jpg" alt="峰工務店の施工例 T邸の外観">
+          <figcaption><span class="nb">T邸</span> <span class="nb">大仁町下畑</span> <span class="nb">木造2階建</span></figcaption>
+        </figure>
+        <figure>
+          <img src="images/hero-a18.jpg" alt="峰工務店の施工例 志下の家の外観">
+          <figcaption><span class="nb">志下の家</span> <span class="nb">静岡県沼津市</span> <span class="nb">木造平屋建て</span></figcaption>
+        </figure>
+        <figure>
+          <img src="images/hero-a13.jpg" alt="峰工務店の施工例 O邸の外観">
+          <figcaption><span class="nb">O邸</span> <span class="nb">静岡県富士市</span> <span class="nb">重量鉄骨2階建て</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <div class="numbers">
+    <div class="container">
+      <div class="numbers-grid">
+        <div class="number-item">
+          <p class="number-value">20〜30％</p>
+          <p class="number-label">大手に比べて価格が安い</p>
+          <p class="number-note">営業経費・展示場・パンフレット等の経費を削減しています。</p>
+        </div>
+        <div class="number-item">
+          <p class="number-value">10％</p>
+          <p class="number-label">営業力の自己評価</p>
+          <p class="number-note">営業のための経費を削減することにより、価格を抑えています。</p>
+        </div>
+        <div class="number-item">
+          <p class="number-value">24件</p>
+          <p class="number-label">ホームページ掲載の施工例</p>
+          <p class="number-note">所在地・構造・延面積とあわせて公開しています。</p>
+        </div>
+      </div>
+      <p class="numbers-source">※ 数字は当社ホームページの「当社の特徴」「業者別比較」に掲載している自己評価です。</p>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <section id="features">
+      <h2 class="section-title">当社の特徴</h2>
+      <p class="section-lead">家づくりは一生に一度か二度の大きな買い物です。当社で家を建てられた場合の長所と短所を、ホームページでそのまま公開しています。</p>
+      <div class="features">
+        <div class="feature">
+          <p class="feature-num">01</p>
+          <h3 class="feature-name">価格を抑えた自由設計</h3>
+          <p class="feature-desc">営業などの経費を節減し、価格を大手に比べて20％〜30％抑えています。間取り・外観・デザインは自由設計で、土地にあった間取りと構造を選べます。</p>
+        </div>
+        <div class="feature">
+          <p class="feature-num">02</p>
+          <h3 class="feature-name">設計監理者と直接の打ち合わせ</h3>
+          <p class="feature-desc">営業マンではなく設計監理者と直接打ち合わせができます。地元密着型でアフターサービスは永久保証としています。</p>
+        </div>
+        <div class="feature">
+          <p class="feature-num">03</p>
+          <h3 class="feature-name">手続きまで一括請負</h3>
+          <p class="feature-desc">プランニング・銀行融資のお手伝い・建築確認申請・建物登記まで一括で請け負っています。木造在来工法・木造2×4・輸入住宅・鉄骨造・RC造のすべてを建築できます。</p>
+        </div>
+      </div>
+      <table class="compare-table">
+        <tr>
+          <th>利点</th>
+          <td class="good"><span class="nb">価格が他社</span><span class="nb">（特に大手）に比べて</span><span class="nb">20％〜30％安い</span><span class="nb">（営業経費・</span><span class="nb">展示場・</span><span class="nb">パンフレット等の</span><span class="nb">経費削減ほか）</span></td>
+          <td><span class="nb">デザイン・意匠が自由</span><span class="nb">（自由設計なので</span><span class="nb">土地にあった</span><span class="nb">自由な間取り、</span><span class="nb">自由な構造が可能）</span></td>
+        </tr>
+        <tr>
+          <th></th>
+          <td class="good"><span class="nb">アフターサービスが</span><span class="nb">充実</span><span class="nb">（地元密着型なので、</span><span class="nb">永久保証）</span></td>
+          <td><span class="nb">耐久性、強度等が強い</span><span class="nb">（建物が直接</span><span class="nb">当社の評価に</span><span class="nb">つながるので</span><span class="nb">耐久性と強度を</span><span class="nb">より重視）</span></td>
+        </tr>
+        <tr>
+          <th></th>
+          <td class="good"><span class="nb">信頼性が高い</span><span class="nb">（地元の業者・</span><span class="nb">営業マンではなく</span><span class="nb">設計監理者との</span><span class="nb">直接の打ち合わせが</span><span class="nb">できる）</span></td>
+          <td><span class="nb">増改築、変更による</span><span class="nb">臨機応変度が高い</span><span class="nb">（変更等の</span><span class="nb">スピードある対応）</span></td>
+        </tr>
+        <tr>
+          <th>欠点</th>
+          <td class="good"><span class="nb">営業力がない</span><span class="nb">（営業経費削減のため）</span></td>
+          <td><span class="nb">工期が長い</span></td>
+        </tr>
+      </table>
+      <p class="table-note">※ 利点と欠点は当社ホームページ「当社の特徴」の記載をそのまま掲載しています。</p>
+    </section>
+
+    <section id="works">
+      <h2 class="section-title">施工例</h2>
+      <p class="section-lead">ホームページに掲載している施工例の一部です。所在地・構造・延面積は各施工例ページの記載どおりです。</p>
+      <div class="works-grid">
+        <div class="work-item">
+          <img src="images/work-a01.jpg" alt="S邸の外観">
+          <p class="work-name">S邸</p>
+          <p class="work-meta"><span class="nb">沼津市下香貫</span> <span class="nb">鉄骨造3階建</span> <span class="nb">延面積235.08㎡</span></p>
+        </div>
+        <div class="work-item">
+          <img src="images/work-a06.jpg" alt="N邸の外観">
+          <p class="work-name">N邸</p>
+          <p class="work-meta"><span class="nb">伊豆長岡町長岡</span> <span class="nb">木造2階建</span> <span class="nb">延面積185.5㎡</span></p>
+        </div>
+        <div class="work-item">
+          <img src="images/work-a07.jpg" alt="M邸の外観">
+          <p class="work-name">M邸</p>
+          <p class="work-meta"><span class="nb">田方郡函南町</span> <span class="nb">木造2階建</span></p>
+        </div>
+        <div class="work-item">
+          <img src="images/work-a09.jpg" alt="D邸の外観">
+          <p class="work-name">D邸</p>
+          <p class="work-meta"><span class="nb">神奈川県足柄下郡湯河原町</span> <span class="nb">木造2階建て</span> <span class="nb">延面積155.23㎡</span></p>
+        </div>
+        <div class="work-item">
+          <img src="images/work-a10.jpg" alt="SU邸の外観">
+          <p class="work-name">SU邸</p>
+          <p class="work-meta"><span class="nb">静岡県田方郡韮山町</span> <span class="nb">木造2階建て</span> <span class="nb">専用2世帯住宅</span> <span class="nb">延面積183.06㎡</span></p>
+        </div>
+        <div class="work-item">
+          <img src="images/work-a11.jpg" alt="N邸の外観">
+          <p class="work-name">N邸</p>
+          <p class="work-meta"><span class="nb">静岡県田方郡函南町</span> <span class="nb">木造2階建て</span> <span class="nb">延面積116.75㎡</span></p>
+        </div>
+        <div class="work-item">
+          <img src="images/work-a14.jpg" alt="SE邸の外観">
+          <p class="work-name">SE邸</p>
+          <p class="work-meta"><span class="nb">静岡県裾野市</span> <span class="nb">木造2階建て</span> <span class="nb">延面積99.36㎡</span></p>
+        </div>
+        <div class="work-item">
+          <img src="images/work-a15.jpg" alt="MI邸の外観">
+          <p class="work-name">MI邸</p>
+          <p class="work-meta"><span class="nb">静岡県三島市</span> <span class="nb">木造2階建て</span></p>
+        </div>
+        <div class="work-item">
+          <img src="images/work-a16.jpg" alt="来の宮の家の外観">
+          <p class="work-name">来の宮の家</p>
+          <p class="work-meta"><span class="nb">静岡県熱海市</span> <span class="nb">地下RC造地上2階建て</span> <span class="nb">延面積180.95㎡</span></p>
+        </div>
+        <div class="work-item">
+          <img src="images/work-a17.jpg" alt="一碧の家の外観">
+          <p class="work-name">一碧の家</p>
+          <p class="work-meta"><span class="nb">静岡県伊東市</span> <span class="nb">木造地上2階建て</span> <span class="nb">延面積127.11㎡</span></p>
+        </div>
+        <div class="work-item">
+          <img src="images/work-a19.jpg" alt="熱海の家の外観">
+          <p class="work-name">熱海の家</p>
+          <p class="work-meta"><span class="nb">静岡県熱海市</span> <span class="nb">鉄骨造・木造3階建て</span> <span class="nb">延面積248.83㎡</span></p>
+        </div>
+        <div class="work-item">
+          <img src="images/work-a21.jpg" alt="市道の家の外観">
+          <p class="work-name">市道の家</p>
+          <p class="work-meta"><span class="nb">静岡県沼津市</span> <span class="nb">重量鉄骨造2.5階建て</span> <span class="nb">延面積177.24㎡</span></p>
+        </div>
+        <div class="work-item">
+          <img src="images/work-a23.jpg" alt="白い家の外観">
+          <p class="work-name">白い家</p>
+          <p class="work-meta"><span class="nb">静岡県伊東市</span> <span class="nb">木造2階建て</span> <span class="nb">延面積167.45㎡</span></p>
+        </div>
+        <div class="work-item">
+          <img src="images/work-a26.jpg" alt="富士山の目の前の家の外観">
+          <p class="work-name">富士山の目の前の家</p>
+          <p class="work-meta"><span class="nb">静岡県駿東郡小山町</span> <span class="nb">RC・木造地下1階地上2階建て</span> <span class="nb">延面積218.61㎡</span></p>
+        </div>
+      </div>
+      <div class="works-sub">
+        <figure>
+          <img src="images/genkan-m.jpg" alt="M邸の玄関">
+          <figcaption>M邸の玄関</figcaption>
+        </figure>
+        <figure>
+          <img src="images/genkan-mi.jpg" alt="MI邸の玄関">
+          <figcaption>MI邸の玄関</figcaption>
+        </figure>
+        <figure>
+          <img src="images/stained.jpg" alt="M邸のステンドグラス">
+          <figcaption>M邸のステンドグラス</figcaption>
+        </figure>
+        <figure>
+          <img src="images/interior.jpg" alt="施工例の室内">
+          <figcaption>施工例の室内</figcaption>
+        </figure>
+      </div>
+      <p class="table-note">※ 白い家はリクルート社「ほしいリゾート」2008年6月号にて紹介されました（当社ホームページ施工例ページの記載）。</p>
+    </section>
+
+    <section id="price">
+      <h2 class="section-title">価格表</h2>
+      <p class="section-lead">当社ホームページに掲載している価格表です。新築は自由設計の一般仕様で、建坪40坪以上の場合の坪単価です。</p>
+      <h3 class="price-sub-title">新築（自由設計・一般仕様）</h3>
+      <table class="price-table">
+        <tr><th>タイプ</th><th>工法</th><th>坪単価</th></tr>
+        <tr><td>A</td><td><span class="nb">木造在来軸組工法</span><span class="nb">（2×4の場合は</span><span class="nb">坪2〜3万円引き）</span></td><td class="price"><span class="nb">坪45万円まで</span></td></tr>
+        <tr><td>B</td><td><span class="nb">木造在来軸組工法</span></td><td class="price"><span class="nb">坪45〜55万円まで</span></td></tr>
+        <tr><td>C</td><td><span class="nb">木造在来軸組工法</span></td><td class="price"><span class="nb">坪55〜65万円まで</span></td></tr>
+        <tr><td>D</td><td><span class="nb">重量鉄骨剛構造</span><span class="nb">（ラーメン構造）</span></td><td class="price"><span class="nb">坪50〜60万円まで</span></td></tr>
+      </table>
+      <h3 class="price-sub-title">リフォーム修理基本料金（抜粋）</h3>
+      <table class="price-table">
+        <tr><th>状態</th><th>処理・方法</th><th>工事費</th></tr>
+        <tr><td><span class="nb">瓦破損のため</span><span class="nb">雨もり</span></td><td><span class="nb">瓦の取替</span></td><td class="price"><span class="nb">焼瓦4,500円〜／枚</span></td></tr>
+        <tr><td><span class="nb">屋根の谷破損の</span><span class="nb">雨もり</span></td><td><span class="nb">谷ステンレス</span></td><td class="price"><span class="nb">7,000円〜／m</span></td></tr>
+        <tr><td><span class="nb">雨樋の交換</span></td><td><span class="nb">雨樋の交換</span></td><td class="price"><span class="nb">1,500円〜／m</span></td></tr>
+        <tr><td><span class="nb">モルタルの</span><span class="nb">はがれ落ち</span></td><td><span class="nb">塗り直し</span></td><td class="price"><span class="nb">2,500円／㎡</span></td></tr>
+        <tr><td><span class="nb">階段が滑って</span><span class="nb">危ない</span></td><td><span class="nb">滑り止め取付</span></td><td class="price"><span class="nb">6,000円〜／1式</span></td></tr>
+        <tr><td><span class="nb">階段のきしみ</span></td><td><span class="nb">階段裏側から補修</span></td><td class="price"><span class="nb">12,000円〜／1式</span></td></tr>
+        <tr><td><span class="nb">ボイラー交換</span></td><td><span class="nb">石油／ガス</span></td><td class="price"><span class="nb">石油105,000円〜</span><span class="nb">／ガス75,000円〜</span></td></tr>
+        <tr><td><span class="nb">タイル目地の</span><span class="nb">はがれ</span></td><td><span class="nb">白セメント補修</span></td><td class="price"><span class="nb">2,000円〜／㎡</span></td></tr>
+      </table>
+      <p class="table-note">※ 価格は当社ホームページ「価格表（新築）」「価格表（リフォーム）」の記載です。リフォームに関する小さなトラブルにも対応しています。</p>
+    </section>
+
+    <section id="people">
+      <h2 class="section-title">家を作る人達</h2>
+      <p class="section-lead">家はさまざまな人達によって作られます。当社の家を作る人達を紹介しています。</p>
+      <div class="people-grid">
+        <div class="person">
+          <img src="images/kanda.jpg" alt="神田峰男">
+          <div>
+            <p class="person-role">家の水先案内人</p>
+            <p class="person-name">神田峰男</p>
+            <p class="person-desc">家の設計から工事完了まで施主様の窓口となり、家を造る上での水先案内人となります。お客様と2人3脚で希望とする家を目指します。</p>
+          </div>
+        </div>
+        <div class="person">
+          <img src="images/inoue.jpg" alt="井上敏和">
+          <div>
+            <p class="person-role">現場の管理担当</p>
+            <p class="person-name">井上敏和</p>
+            <p class="person-desc">現場の総合管理をします。さまざまな職方をスムーズに配置していきます。</p>
+          </div>
+        </div>
+      </div>
+      <table class="roles-table">
+        <tr><th><span class="nb">木工事担当・</span><span class="nb">現場管理</span></th><td><span class="nb">山田若史・山田憲一・</span><span class="nb">酒井伴典・山田幹雄・</span><span class="nb">伏見友良</span><span class="nb">（刻みから建て方・</span><span class="nb">造作まで）</span></td></tr>
+        <tr><th><span class="nb">基礎工事担当</span></th><td><span class="nb">織茂造園土木・</span><span class="nb">匠建設</span><span class="nb">（造成・地業・</span><span class="nb">基礎工事、</span><span class="nb">擁壁・土留め石積など）</span></td></tr>
+        <tr><th><span class="nb">構造計算担当</span></th><td><span class="nb">コイケ設計</span><span class="nb">（構造計算・</span><span class="nb">構造図の作成）</span></td></tr>
+        <tr><th><span class="nb">地盤改良工事担当</span></th><td><span class="nb">小沢重機</span><span class="nb">（地盤調査・</span><span class="nb">表層改良・</span><span class="nb">柱状改良・杭工事）</span></td></tr>
+        <tr><th><span class="nb">屋根工事担当</span></th><td><span class="nb">鈴木瓦（瓦葺き）・</span><span class="nb">川内板金</span><span class="nb">（ガルバニウム葺き・</span><span class="nb">雨どい・板金工事）</span></td></tr>
+        <tr><th><span class="nb">建物測量・</span><span class="nb">登記担当</span></th><td><span class="nb">萩原工務所</span><span class="nb">（土地の測量・</span><span class="nb">建物の表示や</span><span class="nb">保存の登記）</span></td></tr>
+      </table>
+    </section>
+
+    <section id="info">
+      <h2 class="section-title">会社情報・アクセス</h2>
+      <table class="info-table">
+        <tr><th>会社名</th><td>有限会社峰工務店</td></tr>
+        <tr><th>住所</th><td>〒410-2114 静岡県伊豆の国市南條1588</td></tr>
+        <tr><th>電話</th><td><a href="tel:0559491080">055-949-1080</a></td></tr>
+        <tr><th>FAX</th><td>055-949-6066</td></tr>
+        <tr><th>メール</th><td><a href="mailto:info@mi-ne.com">info@mi-ne.com</a></td></tr>
+        <tr><th>事業内容</th><td>新築・リフォーム・増改築の設計監理と施工。一級建築士事務所として、プランニング・銀行融資のお手伝い・建築確認申請・建物登記まで一括で請け負っています。</td></tr>
+        <tr><th>地図</th><td><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%9D%99%E5%B2%A1%E7%9C%8C%E4%BC%8A%E8%B1%86%E3%81%AE%E5%9B%BD%E5%B8%82%E5%8D%97%E6%A2%9D1588">大きな地図でみる</a></td></tr>
+      </table>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">お問い合わせ・住まいの相談</h2>
+      <p class="section-lead">新築・リフォーム・増改築のご相談は、お電話またはLINEでお気軽にお問い合わせください。土地探し・資金計画の段階からのご相談も受け付けています。</p>
+      <div class="contact-buttons">
+        <a href="https://line.me/R/ti/p/@151csezw" class="btn-line">
+          <span>LINEで相談する</span>
+          <small>導入イメージ</small>
+        </a>
+        <a href="tel:0559491080" class="btn-tel">
+          <span>電話で問い合わせる（055-949-1080）</span>
+          <small>FAX 055-949-6066</small>
+        </a>
+      </div>
+      <p class="contact-note">LINE公式アカウントを導入すれば、見学会や空き状況のお知らせを、ホームページを更新する手間なくお客様へ一斉にお知らせできます。</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>有限会社峰工務店｜〒410-2114 静岡県伊豆の国市南條1588｜TEL 055-949-1080</p>
+      <p style="margin-top: 8px;">※本ページはホームページ改善のご提案用に作成した試作デモです。本番公開時に店舗様ご提供の写真・正式なLINE公式アカウントへ差し替えます。サーバーの都合上、7日後に自動で削除されます。</p>
+    </div>
+  </footer>
+
+  <div class="mobile-fixed-bar">
+    <a href="tel:0559491080" class="m-tel">電話する</a>
+    <a href="#contact" class="m-line">LINEで相談</a>
+  </div>
+
+</body>
+</html>
